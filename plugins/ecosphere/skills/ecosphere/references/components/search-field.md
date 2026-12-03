@@ -86,3 +86,26 @@ SearchField — `search` is the full-width page bar; `finder` is the compact one
 | Name | Type |
 | --- | --- |
 | `focus` | `() => void \| undefined` |
+
+**React** · `import { EcoSearchField } from "react-ecosphere";` · `ref` gives the `HTMLInputElement`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"search" \| "finder"` | `"search"` | Full-width page bar, or the compact toolbar finder. |
+| `placeholder` | `string` | — | What can be searched. |
+| `label` | `string` | — | Accessible name of the input. |
+| `clearLabel` | `string` | `"Clear search"` | Name and tooltip of the clear button. |
+| `filter` | `boolean` | `true` | Finder only: show the filter button. |
+| `filterActive` | `boolean` | `false` | Finder only: a filter is applied (`filb is-on`). |
+| `filterLabel` | `string` | `"Filter"` | Accessible name of the filter button. |
+| `filterOpen` | `boolean` | `false` | Finder only: the filter menu is open (`aria-expanded`). |
+| `disabled` | `boolean` | — |  |
+| `filterButton` | `ReactNode` | — | Finder only: replaces the filter button, e.g. with a menu trigger (vue-ecosphere's `#filter` slot). |
+| `value` | `string` | `""` | The query (controlled; v-model). |
+| `defaultValue` | `string` | — | Initial query when uncontrolled. |
+| `onChange` | `(value: string) => void` | — | The query changed (receives the value, not the event). |
+| `onSearch` | `(value: string) => void` | — | Enter in the field. |
+| `onClear` | `() => void` | — | The clear button (or Escape) emptied the field. |
+| `onFilter` | `() => void` | — | The filter button was pressed. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

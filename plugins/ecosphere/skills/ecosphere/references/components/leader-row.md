@@ -75,6 +75,24 @@ LeaderRow — the compact row a rail is made of: position, avatar, a name with o
 | `avatar` | — |  |
 | `badge` | — |  |
 
+**React** · `import { EcoLeaderRow } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` (required) | `string` | — | The row’s name. |
+| `hint` | `string` | — | Why this row is in this list ("Grade 9-B · 98.4% attendance"). One line; it truncates. |
+| `initials` | `string` | — | Small avatar. The #avatar slot overrides it. |
+| `avatar` | `ReactNode` | — | Replaces the initials avatar (`#avatar`). |
+| `rank` | `number \| string` | — | Position in a fixed 20px column. Leave it out when the list is not ranked. |
+| `top` | `boolean` | `false` | First place: the numeral takes `--accent`. |
+| `status` | `EcoDataBadge` | — | State badge at the end; or the #badge slot. |
+| `badge` | `ReactNode` | — | Replaces the status badge (`#badge`). |
+| `selectable` | `boolean` | `false` | Render as a `<button class="lbrl lbr">`. |
+| `selected` | `boolean` | `false` | Render as a button (lbrl) in a rail that selects what the body shows; selected takes the violet tint. |
+| `onClick` | `(event: MouseEvent<HTMLButtonElement>) => void` | — | The selectable row was clicked. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

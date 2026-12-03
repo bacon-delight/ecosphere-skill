@@ -103,5 +103,17 @@
 		"EcoTreeTable",
 		"EcoTreeView",
 		"EcoValueChange"
-	]
+	],
+	"react": {
+		"package": "react-ecosphere",
+		"version": "1.1.0",
+		"tag": "v1.1.0",
+		"source": "https://github.com/bacon-delight/react-ecosphere/tree/v1.1.0",
+		"components": 97,
+		"hooks": [
+			"useConfirm",
+			"useEcoId",
+			"useToast"
+		]
+	}
 }

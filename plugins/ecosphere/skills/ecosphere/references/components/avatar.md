@@ -46,3 +46,15 @@ Avatar — initials (or a photo) in four sizes. Initials are word initials, not 
 | Slot | Slot props | Description |
 | --- | --- | --- |
 | `default` | — |  |
+
+**React** · `import { EcoAvatar } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | — | Full name; initials are taken from its first and last words. |
+| `size` | `AvatarSize` | `"md"` | Four sizes; md is the 36px default. |
+| `src` | `string` | — | Photo URL, shown in place of the initials. |
+| `label` | `string` | — | Accessible name. Omit when the name is already on screen beside it. |
+| `children` | `ReactNode` | — | Replaces the initials. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

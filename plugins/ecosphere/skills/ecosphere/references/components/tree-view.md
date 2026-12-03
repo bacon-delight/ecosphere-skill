@@ -97,6 +97,31 @@ TreeView — a hierarchy: the path of ancestors down to the current node, then t
 | `more` | `node: EcoTreeNode` |  |
 | `select` | `node: EcoTreeNode` |  |
 
+**React** · `import { EcoTreeView } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `nodes` (required) | `EcoTreeNode[]` | — | { id, label, href?, meta?, icon?, badges?, current?, path?, note?, children?, hasChildren?, state?, stateText?, more?, selectable? }. |
+| `label` | `string` | — | Accessible name: whose hierarchy this is ("Hierarchy of North region"). |
+| `labelledby` | `string` | — | Id of a visible element naming the tree. |
+| `tight` | `boolean` | `false` | Narrow container spacing (`tree--tight`). |
+| `selectable` | `boolean` | `false` | Selection widget (`role="tree"`) instead of navigation. |
+| `multiple` | `boolean` | `false` | Allow several selected items (`selected` is an array). |
+| `selectParents` | `boolean` | `false` | In a selectable tree, let nodes with children be selected too. |
+| `maxDepth` | `number` | `8` | Levels shown before deeper nodes stop offering a toggle. |
+| `expanded` | `string[]` | `[]` | Ids of the open branches (controlled; v-model:expanded). |
+| `defaultExpanded` | `string[]` | — | Initial value when uncontrolled. Open branches. Keep it in the URL; open the current node by default. |
+| `onExpandedChange` | `(expanded: string[]) => void` | — | Open branches. Keep it in the URL; open the current node by default. |
+| `selected` | `string \| string[] \| null` | `null` | The selected id, or ids with `multiple` (controlled; v-model:selected). |
+| `defaultSelected` | `string \| string[] \| null` | — | Initial value when uncontrolled. Selected node id (an array with multiple). |
+| `onSelectedChange` | `(selected: string \| string[] \| null) => void` | — | Selected node id (an array with multiple). |
+| `onToggle` | `(node: EcoTreeNode, open: boolean) => void` | — | A branch was opened or closed. Load it the first time it opens. |
+| `onSelect` | `(node: EcoTreeNode) => void` | — | A node was selected (or, with `multiple`, toggled). |
+| `onRetry` | `(node: EcoTreeNode) => void` | — | Retry was pressed in a branch that failed to load. |
+| `onMore` | `(node: EcoTreeNode) => void` | — | A branch's "show more" button was pressed. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

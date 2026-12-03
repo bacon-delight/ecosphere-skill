@@ -99,6 +99,34 @@ DatePicker — a date field with a calendar glyph, and the `cal` month grid that
 | --- | --- | --- |
 | `label` | — |  |
 
+**React** · `import { EcoDatePicker } from "react-ecosphere";` · `ref` gives the `HTMLInputElement`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Field label. Text or a node (`#label`). |
+| `required` | `boolean` | — | Field props. Put the format in the hint, not the placeholder. |
+| `hint` | `string` | — | Field props. Put the format in the hint, not the placeholder. |
+| `error` | `string` | — | Field props. Put the format in the hint, not the placeholder. |
+| `invalid` | `boolean` | — | Field props. Put the format in the hint, not the placeholder. |
+| `first` | `boolean` | — | Field props. Put the format in the hint, not the placeholder. |
+| `disabled` | `boolean` | — | Field props. Put the format in the hint, not the placeholder. |
+| `id` | `string` | — | Id of the input; generated when omitted. |
+| `placeholder` | `string` | — | Field props. Put the format in the hint, not the placeholder. |
+| `min` | `string` | — | Earliest pickable date, ISO. |
+| `max` | `string` | — | Latest pickable date, ISO. |
+| `locale` | `string` | `"en-GB"` | Locale for the month name and day labels. |
+| `today` | `string` | — | Override today (ISO), e.g. for a fixed demo. |
+| `todayLabel` | `string` | `"Today"` | Footer actions. Apply commits the chosen day. |
+| `applyLabel` | `string` | `"Apply"` | Footer actions. Apply commits the chosen day. |
+| `value` | `string` | `""` | The date as ISO `YYYY-MM-DD`, or `""` (controlled; v-model). |
+| `defaultValue` | `string` | — | Initial date when uncontrolled. |
+| `onChange` | `(value: string) => void` | — | The date changed (ISO, or `""` when cleared). |
+| `open` | `boolean` | `false` | Whether the calendar is open (controlled; v-model:open). |
+| `defaultOpen` | `boolean` | — | Initial value when uncontrolled. Whether the calendar is open. |
+| `onOpenChange` | `(open: boolean) => void` | — | Whether the calendar is open. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

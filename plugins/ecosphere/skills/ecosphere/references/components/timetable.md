@@ -154,6 +154,22 @@ Timetable — a week as a fixed time gutter plus one absolutely-positioned colum
 | `select` | `event: TimetableEvent` |  |
 | `slot` | `slot: TimetableSlot` |  |
 
+**React** · `import { EcoTimetable } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `days` (required) | `TimetableDay[]` | — | Day columns; today takes the tinted column and accent header. |
+| `rows` (required) | `TimetableRow[]` | — | The periods and breaks, top to bottom; each is one 56px row. |
+| `events` | `TimetableEvent[]` | `[]` | { day, start, end, title, hint?, subject? 1–6, warn?, crit?, now? }. Placed by time, so a double period is one element. |
+| `slots` | `TimetableSlot[]` | `[]` | Empty periods as dashed targets ("+ Free"). |
+| `now` | `TimetableNow \| null` | `null` | Draw the now-line. |
+| `subjects` | `string[]` | `[]` | Subject names for the legend under the grid, in `subj1`…`subj6` order. |
+| `card` | `boolean` | `false` | Wrap the grid in a flush card (`card` › `card__body`), the legend sitting under the card. |
+| `onSelect` | `(event: TimetableEvent) => void` | — | A lesson was pressed. |
+| `onSlot` | `(slot: TimetableSlot) => void` | — | An empty slot was pressed. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

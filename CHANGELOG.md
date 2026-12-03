@@ -2,10 +2,38 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
-## Unreleased
+## 1.2.0
+
+References regenerated from [vue-ecosphere 1.1.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.1.0) and [react-ecosphere 1.1.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.1.0) (new).
+
+Skill changes:
 
 - React support: the skills detect whether a project uses Vue or React, and the references carry react-ecosphere's props, refs and hooks next to the Vue API, with React samples from the docs. The migration playbook covers React apps (Ant Design, MUI, Chakra, Mantine). The sync follows both libraries, triggered by either release.
 - The sync no longer runs on a daily schedule. A vue-ecosphere release triggers it, through a `vue-ecosphere-released` dispatch from the library's release workflow.
+
+react-ecosphere changes:
+
+First release: the Ecosphere Design System for React, matching vue-ecosphere 1.1.0.
+
+- All 97 components, with vue-ecosphere's props and markup. Vue's `v-model` becomes controlled
+  props (`value` / `onChange`, `foo` / `onFooChange`), emits become `on…` callbacks, and slots
+  become `children`, ReactNode props and `render…` props.
+- `useToast()` with `<EcoToaster />`, `useConfirm()` with `<EcoConfirmHost />`, and `useEcoId()`.
+- The stylesheet (`react-ecosphere/styles.css`), fonts and `tokens.json`, identical to
+  vue-ecosphere 1.1.0's.
+- React 18.2 and 19; server rendering; `"use client"` for React Server Components.
+- Parity tests render every component in both packages and compare the markup.
+
+Where the React API is not the mechanical translation of the Vue one:
+
+- `EcoCheckbox` and `EcoSwitch` take `checked` / `defaultChecked` / `onChange(checked)`.
+- `EcoField` takes `htmlFor`; its props type is `EcoFieldComponentProps`.
+- `EcoNavItem` renders a plain `<a>`; pass your router's link as `as` and set `active` from the
+  router's match (there is no `exact`).
+- Where Vue has a prop and a slot of the same name (a dialog's `title`, a toast's `action`), React
+  has one ReactNode prop. `EcoSearchField`'s `#filter` slot is `filterButton`, and
+  `EcoComposeModal`'s `#to` slot is `toField`.
+- `useToast()` and `useConfirm()` can be called anywhere, not only in components.
 
 ## 1.1.0
 

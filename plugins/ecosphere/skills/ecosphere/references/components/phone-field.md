@@ -125,6 +125,30 @@ PhoneField — a dial code and a number in one box: one border, one focus ring. 
 | --- | --- | --- |
 | `label` | — |  |
 
+**React** · `import { EcoPhoneField } from "react-ecosphere";` · `ref` gives the `HTMLInputElement`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Field label. Text or a node (`#label`). |
+| `required` | `boolean` | — | Field props. |
+| `hint` | `string` | — | Field props. |
+| `error` | `string` | — | Turns the whole phonefield; say what a valid number looks like there. |
+| `invalid` | `boolean` | — | Field props. |
+| `first` | `boolean` | — | Field props. |
+| `disabled` | `boolean` | — | Field props. |
+| `id` | `string` | — | Id of the number input; generated when omitted. |
+| `placeholder` | `string` | — | Field props. |
+| `codes` | `EcoDialCode[]` | `[]` | Dial codes offered in the menu. Without them the code is shown but not changeable. |
+| `numberLabel` | `string` | `"Phone number"` | Accessible name of the number when there is no label. |
+| `value` | `string` | `""` | The number as typed (controlled; v-model). |
+| `defaultValue` | `string` | — | Initial number when uncontrolled. |
+| `onChange` | `(value: string) => void` | — | The number changed (receives the value, not the event). |
+| `code` | `string` | `"+1"` | The dial code (controlled; v-model:code). |
+| `defaultCode` | `string` | — | Initial dial code when uncontrolled. |
+| `onCodeChange` | `(code: string) => void` | — | The dial code changed. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

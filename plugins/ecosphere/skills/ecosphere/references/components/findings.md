@@ -55,6 +55,16 @@ Findings — a short list of observations set beside a chart or a summary figure
 | `label` | `string` | `"Findings"` | Accessible name of the list (omit when a visible heading labels it via `aria-labelledby`). |
 | `compact` | `boolean` | `false` | Bare 16px icons and 13px statements, inside a card or under a KPI figure. |
 
+**React** · `import { EcoFindings } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` (required) | `EcoFinding[]` | — | { tone?, text, link? }. Wrap the figure that matters in **…** to set it in bold. Problems first; five or fewer. |
+| `label` | `string` | `"Findings"` | Accessible name of the list (omit when a visible heading labels it via `aria-labelledby`). |
+| `compact` | `boolean` | `false` | Bare 16px icons and 13px statements, inside a card or under a KPI figure. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

@@ -73,3 +73,18 @@ Skeleton — loading placeholders shaped like the content they stand in for: row
 | `label` | `string` | — | What is loading ("Loading invoices…"). Wraps the shapes in a `loading` status region. |
 | `layout` | `SkeletonLayout` | `"block"` | Whole region (hidden status text), inside a card or section (visible body-sm line), or one form field. |
 | `heading` | `boolean` | `false` | In a `block` layout, lead with a 24px heading bar about 35% wide. |
+
+**React** · `import { EcoSkeleton } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `shape` | `SkeletonShape` | `"bar"` | Rows for a list, bars for a table, lines for text. |
+| `count` | `number` | `1` | Rows (`row`), lines (`lines`) or bars (`bar`) to draw. |
+| `width` | `string` | — | CSS width of a `bar` or `circle`. |
+| `height` | `string` | — | CSS height of a `bar` or `circle`. |
+| `onfill` | `boolean` | `false` | On a filled ground (`skel--onfill`). |
+| `label` | `string` | — | What is loading ("Loading invoices…"). Wraps the shapes in a `loading` status region. |
+| `layout` | `SkeletonLayout` | `"block"` | Whole region (hidden status text), inside a card or section (visible body-sm line), or one form field. |
+| `heading` | `boolean` | `false` | In a `block` layout, lead with a 24px heading bar about 35% wide. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

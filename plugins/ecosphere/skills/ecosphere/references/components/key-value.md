@@ -97,6 +97,19 @@ KeyValue — a real `<dl>` for the facts of one record: term muted, value primar
 | --- | --- | --- |
 | `default` | — |  |
 
+**React** · `import { EcoKeyValue } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `KeyValueItem[]` | `[]` | The facts, already formatted. `children` (raw `dt`/`dd`) override them. |
+| `grid` | `boolean` | `false` | Facts grid (`kv--grid`). |
+| `title` | `string` | — | Section heading (`kv__h`) above the list. |
+| `as` | `"h2" \| "h3" \| "h4"` | `"h3"` | Heading level for `title`. |
+| `emptyText` | `string` | `"Not recorded"` | Screen-reader words for an empty value. |
+| `children` | `ReactNode` | — | Raw `dt`/`dd` pairs, in place of `items`. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

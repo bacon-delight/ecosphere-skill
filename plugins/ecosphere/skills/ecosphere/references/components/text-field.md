@@ -152,6 +152,31 @@ TextField — a labelled `input` with an optional required mark and one line of 
 | --- | --- | --- |
 | `label` | — |  |
 
+**React** · `import { EcoTextField } from "react-ecosphere";` · `ref` gives the `HTMLInputElement`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `"text" \| "email" \| "password" \| "tel" \| "url" \| "search" \| "number"` | `"text"` | Native input type. |
+| `placeholder` | `string` | — | An example value, never the label. |
+| `icon` | `IconName` | — | Leading glyph inside the box (`ifield` + `ifield__ico`). |
+| `iconEnd` | `IconName` | — | Trailing glyph inside the box (`ifield--end`). Ignored while `reveal` shows its button. |
+| `reveal` | `boolean` | `false` | With `type="password"`: a show/hide button at the end of the box (`aria-pressed` while shown). |
+| `showLabel` | `string` | `"Show password"` | Accessible name of the reveal button while the password is hidden. |
+| `hideLabel` | `string` | `"Hide password"` | Accessible name of the reveal button while the password is shown. |
+| `value` | `string` | `""` | The input's value (controlled; v-model). |
+| `defaultValue` | `string` | — | Initial value when uncontrolled. |
+| `onChange` | `(value: string) => void` | — | The value changed (receives the value, not the event). |
+| `label` | `ReactNode` | — | Field label (`field__l`). Text, or a node (vue-ecosphere's `#label` slot). |
+| `required` | `boolean` | `false` | Adds the `req` mark after the label. |
+| `hint` | `string` | — | One line of help (`field__hint`): the format or the range. |
+| `error` | `string` | — | Error text (`field__err`). Replaces the hint while set — never both. |
+| `invalid` | `boolean` | `false` | Invalid without a message (sets `aria-invalid`). |
+| `first` | `boolean` | `false` | First field in its container: drops the top margin (`field--first`). |
+| `disabled` | `boolean` | `false` | Pair disabled with a hint that says why. |
+| `id` | `string` | — | Id for the control; generated when omitted. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## EcoField
 
 Field — the label, the control and one line of help. A `field__hint` says the format; a `field__err` replaces it when the value is wrong. Never stack the two. Every form control in this group renders inside one; use it directly to label your own control.
@@ -182,6 +207,24 @@ Field — the label, the control and one line of help. A `field__hint` says the 
 | `hint` | — |  |
 | `after` | — |  |
 
+**React** · `import { EcoField } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Label text, or a node (vue-ecosphere's `#label` slot). |
+| `required` | `boolean` | `false` | As on EcoTextField. |
+| `hint` | `ReactNode` | — | One line of help; text or a node (`#hint`). |
+| `error` | `ReactNode` | — | Replaces the hint while set; text or a node (`#error`). |
+| `first` | `boolean` | `false` | First field in its container (`field--first`). |
+| `htmlFor` | `string` | — | Id of the control the label names: renders a `<label for>`. Without it the label is a `<span>`. |
+| `labelId` | `string` | — | Id for the label element (for `aria-labelledby`). |
+| `describedId` | `string` | — | Id given to the hint or error (for the control's `aria-describedby`). |
+| `foot` | `ReactNode` | — | Replaces the hint / error line (`#foot`). |
+| `after` | `ReactNode` | — | Rendered after the help line, inside the field (`#after`). |
+| `children` | `ReactNode` | — | The control. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## EcoFieldGrid
 
 Field grid — two fields side by side (`fgrid`), e.g. Title and Company.
@@ -199,3 +242,12 @@ Field grid — two fields side by side (`fgrid`), e.g. Title and Company.
 | Slot | Slot props | Description |
 | --- | --- | --- |
 | `default` | — |  |
+
+**React** · `import { EcoFieldGrid } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `first` | `boolean` | `false` | First thing in its container: drops the top margin (`fgrid--first`). |
+| `children` | `ReactNode` | — | Two fields. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

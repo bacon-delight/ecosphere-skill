@@ -37,3 +37,13 @@ Score — a match-score pill on the six-step scale, `sc1` (best) to `sc6`. Its f
 | Slot | Slot props | Description |
 | --- | --- | --- |
 | `default` | — |  |
+
+**React** · `import { EcoScore } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `level` (required) | `ScoreLevel` | — | Step on the scale: 1 is the best match, 6 the weakest. |
+| `value` | `number \| string` | — | The figure. A number is shown as a percentage; `children` override it. |
+| `children` | `ReactNode` | — |  |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

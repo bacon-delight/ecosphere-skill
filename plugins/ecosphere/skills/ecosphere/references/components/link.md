@@ -52,3 +52,17 @@ Link — an inline text link: plain, underlined (`link--ul`), or with a trailing
 | Slot | Slot props | Description |
 | --- | --- | --- |
 | `default` | — |  |
+
+**React** · `import { EcoLink } from "react-ecosphere";` · `ref` gives the `HTMLButtonElement | HTMLAnchorElement`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string` | — | Navigate to this URL (renders an anchor). Without it the link is a button. |
+| `label` | `string` | — | Text label; `children` override it. |
+| `underline` | `boolean` | `false` | Underlined (`link--ul`). |
+| `arrow` | `boolean` | `false` | Trailing arrow (`arr ri-arrow-right-line`). |
+| `type` | `"button" \| "submit" \| "reset"` | `"button"` | Native type when rendered as a button. |
+| `disabled` | `boolean` | `false` | Disabled button, or an anchor with aria-disabled and no href. |
+| `children` | `ReactNode` | — |  |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

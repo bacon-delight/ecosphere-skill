@@ -56,6 +56,14 @@ Toaster — the fixed bottom-left `toasts` stack that shows what `useToast()` pu
 | --- | --- | --- | --- |
 | `to` | `string` | `"body"` |  |
 
+**React** · `import { EcoToaster } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `to` | `string` | `"body"` | Portal target: a CSS selector (default `body`). Nothing renders while it matches nothing. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## EcoToast
 
 Toast — a title you can read in half a second, plus an optional line that says what it means. The type carries the status through the left rule and a fixed icon; the surface stays white. Title is a fact ("Rotation failed"); the description says what did not happen and what to do. One action at most — a toast that needs two decisions needs to be a Dialog. Usually rendered by `EcoToaster` from `useToast()`; usable on its own too.
@@ -88,3 +96,21 @@ Toast — a title you can read in half a second, plus an optional line that says
 | --- | --- | --- |
 | `default` | — |  |
 | `action` | — |  |
+
+**React** · `import { EcoToast } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` (required) | `string` | — |  |
+| `description` | `string` | — | The line under the title; `children` override it. |
+| `tone` | `EcoToastTone` | `"accent"` | `accent` (no modifier) is the default rule for progress. |
+| `icon` | `IconName` | — | Override the tone's fixed icon (normally leave it). |
+| `action` | `ReactNode` | — | The action: a label renders the action link (calls `onAction`); any other node replaces the link (the `#action` slot). |
+| `dismissible` | `boolean` | `true` |  |
+| `leaving` | `boolean` | `false` | Set while the toast plays its exit transition (drops `is-in`). |
+| `dismissLabel` | `string` | `"Dismiss"` |  |
+| `onDismiss` | `() => void` | — | The × was pressed. |
+| `onAction` | `() => void` | — | The action link was pressed. |
+| `children` | `ReactNode` | — | Replaces `description` (the default slot). |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

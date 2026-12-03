@@ -91,3 +91,26 @@ IconButton — an icon-only button: default, small, outlined, with an unread dot
 | Event | Payload | Description |
 | --- | --- | --- |
 | `update:pressed` | `value: boolean \| undefined` |  |
+
+**React** · `import { EcoIconButton } from "react-ecosphere";` · `ref` gives the `HTMLButtonElement`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` (required) | `string` | — | Accessible name, rendered as `aria-label`. Required: the button has no visible text. |
+| `icon` | `IconName` | — | RemixIcon name. Defaults to `star-line` / `star-fill` for a star toggle. |
+| `iconPressed` | `IconName` | — | Icon while pressed (the filled glyph). |
+| `labelPressed` | `string` | — | `aria-label` while pressed, e.g. "Remove star" against "Add star". |
+| `size` | `"md" \| "sm"` | `"md"` | 36px or the small size for rows and toolbars. |
+| `outlined` | `boolean` | `false` | Outlined (`iconbtn--out`). |
+| `star` | `boolean` | `false` | Star toggle (`iconbtn--star`); implies a pressed state. |
+| `dot` | `boolean` | `false` | Unread dot (`iconbtn__dot`). |
+| `tip` | `string` | — | Hover tooltip text (`data-tip`). |
+| `type` | `"button" \| "submit" \| "reset"` | `"button"` |  |
+| `disabled` | `boolean` | `false` | Native disabled. |
+| `loading` | `boolean` | `false` | The action is running: the glyph becomes a spinner, `aria-busy` and `aria-disabled` are set, and clicks (including a toggle) are ignored. The button keeps its focus. |
+| `pressed` | `boolean` | `undefined` | Pressed state (controlled). Leave `pressed` and `defaultPressed` unset for a plain action button. |
+| `defaultPressed` | `boolean` | — | Initial pressed state when uncontrolled; setting it makes the button a toggle. |
+| `onPressedChange` | `(pressed: boolean) => void` | — | The pressed state changed (v-model:pressed). |
+| `onClick` | `(event: MouseEvent<HTMLButtonElement>) => void` | — |  |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

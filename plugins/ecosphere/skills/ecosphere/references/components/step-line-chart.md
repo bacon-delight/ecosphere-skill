@@ -92,6 +92,31 @@ StepLineChart — a value that holds until it changes (a price, a rate, a tier),
 | `actions` | — |  |
 | `footer` | — |  |
 
+**React** · `import { EcoStepLineChart } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `points` (required) | `StepPoint[]` | — | Each an effective date (or a version) and the value from then on. |
+| `unit` | `string` | — | Unit after the value: "per unit". |
+| `axisLabel` | `string` | — | Axis unit at the top left: "USD per unit". |
+| `xTitle` | `string` | `"Effective date" / "Version"` | Axis title at the bottom left. Default: "Effective date" or "Version". |
+| `valueFormat` | `ChartFormat` | — | Value labels, ticks, tooltip and hit labels. |
+| `height` | `number` | `228 / measured` | viewBox size. Labels thin to the measured width. |
+| `width` | `number` | `228 / measured` | viewBox size. Labels thin to the measured width. |
+| `title` | `string` | — | Head, closing chart__sub and the svg label. |
+| `subtitle` | `string` | — | Head, closing chart__sub and the svg label. |
+| `caption` | `string` | — | Head, closing chart__sub and the svg label. |
+| `ariaLabel` | `string` | — | Head, closing chart__sub and the svg label. |
+| `emptyTitle` | `string` | `"No changes yet"` | chart__empty when there are no points. |
+| `emptyText` | `string` | `"The line starts once the first price takes effect."` | chart__empty when there are no points. |
+| `tooltip` | `(index: number) => ChartTooltipData` | — | Override the card for a point. |
+| `onActiveChange` | `(index: number \| null) => void` | — | The change under the pointer or focus, or `null` when none. |
+| `head` | `ReactNode` | — | Replaces the whole head (title, sub-title and actions). |
+| `actions` | `ReactNode` | — | Beside the title in `chart__head`: a Chart \| Table toggle, a menu. |
+| `footer` | `ReactNode` | — | After the legend and the caption. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

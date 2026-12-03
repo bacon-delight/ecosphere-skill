@@ -58,6 +58,20 @@ Segmented — one choice over a few exclusive options (up to about six), all vis
 | --- | --- | --- |
 | `update:modelValue` | `value: V \| null` |  |
 
+**React** · `import { EcoSegmented } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` (required) | `EcoSegmentedOption<V>[]` | — | { label, value, count?, mark?, disabled? } — the count shows inside the option. |
+| `label` | `string` | — | Accessible name of the group. |
+| `tight` | `boolean` | `false` | Narrow padding (`seg--tight`). |
+| `disabled` | `boolean` | `false` | Disable every option. |
+| `value` | `V \| null` | `null` | The chosen value, or `null` (controlled; v-model). |
+| `defaultValue` | `V \| null` | — | Initial value when uncontrolled. |
+| `onChange` | `(value: V \| null) => void` | — | An option was chosen. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

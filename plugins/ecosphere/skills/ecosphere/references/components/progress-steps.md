@@ -94,6 +94,20 @@ ProgressSteps — the ordered steps of a long-running job, each with a state mar
 | `note` | — |  |
 | `foot` | — |  |
 
+**React** · `import { EcoProgressSteps } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `steps` (required) | `EcoStep[]` | — | { title, state?, description?, count?, done?, total?, details?, badge?, href? }. Only the current step shows description, count, bar and details. |
+| `current` | `number` | `-1` | Index of the current step. Omit (or -1) when nothing has started: every step is upcoming. |
+| `label` | `string` | — | Accessible name of the list ("Catalogue import progress"). |
+| `horizontal` | `boolean` | `false` | Horizontal numbered row for a form (`steps--h`, wrapped in `nav`). |
+| `note` | `ReactNode` | `— / "information-line"` | Explanation above the list (`steps__note`) when the markers cannot say it: text or a node. |
+| `noteIcon` | `string` | `"information-line"` | Explanation above the list when the markers cannot say it (#note slot). |
+| `foot` | `ReactNode` | — | Footnote under the list (`steps__foot`): text or a node. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

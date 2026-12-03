@@ -123,6 +123,34 @@ AreaChart — one series over time, drawn the way the system's cards draw it: a 
 | `actions` | — |  |
 | `footer` | — |  |
 
+**React** · `import { EcoAreaChart } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `labels` (required) | `string[]` | — | Period labels ("Mar"…"Oct"). |
+| `data` (required) | `number[]` | — | One series of volumes (never a rate or an average). |
+| `seriesSlot` | `ChartSlot` | `1` | Series slot; `1` is the accent. |
+| `current` | `number \| string` | `latest` | Highlighted label (index or text), in accent. Defaults to the latest. |
+| `unit` | `string` | — | Text after each value in the tipbox: "requests". |
+| `valueFormat` | `ChartFormat` | — | Formats the tipbox figure. |
+| `titles` | `string[]` | — | Long period names for the hit labels ("March 2026"). |
+| `small` | `boolean` | `false` | Small multiple: no month labels, a bare title. |
+| `max` | `number` | — | Shared scale ceiling for small multiples. Default: this series' maximum. |
+| `height` | `number` | `250 (150 small) / measured` | viewBox size. |
+| `width` | `number` | `250 (150 small) / measured` | viewBox size. |
+| `title` | `string` | — | Head, closing chart__sub and the svg label. Slot head replaces the head. |
+| `subtitle` | `string` | — | Head, closing chart__sub and the svg label. Slot head replaces the head. |
+| `caption` | `string` | — | Head, closing chart__sub and the svg label. Slot head replaces the head. |
+| `ariaLabel` | `string` | — | Head, closing chart__sub and the svg label. Slot head replaces the head. |
+| `emptyTitle` | `string` | `"No data yet"` | chart__empty when there is no data. |
+| `emptyText` | `string` | `"The curve appears after the first period closes."` | chart__empty when there is no data. |
+| `onActiveChange` | `(index: number \| null) => void` | — | The point under the pointer or focus, or `null` when none. |
+| `head` | `ReactNode` | — | Replaces the whole head (title, sub-title and actions). |
+| `actions` | `ReactNode` | — | Beside the title in `chart__head`: a Chart \| Table toggle, a menu. |
+| `footer` | `ReactNode` | — | After the legend and the caption. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

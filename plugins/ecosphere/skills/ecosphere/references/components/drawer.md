@@ -94,3 +94,21 @@ Drawer — a right-side panel for a record or a queue you read beside the list r
 | `note` | — |  |
 | `actions` | — |  |
 | `default` | `{ close: () => void; }` |  |
+
+**React** · `import { EcoDrawer } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` (required) | `ReactNode` | — | The title (`drawer__t`); it labels the dialog. Text, or a node. |
+| `note` | `ReactNode` | — | Short figure beside the title (`note`), e.g. "6 people". |
+| `dismissible` | `boolean` | `true` | Close on a scrim click (default true). |
+| `closeLabel` | `string` | `"Close"` |  |
+| `width` | `number \| string` | `min(64vw, 900px)` | Panel width: a number of px or any CSS length (`"40rem"`). Set through `--drawer-w`, so it never exceeds the viewport and screens below 1024px still get the full-width drawer. Default `min(64vw, 900px)`. |
+| `open` | `boolean` | `false` | Whether the drawer is open (controlled; v-model:open). |
+| `defaultOpen` | `boolean` | — | Initial open state when uncontrolled. |
+| `onOpenChange` | `(open: boolean) => void` | — | The open state changed (Escape, ×, the scrim). |
+| `onClose` | `() => void` | — | Closed by any route. |
+| `actions` | `ReactNode` | — | Extra head controls before the × button (the `#actions` slot). |
+| `children` | `ReactNode \| ((scope: EcoDrawerScope) => ReactNode)` | — | The body (`drawer__body`), or a function of `{ close }`. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

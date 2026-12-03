@@ -112,6 +112,32 @@ NumberField — a figure you can edit (`input--num`, tabular figures), with opti
 | --- | --- | --- |
 | `label` | — |  |
 
+**React** · `import { EcoNumberField } from "react-ecosphere";` · `ref` gives the `HTMLInputElement`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | — |  |
+| `min` | `number` | — | Bounds for stepping; a stepper disables at the end of its range. |
+| `max` | `number` | — | Bounds for stepping; a stepper disables at the end of its range. |
+| `step` | `number` | `1` | Stepper increment. |
+| `stepper` | `boolean` | `false` | Show the up/down `stepper__b` buttons. |
+| `unit` | `string` | — | Unit inside the box (`input__unit`), e.g. "sec". |
+| `increaseLabel` | `string` | `"Increase"` | Stepper button names. |
+| `decreaseLabel` | `string` | `"Decrease"` | Stepper button names. |
+| `value` | `number \| null` | `null` | The number, or `null` while empty (controlled; v-model). |
+| `defaultValue` | `number \| null` | — | Initial number when uncontrolled. |
+| `onChange` | `(value: number \| null) => void` | — | The number changed: `null` when the field is emptied; nothing while the text is not a number. |
+| `label` | `ReactNode` | — | Field label (`field__l`). Text, or a node (vue-ecosphere's `#label` slot). |
+| `required` | `boolean` | — | Adds the `req` mark after the label. |
+| `hint` | `string` | — | One line of help (`field__hint`): the format or the range. |
+| `error` | `string` | — | Error text (`field__err`). Replaces the hint while set — never both. |
+| `invalid` | `boolean` | — | Invalid without a message (sets `aria-invalid`). |
+| `first` | `boolean` | — | First field in its container: drops the top margin (`field--first`). |
+| `disabled` | `boolean` | — |  |
+| `id` | `string` | — | Id for the control; generated when omitted. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

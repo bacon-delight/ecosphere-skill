@@ -100,6 +100,23 @@ ChartTooltip — the `ctip` card that opens beside the column or point under the
 | --- | --- | --- |
 | `default` | — |  |
 
+**React** · `import { EcoChartTooltip } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | — | The period: "October 2026". |
+| `total` | `string` | — | Headline figure; "—" when the period has no data. |
+| `unit` | `string` | — | The headline figure and its unit. Leave out when the rows do not add up; “—” for a gap. |
+| `rows` | `ChartTooltipRow[]` | `[]` | One per series, in the order the marks sit on screen (top segment first). A row without slot is a plain figure. |
+| `note` | `string` | — | One line of context: “Held until 1 July 2024”. |
+| `open` | `boolean` | `false` | Shown (removes `hidden`). |
+| `anchor` | `ChartAnchor \| null` | — | The mark, in px relative to `chart__fig`. The card is placed beside it and clamped to the frame. |
+| `inline` | `boolean` | `false` | Render in flow (for documentation and static cards) instead of absolutely placed. |
+| `onClose` | `() => void` | — | Escape was pressed while the card was open. |
+| `children` | `ReactNode` | — | Extra content at the end of the card. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

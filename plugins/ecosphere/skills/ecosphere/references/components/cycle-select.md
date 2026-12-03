@@ -76,6 +76,22 @@ CycleSelect — the header control that says which cycle, year or term the whole
 | `update:open` | `value: boolean` |  |
 | `update:modelValue` | `value: V \| null` |  |
 
+**React** · `import { EcoCycleSelect } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` (required) | `EcoOption<V>[]` | — | { label, value, disabled? } |
+| `label` (required) | `string` | — | The scope's key, e.g. "Cycle", "Term", "Year". |
+| `disabled` | `boolean` | `false` | Disable the trigger. |
+| `value` | `V \| null` | `null` | The chosen value, or `null` (controlled; v-model). |
+| `defaultValue` | `V \| null` | — | Initial value when uncontrolled. |
+| `onChange` | `(value: V \| null) => void` | — | A value was chosen. |
+| `open` | `boolean` | `false` | Whether the menu is open (controlled; v-model:open). |
+| `defaultOpen` | `boolean` | — | Initial value when uncontrolled. Whether the menu is open. |
+| `onOpenChange` | `(open: boolean) => void` | — | Whether the menu is open. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

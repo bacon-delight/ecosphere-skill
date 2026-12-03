@@ -93,3 +93,22 @@ Button — one `primary` (or `danger`) per region; everything else secondary, te
 | Slot | Slot props | Description |
 | --- | --- | --- |
 | `default` | — |  |
+
+**React** · `import { EcoButton } from "react-ecosphere";` · `ref` gives the `HTMLButtonElement | HTMLAnchorElement`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"primary" \| "secondary" \| "tertiary" \| "danger" \| "onfill" \| "ghostfill"` | `"secondary"` | Visual weight. One primary (or danger) per region. |
+| `size` | `"md" \| "sm"` | `"md"` | Small buttons sit inside rows and cards. |
+| `wide` | `boolean` | `false` | Fill the container width. |
+| `icon` | `IconName` | — | Leading RemixIcon name. |
+| `iconEnd` | `IconName` | — | Trailing arrow-style icon (rendered with the `arr` nudge). |
+| `label` | `string` | — | Text label; `children` override it. |
+| `type` | `"button" \| "submit" \| "reset"` | `"button"` | Native button type. |
+| `disabled` | `boolean` | `false` | Pair with text that explains why. |
+| `loading` | `boolean` | `false` | The action is running: a spinner replaces the leading icon, `aria-busy` and `aria-disabled` are set, and clicks (and form submits) are ignored. The button keeps its variant colour (`is-loading`) and its focus. An `href` button renders as a button meanwhile. |
+| `href` | `string` | — | Render as a link. |
+| `onClick` | `(event: MouseEvent<HTMLButtonElement \| HTMLAnchorElement>) => void` | — |  |
+| `children` | `ReactNode` | — |  |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

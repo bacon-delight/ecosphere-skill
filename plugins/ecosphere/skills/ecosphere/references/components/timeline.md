@@ -68,6 +68,18 @@ Timeline — a dated group with a tile, a heading pair, and nested entries under
 | `label` | `string` | — | Trail: names what is traced ("Evidence for the price of …"). |
 | `level` | `2 \| 3 \| 4 \| 5` | `3` | Trail: heading level of each stage name. |
 
+**React** · `import { EcoTimeline } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"group" \| "trail"` | `"group"` | Dated groups with nested entries, or an evidence trail (ol.tl.tl--trail). |
+| `groups` | `EcoTimelineGroup[]` | — | Dated groups (variant "group"). Each renders its own `tl` block. |
+| `stages` | `EcoTrailStage[]` | — | Stages in order, source first (variant "trail"). |
+| `label` | `string` | — | Trail: names what is traced ("Evidence for the price of …"). |
+| `level` | `2 \| 3 \| 4 \| 5` | `3` | Trail: heading level of each stage name. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

@@ -47,6 +47,18 @@ Placeholder — the `ph` hatch for space that is empty (a book spine, an image s
 | --- | --- | --- |
 | `default` | — |  |
 
+**React** · `import { EcoPlaceholder } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `width` | `string` | — | CSS width (e.g. "120px"). Omit to size it from the layout. |
+| `height` | `string` | — | CSS height. |
+| `radius` | `string` | — | CSS border radius, e.g. "var(--r-md)". |
+| `caption` | `string` | — | Render the `scan` viewport with this caption ("Scanned sheet · page 2 of 4"). |
+| `children` | `ReactNode` | — |  |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

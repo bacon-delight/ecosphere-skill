@@ -49,3 +49,15 @@ Badge — a status label with a dot (success, warning, danger, accent, neutral),
 | Slot | Slot props | Description |
 | --- | --- | --- |
 | `default` | — |  |
+
+**React** · `import { EcoBadge } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `StatusTone` | `"neutral"` | Status tone. Status badges default to `neutral`; counts to the danger fill. |
+| `label` | `string` | — | Text label; `children` override it. |
+| `count` | `number \| string` | — | Render a notification count instead of a status. |
+| `max` | `number` | — | Cap the count, e.g. `99` shows "99+". |
+| `children` | `ReactNode` | — |  |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

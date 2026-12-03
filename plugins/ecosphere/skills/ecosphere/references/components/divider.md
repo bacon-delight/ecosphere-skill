@@ -71,3 +71,14 @@ Divider — a hairline between two runs of content that belong to the same surfa
 | Slot | Slot props | Description |
 | --- | --- | --- |
 | `default` | — |  |
+
+**React** · `import { EcoDivider } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Text set on the rule (`divider__t`); `children` override it. Without either, a plain `<hr>`. |
+| `align` | `"start" \| "center"` | `"start"` | Where the label sits: at the start of the rule (the usual case) or centred on it. |
+| `first` | `boolean` | `false` | First thing in its container: drops the top margin (`divider--first`). |
+| `children` | `ReactNode` | — |  |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

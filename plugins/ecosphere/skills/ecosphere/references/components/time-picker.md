@@ -78,6 +78,32 @@ TimePicker — a time field with a clock glyph, and the `timelist` of times that
 | --- | --- | --- |
 | `label` | — |  |
 
+**React** · `import { EcoTimePicker } from "react-ecosphere";` · `ref` gives the `HTMLInputElement`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Field label. Text or a node (`#label`). |
+| `required` | `boolean` | — | Field props. Say the timezone in the hint. |
+| `hint` | `string` | — | Field props. Say the timezone in the hint. |
+| `error` | `string` | — | Field props. Say the timezone in the hint. |
+| `invalid` | `boolean` | — | Field props. Say the timezone in the hint. |
+| `first` | `boolean` | — | Field props. Say the timezone in the hint. |
+| `disabled` | `boolean` | — | Field props. Say the timezone in the hint. |
+| `id` | `string` | — | Id of the input; generated when omitted. |
+| `placeholder` | `string` | — | Field props. Say the timezone in the hint. |
+| `step` | `number` | `30` | Minutes between options. |
+| `start` | `string` | `"08:00"` | First option, `HH:mm`. |
+| `end` | `string` | `"18:00"` | Last option, `HH:mm`. |
+| `hour12` | `boolean` | `true` | Show "09:30 AM" rather than "09:30". |
+| `value` | `string` | `""` | The time as 24-hour `HH:mm`, or `""` (controlled; v-model). |
+| `defaultValue` | `string` | — | Initial time when uncontrolled. |
+| `onChange` | `(value: string) => void` | — | The time changed (`HH:mm`, or `""` when cleared). |
+| `open` | `boolean` | `false` | Whether the list is open (controlled; v-model:open). |
+| `defaultOpen` | `boolean` | — | Initial value when uncontrolled. Whether the list is open. |
+| `onOpenChange` | `(open: boolean) => void` | — | Whether the list is open. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

@@ -87,6 +87,23 @@ Disclosure — a section that shows its summary line and hides its detail until 
 | `meta` | — |  |
 | `default` | — |  |
 
+**React** · `import { EcoDisclosure } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` (required) | `ReactNode` | — | The summary line (`disc__t`): text or a node. |
+| `count` | `number \| string` | — | Small pill for how many items the body holds (`disc__n`). |
+| `meta` | `ReactNode` | — | A figure or short fact at the end of the line (`disc__m`): "Total 4,539.25". Text or a node. |
+| `disabled` | `boolean` | `false` | Disabled-looking: nothing to show yet. Say why in `meta` ("None recorded"). |
+| `name` | `string` | — | Native exclusive-group name; normally set by `EcoDisclosureGroup exclusive`. |
+| `open` | `boolean` | `false` | Whether it is open (controlled; v-model:open). |
+| `defaultOpen` | `boolean` | — | Initial value when uncontrolled. Open state, kept in step with the native details element. |
+| `onOpenChange` | `(open: boolean) => void` | — | Open state, kept in step with the native details element. |
+| `onToggle` | `(open: boolean) => void` | — | The reader opened or closed it. |
+| `children` | `ReactNode` | — | The detail (`disc__b`). |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## EcoDisclosureGroup
 
 DisclosureGroup — the bordered `discs` accordion: one frame, hairline dividers, 48px rows. Each item opens on its own by default; `exclusive` keeps one open at a time (the native `details[name]` behaviour) for parallel, mutually exclusive answers such as FAQs. Do not nest an accordion inside an accordion.
@@ -105,6 +122,15 @@ DisclosureGroup — the bordered `discs` accordion: one frame, hairline dividers
 | Slot | Slot props | Description |
 | --- | --- | --- |
 | `default` | — |  |
+
+**React** · `import { EcoDisclosureGroup } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `exclusive` | `boolean` | `false` | One open at a time. |
+| `name` | `string` | — | Explicit group name (defaults to a generated id). |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
 
 ## Markup and usage notes
 

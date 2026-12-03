@@ -58,6 +58,20 @@ Masthead — the institution's name where a topbar would be: tall at rest, tight
 | `title` | — |  |
 | `default` | — |  |
 
+**React** · `import { EcoMasthead } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | Institution name (`mast__school`): text or a node. |
+| `eyebrow` | `ReactNode` | — | Year and term (`mast__eyebrow`): text or a node. |
+| `as` | `"h1" \| "h2" \| "p"` | `"h1"` | Heading level of the name. |
+| `scroller` | `HTMLElement \| string \| null` | `null` | The element that scrolls, or a CSS selector for it. Omit for the document; set it when the masthead sits inside a scrolling pane. |
+| `tight` | `boolean` | `false` | Pin the tightened state regardless of scroll. |
+| `rest` | `boolean` | `false` | Pin the at-rest state regardless of scroll (a static preview of the tall header). |
+| `children` | `ReactNode` | — | Content beside the name, inside `mast__in`. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

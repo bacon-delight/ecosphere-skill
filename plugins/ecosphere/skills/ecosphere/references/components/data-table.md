@@ -286,6 +286,60 @@ DataTable — the table with its working parts in one frame: a title and count w
 | `default` | — |  |
 | `footer` | — |  |
 
+**React** · `import { EcoDataTable } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | — | dtable__t in the display face, and the total beside it. |
+| `count` | `string \| number` | — | Total shown beside the title ("1,284"). |
+| `label` | `string` | — | Accessible name of the frame (defaults to `title`). |
+| `columns` | `EcoTableColumn[]` | `[]` | Passed to EcoTable; #cell-<key> and #head-<key> slots are forwarded. |
+| `rows` | `EcoTableRow[]` | `[]` | Passed to EcoTable; #cell-<key> and #head-<key> slots are forwarded. |
+| `rowKey` | `string \| ((row: EcoTableRow) => EcoRowKey)` | `"id"` | Passed to EcoTable; #cell-<key> and #head-<key> slots are forwarded. |
+| `caption` | `string` | — | Visually hidden caption (defaults to `title`). |
+| `compact` | `boolean` | `false` | Freeze the name (and selection) column and the action column; compact rows. |
+| `sticky` | `boolean` | `true` | The frame’s defaults: sticky header, one line per row, first column as row header. |
+| `nowrap` | `boolean` | `true` | The frame’s defaults: sticky header, one line per row, first column as row header. |
+| `pinFirst` | `boolean` | `false` | Freeze the name (and selection) column and the action column; compact rows. |
+| `pinLast` | `boolean` | `false` | Freeze the name (and selection) column and the action column; compact rows. |
+| `rowHeader` | `boolean` | `true` | The frame’s defaults: sticky header, one line per row, first column as row header. |
+| `selectable` | `boolean` | — |  |
+| `manualSort` | `boolean` | — | Sorting, internal unless manualSort (server-side). |
+| `loading` | `boolean` | `false` | Header stays, skeleton rows in the body, aria-busy. |
+| `maxHeight` | `string` | — | Scroll area height, e.g. "330px" (the stylesheet default is 420px). |
+| `rowLabel` | `(row: EcoTableRow) => string` | — |  |
+| `error` | `string` | `— / "Rows did not load."` | Message for a failed load; shows a notice with Retry instead of the table. |
+| `errorTitle` | `string` | `"Rows did not load."` | A notice with Retry (@retry) instead of the table. #error-actions overrides the buttons. |
+| `clearLabel` | `string` | `"Clear selection"` |  |
+| `expandable` | `EcoRowExpandable` | — | Rows that open a detail row (`renderExpanded`) under them: `true` for every row, or a function picking them. Adds a toggle column after the selection column. |
+| `expandLabel` | `EcoRowToggleLabel` | `"Show details for"` | Name of a closed row's toggle: a prefix before `rowLabel(row)` ("Show details for"), or a function of the row. |
+| `collapseLabel` | `EcoRowToggleLabel` | `"Hide details for"` | Name of an open row's toggle: a prefix before `rowLabel(row)` ("Hide details for"), or a function of the row. |
+| `expandColumnLabel` | `string` | `"Details"` | Visually hidden header of the toggle column (default "Details"). |
+| `selected` | `EcoRowKey[]` | `[]` | Selected row keys (controlled; v-model:selected). |
+| `defaultSelected` | `EcoRowKey[]` | — | Initial value when uncontrolled. |
+| `onSelectedChange` | `(selected: EcoRowKey[]) => void` | — |  |
+| `sort` | `EcoTableSort \| null` | `null` | The sort (controlled; v-model:sort). `null` is unsorted. |
+| `defaultSort` | `EcoTableSort \| null` | — | Initial value when uncontrolled. Sorting, internal unless manualSort (server-side). |
+| `onSortChange` | `(sort: EcoTableSort \| null) => void` | — | Sorting, internal unless manualSort (server-side). |
+| `expanded` | `EcoRowKey[]` | `[]` | Keys of the rows whose detail row is open (controlled; v-model:expanded). |
+| `defaultExpanded` | `EcoRowKey[]` | — | Initial value when uncontrolled. Keys of the rows whose detail row is open. |
+| `onExpandedChange` | `(expanded: EcoRowKey[]) => void` | — |  |
+| `onRetry` | `() => void` | — | Retry was pressed in the error notice. |
+| `onExpand` | `(row: EcoTableRow) => void` | — | A row's detail row opened. |
+| `onCollapse` | `(row: EcoTableRow) => void` | — | A row's detail row closed. |
+| `tools` | `ReactNode` | — | Toolbar end, beside the title (`#tools`). |
+| `bar` | `ReactNode` | — | Search and filter bar (`dtable__bar`, `#bar`). |
+| `footer` | `ReactNode` | — | Pager (`dtable__foot`, `#footer`). |
+| `renderActions` | `(scope: EcoDataTableActionsScope) => ReactNode` | — | Bulk actions in the selection bar (`#actions`). One filled button; a destructive one names the count. |
+| `errorActions` | `ReactNode` | — | Replaces the error notice's Retry button (`#error-actions`). |
+| `empty` | `ReactNode` | — | EmptyState markup in the frame when there are no rows (`#empty`). |
+| `renderCell` | `Record<string, (scope: EcoTableCellScope) => ReactNode>` | — | Cell content per column key (`#cell-<key>`), passed to the table. |
+| `renderHead` | `Record<string, (scope: EcoTableHeadScope) => ReactNode>` | — | Header content per column key (`#head-<key>`), passed to the table. |
+| `renderExpanded` | `(scope: EcoTableExpandedScope) => ReactNode` | — | Content of an open row's detail row (`#expanded`). |
+| `children` | `ReactNode` | — | Frame any other table (e.g. `EcoTreeTable`) in `dtable__scroll` instead. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

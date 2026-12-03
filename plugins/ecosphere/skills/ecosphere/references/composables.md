@@ -183,3 +183,31 @@ export function useToast() {
 	};
 }
 ````
+
+## React hooks (react-ecosphere 1.1.0)
+
+The same helpers as React hooks, with the same options. Import them with `import { … } from "react-ecosphere";`. `useToast` needs `<EcoToaster />` and `useConfirm` needs `<EcoConfirmHost />` mounted once near the root.
+
+### useConfirm
+
+Ask for a confirmation from anywhere; mount one `<EcoConfirmHost />` near the app root to show it. Questions queue and show one at a time. Not a hook in the React sense: it returns the same function every time and can be called outside components. ```ts const confirm = useConfirm(); const ok = await confirm({ title: "Delete this report?", text: "It disappears for everyone. This cannot be undone.", confirmLabel: "Delete report", cancelLabel: "Keep it", danger: true, onConfirm: () => api.deleteReport(id), // commit shows loading; throw to keep the dialog open }); ``` Resolves `true` once confirmed (after `onConfirm` succeeds), `false` on Cancel, ×, Escape or the scrim. Without a mounted host it logs one console error and resolves `false`; on the server it resolves `false`.
+
+```ts
+function useConfirm(): EcoConfirm
+```
+
+### useEcoId
+
+Stable, SSR-safe id for label/for, aria-controls and SVG gradient ids. React's own ids carry `:` or `«»`, which break `url(#…)` references and selectors, so only letters, digits, `_` and `-` are kept (still unique within the root).
+
+```ts
+function useEcoId(prefix?: string | undefined): string
+```
+
+### useToast
+
+Push toasts from anywhere (components, event handlers, plain modules); mount one `<EcoToaster />` near the app root to show them. Not a hook in the React sense: it holds no state of its own and can be called outside components. `toasts` is the queue at the moment you read it; `<EcoToaster />` is what re-renders on change. ```ts const toast = useToast(); toast.success("Destination added", { description: "Primary cluster is receiving traffic." }); ```
+
+```ts
+function useToast(): { readonly toasts: readonly Readonly<EcoToastItem>[]; push: (options: EcoToastOptions) => number; dismiss: (id: number) => void; clear: () => void; success: Shortcut; warning: Shortcut; danger: Shortcut; info: Shortcut; accent: Shortcut }
+```

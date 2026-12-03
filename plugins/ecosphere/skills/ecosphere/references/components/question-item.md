@@ -57,6 +57,21 @@ QuestionItem — a question as it appears in a paper or a marked script: number,
 | `default` | — |  |
 | `footer` | — |  |
 
+**React** · `import { EcoQuestionItem } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `number` (required) | `number \| string` | — | In a fixed 20px column; everything beneath indents to clear it. |
+| `question` | `string` | — | The question; `children` override it. |
+| `marks` | `number \| string` | — | A number renders as "5 marks"; a string is shown as given. |
+| `sources` | `string[]` | — | Provenance chips: "NCERT Physics 11 · ch 7.4". |
+| `tag` | `string` | — | A neutral badge after the sources, e.g. the cognitive level "Apply". |
+| `steps` | `EcoChecklistStep[]` | — | Mark scheme, one step per criterion with the marks awarded. |
+| `footer` | `ReactNode` | — | Content after everything else (`#footer`). |
+| `children` | `ReactNode` | — | The question as rich content; overrides `question` (the default slot). |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

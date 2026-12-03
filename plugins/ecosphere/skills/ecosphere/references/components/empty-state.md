@@ -68,3 +68,19 @@ EmptyState — icon, display headline, one line of help, one primary. Two jobs n
 | `title` | — |  |
 | `default` | — |  |
 | `action` | — |  |
+
+**React** · `import { EcoEmptyState } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icon` | `IconName` | `"inbox-line"` | RemixIcon name in the round well. |
+| `title` | `ReactNode` | — | Headline. Pass a node for the one `em` that carries the accent: `<>Nothing here <em>yet</em>.</>`. |
+| `text` | `string` | — | The help line; `children` override it. |
+| `actionLabel` | `string` | — | Primary action label. The `action` node overrides the button. |
+| `actionIcon` | `IconName` | — | Leading icon on the button. |
+| `as` | `"h2" \| "h3" \| "h4"` | `"h2"` | Heading level for the headline. |
+| `action` | `ReactNode` | — | Replaces the primary button (inside `tries`). |
+| `onAction` | `(event: MouseEvent<HTMLButtonElement>) => void` | — | The primary button was pressed. |
+| `children` | `ReactNode` | — |  |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

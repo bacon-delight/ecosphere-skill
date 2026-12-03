@@ -67,6 +67,18 @@ PageHeader — eyebrow, title, one sentence of what the screen governs, and the 
 | `description` | — |  |
 | `actions` | — |  |
 
+**React** · `import { EcoPageHeader } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | The title (`ptitle`): text or a node. |
+| `eyebrow` | `ReactNode` | — | Small caps label above the title: text or a node. |
+| `description` | `ReactNode` | — | One sentence, capped at 64ch (`psub`): text or a node. |
+| `as` | `"h1" \| "h2" \| "h3"` | `"h2"` | Heading level of the title. |
+| `actions` | `ReactNode` | — | One primary and the rest secondary or tertiary (`pacts`); they wrap rather than compress. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

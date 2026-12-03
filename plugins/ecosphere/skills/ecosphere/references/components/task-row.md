@@ -73,6 +73,30 @@ TaskRow — a row that owes you an action: media, a two-line body with a due dat
 | `meta` | — |  |
 | `actions` | — |  |
 
+**React** · `import { EcoTaskRow } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` (required) | `string` | — | The top line. |
+| `subtitle` | `string` | — | The top line. |
+| `description` | `string` | — | Body sentence; `children` override it. |
+| `media` | `ReactNode` | — | Media text in the avatar, e.g. "01" or initials. Any other node replaces the avatar (vue-ecosphere's `#media` slot). |
+| `due` | `string` | `— / "Due"` | Due date, shown as "Due **Jul 24**". |
+| `dueLabel` | `string` | `"Due"` | Renders “Due <b>Jul 24</b>”. The #meta slot overrides it. |
+| `meta` | `ReactNode` | — | Replaces the due line (`#meta`). |
+| `actionLabel` | `string` | — | Primary action label, e.g. "Renew now". |
+| `snoozeLabel` | `string` | `"Snooze"` | Their titles; the aria-label adds the row title. |
+| `dismissLabel` | `string` | `"Dismiss"` | Their titles; the aria-label adds the row title. |
+| `snooze` | `boolean` | `true` | Show the snooze / dismiss icon buttons. |
+| `dismiss` | `boolean` | `true` | Show the outlined icon buttons. |
+| `actions` | `ReactNode` | — | Replaces the primary and the two icon buttons (`#actions`). |
+| `onAction` | `() => void` | — | Button clicks. The #actions slot replaces all three. |
+| `onSnooze` | `() => void` | — | Button clicks. The #actions slot replaces all three. |
+| `onDismiss` | `() => void` | — | Button clicks. The #actions slot replaces all three. |
+| `children` | `ReactNode` | — | Body content; overrides `description` (the default slot). |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## EcoTaskRows
 
 TaskRows — wrap task rows in it: it owns the surface, the border and the dividers, so a row is never flush against whatever happens to contain it.
@@ -84,3 +108,7 @@ TaskRows — wrap task rows in it: it owns the surface, the border and the divid
 | Slot | Slot props | Description |
 | --- | --- | --- |
 | `default` | — |  |
+
+**React** · `import { EcoTaskRows } from "react-ecosphere";`
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

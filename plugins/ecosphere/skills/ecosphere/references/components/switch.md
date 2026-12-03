@@ -116,3 +116,21 @@ Switch — an on/off setting that takes effect the moment it flips ("Email me wh
 | --- | --- | --- |
 | `default` | — |  |
 | `hint` | — |  |
+
+**React** · `import { EcoSwitch } from "react-ecosphere";` · `ref` gives the `HTMLInputElement`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Visible label beside the track: the thing that is true while it is on. `children` override it. |
+| `hint` | `ReactNode` | — | Second line under the label (`switch__h`), wired with `aria-describedby`; say why it is disabled here. Text or a node (`#hint`). |
+| `disabled` | `boolean` | `false` | Say why in the hint. |
+| `loading` | `boolean` | `false` | A save in flight: `aria-busy`, a small indicator in the thumb, and the switch ignores input. |
+| `size` | `"md" \| "sm"` | `"md"` | `sm` for dense rows and table cells. |
+| `name` | `string` | — | Native name attribute; the form posts `on` (or `value`) while it is on. |
+| `id` | `string` | — | Input id; generated when omitted. |
+| `checked` | `boolean` | — | On state (controlled; v-model). |
+| `defaultChecked` | `boolean` | — | Initial on state when uncontrolled. |
+| `onChange` | `(checked: boolean) => void` | — | The on state changed (receives the new state, not the event). |
+| `children` | `ReactNode` | — |  |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

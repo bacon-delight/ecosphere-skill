@@ -84,3 +84,20 @@ Notice — an inline plan or limit notice: an icon, a bold fact then what it mea
 | --- | --- | --- |
 | `default` | — |  |
 | `action` | — |  |
+
+**React** · `import { EcoNotice } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | — | The fact, set in bold ("You have used all 20 requests on your plan today."). |
+| `text` | `string` | — | What it means; `children` override it. |
+| `tone` | `EcoNoticeTone` | `"warning"` | Status colour of the stripe, icon and action link. `warning` is the original look. |
+| `icon` | `IconName` | — | Leading icon; defaults to the tone's (`information-line`, `checkbox-circle-line`, `close-circle-line`). |
+| `action` | `ReactNode` | — | The action: a label renders the action link (calls `onAction`); any other node replaces the link (the `#action` slot). |
+| `dismissible` | `boolean` | `false` | Adds a small × button that calls `onDismiss`; the parent removes the notice. |
+| `dismissLabel` | `string` | `"Dismiss"` | Accessible name of the × button. |
+| `onAction` | `() => void` | — | The action link was pressed. |
+| `onDismiss` | `() => void` | — | The × was pressed. |
+| `children` | `ReactNode` | — | Replaces `text` (the default slot). |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

@@ -70,6 +70,30 @@ RadarChart — a profile across five to seven measures on one shared scale: a we
 | `actions` | — |  |
 | `footer` | — |  |
 
+**React** · `import { EcoRadarChart } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `axes` (required) | `string[]` | — | Five to seven measure names, clockwise from twelve o'clock. |
+| `series` (required) | `RadarSeries[]` | — | One or two shapes. |
+| `max` | `number` | `100` | The shared scale's top (default 100). |
+| `size` | `number` | `260` | viewBox size; the web's radius is half of it less 38. |
+| `rings` | `number` | `4` | Rings on the web. |
+| `legendValue` | `(s: RadarSeries) => string` | `mean score` | Legend figure per series. Default: the mean score, rounded. |
+| `valueFormat` | `ChartFormat` | — |  |
+| `title` | `string` | — | Head and the svg label; every score is appended to the label. |
+| `subtitle` | `string` | — | Head and the svg label; every score is appended to the label. |
+| `caption` | `string` | — | Head and the svg label; every score is appended to the label. |
+| `ariaLabel` | `string` | — | Head and the svg label; every score is appended to the label. |
+| `legend` | `boolean` | `true` |  |
+| `emptyTitle` | `string` | `"No scores yet"` |  |
+| `emptyText` | `string` | `"The profile appears once every measure has a score."` |  |
+| `head` | `ReactNode` | — | Replaces the whole head (title, sub-title and actions). |
+| `actions` | `ReactNode` | — | Beside the title in `chart__head`: a Chart \| Table toggle, a menu. |
+| `footer` | `ReactNode` | — | After the legend and the caption. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

@@ -91,6 +91,34 @@ LineChart — change over time: a 2px line per series in its slot, a dot on the 
 | `actions` | — |  |
 | `footer` | — |  |
 
+**React** · `import { EcoLineChart } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `labels` (required) | `string[]` | — | x labels, thinned to the width. |
+| `series` (required) | `ChartSeries[]` | — | Two to four series, in slot order. |
+| `emphasis` | `number \| string` | — | The one series the story is about (index or name); the others turn grey and lose their labels. |
+| `endLabels` | `boolean` | `undefined` | Value beside each line's last point. Default: on for four series or fewer. |
+| `valueFormat` | `ChartFormat` | — | Figures and y ticks. |
+| `tickFormat` | `ChartFormat` | — | Figures and y ticks. |
+| `titles` | `string[]` | — | Long period names for the tooltip ("October 2026"). |
+| `height` | `number` | `240 / measured` | viewBox size. |
+| `width` | `number` | `240 / measured` | viewBox size. |
+| `title` | `string` | — | Head, closing chart__sub and the svg label. |
+| `subtitle` | `string` | — | Head, closing chart__sub and the svg label. |
+| `caption` | `string` | — | Head, closing chart__sub and the svg label. |
+| `ariaLabel` | `string` | — | Head, closing chart__sub and the svg label. |
+| `legend` | `boolean` | `true` | A line-key legend from two series, with each line's latest value. |
+| `emptyTitle` | `string` | `"No data yet"` |  |
+| `emptyText` | `string` | `"Lines appear after the first period closes."` |  |
+| `tooltip` | `(index: number) => ChartTooltipData` | — |  |
+| `onActiveChange` | `(index: number \| null) => void` | — | The period under the pointer or focus, or `null` when none. |
+| `head` | `ReactNode` | — | Replaces the whole head (title, sub-title and actions). |
+| `actions` | `ReactNode` | — | Beside the title in `chart__head`: a Chart \| Table toggle, a menu. |
+| `footer` | `ReactNode` | — | After the legend and the caption. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

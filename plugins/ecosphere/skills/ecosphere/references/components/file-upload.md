@@ -130,6 +130,36 @@ FileUpload — the `upload` panel opens a hidden file input from a real button, 
 | --- | --- | --- |
 | `label` | — |  |
 
+**React** · `import { EcoFileUpload } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Field label. Text or a node (`#label`). |
+| `required` | `boolean` | — | Field props. The error turns the panel is-invalid. |
+| `hint` | `string` | — | Field props. The error turns the panel is-invalid. |
+| `error` | `string` | — | Panel-level error, e.g. "Choose at least one valid PDF to upload." |
+| `first` | `boolean` | — | Field props. The error turns the panel is-invalid. |
+| `disabled` | `boolean` | — | Field props. The error turns the panel is-invalid. |
+| `accept` | `string` | `— / true / —` | Native `accept`, e.g. ".pdf,application/pdf". |
+| `multiple` | `boolean` | `true` | Files that fail these are queued as Check file, never uploaded. |
+| `maxSize` | `number` | `— / true / —` | Largest file in bytes; bigger files are queued as "Check file". |
+| `icon` | `IconName` | `"file-line"` | File-type tile and row icon. |
+| `emptyTitle` | `string` | `"Choose your files"` | Panel copy; it changes with the count. |
+| `emptyHint` | `string` | `"Select one or more files from your computer"` | Panel copy; it changes with the count. |
+| `chosenHint` | `string` | `"Add more files or review your selection below"` | Panel copy; it changes with the count. |
+| `chooseLabel` | `string` | `"Choose files"` | Button text and the queue's name. |
+| `addLabel` | `string` | `"Add more"` | Button text and the queue's name. |
+| `listLabel` | `string` | `"Selected files"` | Button text and the queue's name. |
+| `status` | `(file: File) => EcoFileStatus` | — | Upload state per file (waiting when undefined). |
+| `validate` | `(file: File) => string` | — | Your own validation: return the problem in the reader's terms, or nothing. |
+| `value` | `File[]` | `[]` | The queued files (controlled; v-model). |
+| `defaultValue` | `File[]` | — | Initial queue when uncontrolled. |
+| `onChange` | `(files: File[]) => void` | — | The queue changed. |
+| `onFiles` | `(files: File[]) => void` | — | Files just picked or dropped (after de-duplication). |
+| `onRemove` | `(file: File) => void` | — | A file was removed from the queue. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

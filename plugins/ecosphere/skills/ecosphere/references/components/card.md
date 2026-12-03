@@ -70,3 +70,20 @@ Card — the resting surface: `--el-rest` and nothing more, and it does not lift
 | `actions` | — |  |
 | `default` | — |  |
 | `footer` | — |  |
+
+**React** · `import { EcoCard } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `eyebrow` | `ReactNode` | — | Small caps label at the top of the head (text or a node). |
+| `title` | `ReactNode` | — | Card title (`card-title`), text or a node. |
+| `as` | `"h2" \| "h3" \| "h4"` | `"h2"` | Heading level of the title. |
+| `tag` | `ElementType` | `"div"` | Element to render. |
+| `flush` | `boolean` | `false` | Drop the body padding (tables, timetables and charts that run to the edge). |
+| `bodyStyle` | `CSSProperties` | `—` | Inline style on `card__body`, as the artifact uses for a chart under a stat head (`paddingTop: 6`). |
+| `head` | `ReactNode` | — | More content under the eyebrow on the left of the head (a stat value). |
+| `actions` | `ReactNode` | — | Controls on the right of the head: a link, a range picker, icon buttons. |
+| `footer` | `ReactNode` | — | After the body, edge to edge. |
+| `children` | `ReactNode` | — | The body (`card__body`). |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

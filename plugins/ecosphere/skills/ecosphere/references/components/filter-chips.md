@@ -90,6 +90,20 @@ FilterChips — one chip per filterable column, each opening its own menu: a che
 | `update:modelValue` | `value: EcoFilterValues` |  |
 | `change` | `key: string, value: EcoFilterValue \| undefined` |  |
 
+**React** · `import { EcoFilterChips } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `filters` (required) | `EcoFilter[]` | — | { key, label, kind?: 'options' \| 'range' \| 'exact', options?, noun?, apply?, hint? }, in the table's column order. |
+| `label` | `string` | `"Filters"` | Accessible name of the row ("Filter requests"). |
+| `clearAllLabel` | `string` | `"Clear filters"` | The link after the last chip, shown only while something is filtered. |
+| `value` | `EcoFilterValues` | `{}` | Current values, keyed by filter key (controlled; v-model). |
+| `defaultValue` | `EcoFilterValues` | — | Initial value when uncontrolled. Current values, keyed by filter key. |
+| `onChange` | `(values: EcoFilterValues) => void` | — | The values changed (every change, Clear filters included). |
+| `onFilterChange` | `(key: string, value: EcoFilterValue) => void` | — | One filter changed (vue-ecosphere's `change` event). Not called by Clear filters. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

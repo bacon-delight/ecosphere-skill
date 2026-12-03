@@ -114,6 +114,25 @@ BarList — a ranked list of named values: a two-line label, the value, its shar
 | --- | --- | --- |
 | `update:expanded` | `value: boolean` |  |
 
+**React** · `import { EcoBarList } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` (required) | `BarListItem[]` | — | Rows in rank order. |
+| `title` | `string` | — | Group title (`h4.barlist__t`), for two related rankings. |
+| `limit` | `number` | — | Show the top N and a "Show all" button. |
+| `noun` | `string` | `"items"` | What the rows are, for the footer caption: "product lines". |
+| `total` | `number` | — | The whole the shares are of (including rows the list does not show). Default: the sum. |
+| `showShare` | `boolean` | `true` | Print the share column. Leave it off where a share means nothing, as with changes. |
+| `scaleMax` | `number` | — | Scale bars to this instead of the largest item (share one scale across groups). |
+| `valueFormat` | `ChartFormat` | — | Formats a value when the item has no display text. |
+| `emptyText` | `string` | `"Nothing recorded yet."` | Text when there are no rows: "No sales recorded for this store in May." |
+| `expanded` | `boolean` | `false` | Whether every row is shown (controlled; v-model:expanded). |
+| `defaultExpanded` | `boolean` | — | Initial value when uncontrolled. Whether every row is shown (`v-model:expanded`). |
+| `onExpandedChange` | `(expanded: boolean) => void` | — | Whether every row is shown. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

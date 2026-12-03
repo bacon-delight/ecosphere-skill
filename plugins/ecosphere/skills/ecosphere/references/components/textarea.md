@@ -110,6 +110,27 @@ Textarea — the multi-line field in three heights: `sm` for a sentence, `md` fo
 | --- | --- | --- |
 | `label` | — |  |
 
+**React** · `import { EcoTextarea } from "react-ecosphere";` · `ref` gives the `HTMLTextAreaElement`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | — | Native textarea attributes. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | A sentence, a paragraph, a handover note. |
+| `maxLength` | `number` | — | Character limit: shows the `charcount`. Not enforced natively, so the over-limit state can show. |
+| `value` | `string` | `""` | The text (controlled; v-model). |
+| `defaultValue` | `string` | — | Initial text when uncontrolled. |
+| `onChange` | `(value: string) => void` | — | The text changed (receives the value, not the event). |
+| `label` | `ReactNode` | — | Field label (`field__l`). Text, or a node (vue-ecosphere's `#label` slot). |
+| `required` | `boolean` | — | Adds the `req` mark after the label. |
+| `hint` | `string` | — | One line of help (`field__hint`): the format or the range. |
+| `error` | `string` | — | Error text (`field__err`). Replaces the hint while set — never both. |
+| `invalid` | `boolean` | — | Invalid without a message (sets `aria-invalid`). |
+| `first` | `boolean` | — | First field in its container: drops the top margin (`field--first`). |
+| `disabled` | `boolean` | — | Native textarea attributes. |
+| `id` | `string` | — | Id for the control; generated when omitted. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

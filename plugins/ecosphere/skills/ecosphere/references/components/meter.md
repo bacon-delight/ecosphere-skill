@@ -64,6 +64,19 @@ Meter — one proportion, as a 6px bar (one column of many: a table cell, beside
 | --- | --- | --- |
 | `default` | — |  |
 
+**React** · `import { EcoMeter } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` (required) | `number` | — | Proportion, 0–100. |
+| `form` | `MeterForm` | `"bar"` | Bar for one column of many; ring for a single figure leading a card. |
+| `state` | `MeterState` | — | Colours the fill by state. Only where high and low genuinely mean good and bad. |
+| `label` | `string` | — | Ring caption below the figure ("Attendance"). |
+| `showValue` | `boolean` | `true` | Show the figure beside a bar. Off only when the figure is printed elsewhere in the row. |
+| `children` | `ReactNode` | — | Replaces the figure. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

@@ -225,6 +225,46 @@ BarChart — magnitude compared across periods or categories: flat columns or ba
 | `actions` | — |  |
 | `footer` | — |  |
 
+**React** · `import { EcoBarChart } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `labels` (required) | `string[]` | — | Period or category labels on the axis ("Mar", "Site reliability"). |
+| `data` | `(number \| null)[]` | `[]` | One series: a value per label. |
+| `series` | `ChartSeries[]` | — | Stacked series, bottom segment first (largest at the bottom). |
+| `form` | `BarChartForm` | `"columns"` | Defaults to `stacked` when `series` is given, else `columns`. |
+| `ghost` | `(number \| null)[]` | — | Last period's values for the `ghost` form. |
+| `name` | `string` | `"This year"` | Legend name of this period (`ghost` form). |
+| `ghostName` | `string` | `"Last year"` | Legend name of the ghost line. |
+| `current` | `number \| string` | `latest` | Highlighted label (index or label text): `xl on`, and the emphasised bar. Defaults to the latest. |
+| `target` | `number` | — | A target hairline with its label. |
+| `targetLabel` | `string` | — | A target hairline with its label; the tooltip gives the distance from it. |
+| `titles` | `string[]` | — | Long period names for the tooltip and the hit labels ("October 2026"). Default: `labels`. |
+| `unit` | `string` | — | Unit after the figure: "requests closed", "open". |
+| `valueFormat` | `ChartFormat` | — | Formats every figure in the tooltip and the hit labels. |
+| `capFormat` | `ChartFormat` | — | Formats cap labels and legend values (e.g. "$74.9k"). Default: `valueFormat`. |
+| `tickFormat` | `ChartFormat` | — | Formats y ticks. Default: `capFormat`. |
+| `axis` | `boolean` | `undefined` | Show a y-axis with dashed gridlines. Default: on for `ghost`, and for `stacked` past 8 periods. |
+| `height` | `number` | `234 / measured` | viewBox height (px at the measured width). Default 234; horizontal grows with the rows. |
+| `width` | `number` | `234 / measured` | Fix the viewBox width instead of measuring the frame. |
+| `nameWidth` | `number` | `132` | Space for the names in the horizontal form. |
+| `total` | `number` | — | Denominator for the share in the horizontal form. Default: the sum of `data`. |
+| `title` | `string` | — | chart__head and a closing chart__sub. Slots head, actions and footer override them. |
+| `subtitle` | `string` | — | chart__head and a closing chart__sub. Slots head, actions and footer override them. |
+| `caption` | `string` | — | chart__head and a closing chart__sub. Slots head, actions and footer override them. |
+| `ariaLabel` | `string` | — | Label of the svg group. Each band's hit area has its own complete label. |
+| `legend` | `boolean` | `true` |  |
+| `emptyTitle` | `string` | `"No data yet"` | chart__empty at the chart's height when there is no data. |
+| `emptyText` | `string` | `"Bars appear once the first period has a value."` | chart__empty at the chart's height when there is no data. |
+| `tooltip` | `(index: number) => ChartTooltipData` | — | Override the tooltip card for a band. |
+| `pointLabel` | `(index: number) => string` | — | Override the hit area's label for a band. |
+| `onActiveChange` | `(index: number \| null) => void` | — | The band under the pointer or focus, or `null` when none. |
+| `head` | `ReactNode` | — | Replaces the whole head (title, sub-title and actions). |
+| `actions` | `ReactNode` | — | Beside the title in `chart__head`: a Chart \| Table toggle, a menu. |
+| `footer` | `ReactNode` | — | After the legend and the caption. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

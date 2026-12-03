@@ -111,3 +111,46 @@ ComposeModal — the centred new-message window for long-form composition: To (w
 | --- | --- | --- |
 | `to` | — |  |
 | `rail` | — |  |
+
+**React** · `import { EcoComposeModal } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `"New message"` | cmodal__t. |
+| `toPlaceholder` | `string` | `"Search your directory, or type an address"` |  |
+| `subjectPlaceholder` | `string` | `"What is this about?"` |  |
+| `bodyPlaceholder` | `string` | `"Write your message"` |  |
+| `sendLabel` | `string` | `"Send"` | Primary action. Disabled until To and a subject or message are filled (or sendEnabled). |
+| `schedulable` | `boolean` | `true` | Show the schedule-send chevron beside Send (calls `onSchedule`). |
+| `when` | `string` | — | Scheduled time shown in the footer (`cwhen`), e.g. "Tomorrow, 09:00". |
+| `sendEnabled` | `boolean` | `false` | Allow sending even when To or the message is empty. |
+| `sendLoading` | `boolean` | `false` | The send is running: Send shows a spinner (`aria-busy`, clicks ignored), the schedule chevron is held, and ×, Discard and Escape do nothing. Close the window yourself when it succeeds; clear the flag on failure so the draft stays and the user can retry. |
+| `dismissible` | `boolean` | `false` | Close on a scrim click (default false: a draft is not thrown away by a stray click). |
+| `open` | `boolean` | `false` | Whether the window is open (controlled; v-model:open). |
+| `defaultOpen` | `boolean` | — | Initial value when uncontrolled. Shows cmodal and cscrim (teleported to body). Escape and × close it; focus is trapped and returns. |
+| `onOpenChange` | `(open: boolean) => void` | — | Shows cmodal and cscrim (teleported to body). Escape and × close it; focus is trapped and returns. |
+| `to` | `string` | `""` | The To field (controlled; v-model:to). |
+| `defaultTo` | `string` | — | Initial value when uncontrolled. The fields. Cc and Bcc rows appear when their toggle is pressed. |
+| `onToChange` | `(to: string) => void` | — | The fields. Cc and Bcc rows appear when their toggle is pressed. |
+| `cc` | `string` | `""` | The Cc field (controlled; v-model:cc). |
+| `defaultCc` | `string` | — | Initial value when uncontrolled. The fields. Cc and Bcc rows appear when their toggle is pressed. |
+| `onCcChange` | `(cc: string) => void` | — |  |
+| `bcc` | `string` | `""` | The Bcc field (controlled; v-model:bcc). |
+| `defaultBcc` | `string` | — | Initial value when uncontrolled. The fields. Cc and Bcc rows appear when their toggle is pressed. |
+| `onBccChange` | `(bcc: string) => void` | — |  |
+| `subject` | `string` | `""` | The Subject field (controlled; v-model:subject). |
+| `defaultSubject` | `string` | — | Initial value when uncontrolled. The fields. Cc and Bcc rows appear when their toggle is pressed. |
+| `onSubjectChange` | `(subject: string) => void` | — |  |
+| `body` | `string` | `""` | The message (controlled; v-model:body). |
+| `defaultBody` | `string` | — | Initial value when uncontrolled. The fields. Cc and Bcc rows appear when their toggle is pressed. |
+| `onBodyChange` | `(body: string) => void` | — |  |
+| `onSend` | `(message: EcoComposeMessage) => void` | — | Send was pressed with a sendable draft. |
+| `onSchedule` | `() => void` | — | The schedule chevron was pressed. |
+| `onAttach` | `() => void` | — | The attach button was pressed. |
+| `onDiscard` | `() => void` | — | Discard was pressed (the window then closes). |
+| `onFormat` | `(kind: EcoComposeFormat) => void` | — | A formatting-bar button was pressed. |
+| `onClose` | `() => void` | — | Closed by any route. |
+| `toField` | `ReactNode` | — | Replaces the To input, e.g. with a recipient picker (the `#to` slot). |
+| `rail` | `ReactNode` | — | Record context in the `crail` side panel (the `#rail` slot; adds `has-rail`). |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

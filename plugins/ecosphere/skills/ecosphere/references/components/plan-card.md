@@ -73,6 +73,22 @@ PlanCard — a price card: eyebrow (what it is filed under), a promise as the ti
 | `features` | — |  |
 | `action` | — |  |
 
+**React** · `import { EcoPlanCard } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `eyebrow` | `string` | — | Tier name ("Foundation"). |
+| `title` (required) | `string` | — | The promise ("Practice that marks itself"). |
+| `price` (required) | `string` | — | Price figure ("₹499"). |
+| `period` | `string` | — | Period beside the price ("/ month"). |
+| `features` | `string[] \| ReactNode` | `[]` | What is included. An array of strings renders one checked `li` per entry; any other node (your own `<li>` elements) replaces the list items. |
+| `actionLabel` | `string` | `"Choose this plan"` | Button label. The `action` node overrides the button. |
+| `picked` | `boolean` | `false` | The recommended plan (`plan--pick`, primary button). |
+| `action` | `ReactNode` | — | Replaces the button (inside `plan__f`). |
+| `onChoose` | `(event: MouseEvent<HTMLButtonElement>) => void` | — | The plan's button was pressed. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

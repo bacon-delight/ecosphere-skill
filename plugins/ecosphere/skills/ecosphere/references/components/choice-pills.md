@@ -87,6 +87,23 @@ ChoicePills — many small values chosen at once: sections, working days, period
 | --- | --- | --- |
 | `add` | — |  |
 
+**React** · `import { EcoChoicePills } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` (required) | `EcoOption<V>[]` | — | Short values in a closed set. |
+| `label` | `string` | — | Accessible name of the group. |
+| `addable` | `boolean` | `false` | Show the trailing `pill--add`. |
+| `addLabel` | `string` | `"Add"` | Text of the add pill (or use the #add slot). |
+| `add` | `ReactNode` | — | Content of the `pill--add` button (vue-ecosphere's `#add` slot); defaults to `addLabel`. |
+| `disabled` | `boolean` | `false` | Disable every pill. |
+| `value` | `V[]` | `[]` | The picked values (controlled; v-model). |
+| `defaultValue` | `V[]` | — | Initial picked values when uncontrolled. |
+| `onChange` | `(value: V[]) => void` | — | The picked values changed. |
+| `onAdd` | `() => void` | — | The `pill--add` button was pressed. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

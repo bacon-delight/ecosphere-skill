@@ -83,3 +83,15 @@ Spinner — a ring that says work is in flight: a save, a refresh, a region bein
 | Slot | Slot props | Description |
 | --- | --- | --- |
 | `default` | — |  |
+
+**React** · `import { EcoSpinner } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Ring size: `sm` (16px, inline with text), `md` (24px), `lg` (36px, a whole panel). |
+| `label` | `string` | `"Loading"` | Accessible name, rendered in a visually hidden `sr` span inside the `role="status"` element. Pass `""` only when the spinner sits inside a control that is already marked busy (`aria-busy`): it then renders decoratively (`aria-hidden`, no status role). |
+| `caption` | `string` | — | Visible line under the ring that says what is happening. |
+| `spinning` | `boolean` | `true` | Show the ring (and, when wrapping content, the mask). Default true. |
+| `children` | `ReactNode` | — | Content to wrap: it stays in place, dimmed under a mask, `aria-busy` and inert while spinning. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

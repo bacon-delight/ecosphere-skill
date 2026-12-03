@@ -106,6 +106,33 @@ ListRow — the workhorse list row: leading star toggle, avatar, a title/subtitl
 | `badge` | — |  |
 | `meta` | — |  |
 
+**React** · `import { EcoListRow } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | The title. A string also names the star and overflow buttons ("Star Deploy request"); any other node renders as given (vue-ecosphere's `#title` slot) and leaves those names bare. |
+| `subtitle` | `ReactNode` | — | Second line part; a node renders as given (`#subtitle`). |
+| `preview` | `ReactNode` | — | The part that truncates; a node renders as given (`#preview`). |
+| `initials` | `string` | — | Avatar initials; `avatar` overrides it. |
+| `avatar` | `ReactNode` | — | Replaces the initials avatar (`#avatar`). |
+| `read` | `boolean` | `false` | Settled (read) row. Unread rows show the dot and an `sr` "Unread". |
+| `selected` | `boolean` | `false` | Selected row (`is-sel`). |
+| `starrable` | `boolean` | `true` | Show the leading star toggle. |
+| `status` | `EcoDataBadgeTone` | — | Status badge tone; pair with `statusLabel`, or use `badge`. |
+| `statusLabel` | `string` | — | Status badge; or use the #badge slot. |
+| `statusDot` | `boolean` | `true` | Show the badge dot (the neutral "Archived" badge in the artifact has none). |
+| `badge` | `ReactNode` | — | Replaces the status badge (`#badge`). |
+| `meta` | `ReactNode` | — | Time or date at the end of the row; a node renders as given (`#meta`). |
+| `moreButton` | `boolean` | `true` | Show the overflow button. |
+| `moreExpanded` | `boolean` | `true / false` | `aria-expanded` of the overflow button while its menu is open. |
+| `starred` | `boolean` | `false` | The star toggle (controlled; v-model:starred). |
+| `defaultStarred` | `boolean` | — | Initial value when uncontrolled. The leading star toggle (aria-pressed). |
+| `onStarredChange` | `(starred: boolean) => void` | — | The leading star toggle (aria-pressed). |
+| `onOpen` | `(event: MouseEvent<HTMLDivElement> \| KeyboardEvent<HTMLDivElement>) => void` | — | The row was clicked, or Enter / Space pressed while it has focus. |
+| `onMore` | `(event: MouseEvent<HTMLButtonElement>) => void` | — | The overflow button was clicked. Open a Menu from it. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## EcoListRows
 
 ListRows — the surface that holds a stack of `EcoListRow`s and owns their dividers.
@@ -117,3 +144,7 @@ ListRows — the surface that holds a stack of `EcoListRow`s and owns their divi
 | Slot | Slot props | Description |
 | --- | --- | --- |
 | `default` | — |  |
+
+**React** · `import { EcoListRows } from "react-ecosphere";`
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

@@ -2,6 +2,8 @@
 
 Every public export of vue-ecosphere 1.1.0, by group. Each line links to the reference file with its examples, full API (props, events, slots, v-model) and markup notes. Register all components with `app.use(Ecosphere)` or import each by name.
 
+react-ecosphere 1.1.0 has every component below under the same name (`import { EcoButton } from "react-ecosphere";`). Each reference file adds its React props after the Vue API, and React samples next to the Vue ones.
+
 ## Actions
 
 - `EcoButton` — One `primary` (or `danger`) per region; everything else secondary, tertiary or an icon button. → [components/button.md](components/button.md)

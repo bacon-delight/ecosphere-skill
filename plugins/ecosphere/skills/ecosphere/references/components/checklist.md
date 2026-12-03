@@ -59,6 +59,16 @@ Checklist — two thin rows that carry an audit trail: `step` for what was satis
 | --- | --- | --- |
 | `default` | — |  |
 
+**React** · `import { EcoChecklist } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `steps` | `EcoChecklistStep[]` | — | One step per criterion or prerequisite. |
+| `parts` | `EcoBreakdownPart[]` | — | The breakdown under a total. |
+| `children` | `ReactNode` | — | Further rows after the steps and parts. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

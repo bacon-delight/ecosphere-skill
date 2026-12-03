@@ -1,7 +1,7 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "ecosphere",
-	"version": "1.1.0",
+	"version": "1.2.0",
 	"description": "Build and migrate Vue and React UIs with the Ecosphere design system (vue-ecosphere, react-ecosphere): the full component API, examples, design tokens and rules, plus a migration playbook from Ant Design and other kits.",
 	"author": {
 		"name": "bacon-delight",

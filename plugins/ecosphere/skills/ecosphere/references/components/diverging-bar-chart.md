@@ -97,6 +97,32 @@ DivergingBarChart — two opposed amounts per period, growing up and down from o
 | `actions` | — |  |
 | `footer` | — |  |
 
+**React** · `import { EcoDivergingBarChart } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` (required) | `DivergingDatum[]` | — | Per period: label, both amounts as positive numbers, the year and a long title. |
+| `overLabel` | `string` | `"Over budget"` | Words for the side above the line. |
+| `underLabel` | `string` | `"Under budget"` | Words for the side below the line. |
+| `valueFormat` | `ChartFormat` | — | Full figures for the tooltip and hit labels ("$15,800"). |
+| `tickFormat` | `ChartFormat` | — | Tick figures without a sign ("$10k"); the chart adds "+" / "−". |
+| `height` | `number` | `240 / measured` | viewBox size; labels thin from the measured width, counted back from the latest. |
+| `width` | `number` | `240 / measured` | viewBox size; labels thin from the measured width, counted back from the latest. |
+| `title` | `string` | — | Head, closing chart__sub and the svg label. Slot actions holds the Chart \| Table toggle. |
+| `subtitle` | `string` | — | Head, closing chart__sub and the svg label. Slot actions holds the Chart \| Table toggle. |
+| `caption` | `string` | — | Head, closing chart__sub and the svg label. Slot actions holds the Chart \| Table toggle. |
+| `ariaLabel` | `string` | — | Head, closing chart__sub and the svg label. Slot actions holds the Chart \| Table toggle. |
+| `legend` | `boolean` | `true` |  |
+| `emptyTitle` | `string` | `"Nothing to compare yet"` | chart__empty when there is no data. |
+| `emptyText` | `string` | `"Bars appear once a period has both amounts recorded."` | chart__empty when there is no data. |
+| `tooltip` | `(index: number) => ChartTooltipData` | — |  |
+| `onActiveChange` | `(index: number \| null) => void` | — | The period under the pointer or focus, or `null` when none. |
+| `head` | `ReactNode` | — | Replaces the whole head (title, sub-title and actions). |
+| `actions` | `ReactNode` | — | Beside the title in `chart__head`: a Chart \| Table toggle, a menu. |
+| `footer` | `ReactNode` | — | After the legend and the caption. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

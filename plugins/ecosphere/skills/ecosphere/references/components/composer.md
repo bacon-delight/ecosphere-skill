@@ -74,3 +74,30 @@ Composer — the reply box: a `comp__in` textarea over a toolbar with attach and
 | Name | Type |
 | --- | --- |
 | `focus` | `() => void \| undefined` |
+
+**React** · `import { EcoComposer } from "react-ecosphere";` · `ref` gives the `HTMLTextAreaElement`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | `"Write your reply"` | Placeholder and accessible name of the textarea. |
+| `label` | `string` | `"Your reply"` | Accessible name of the textarea. |
+| `sendLabel` | `string` | `"Send"` | Button text and names. |
+| `attachLabel` | `string` | `"Attach a file"` | Button text and names. |
+| `scheduleLabel` | `string` | `"Schedule send"` | Button text and names. |
+| `attachable` | `boolean` | `true` | Show the attach button. |
+| `schedulable` | `boolean` | `true` | Show the schedule chevron (`split-btn__c`). |
+| `scheduleOpen` | `boolean` | `false` | The schedule menu is open (`aria-expanded`). |
+| `when` | `string` | — | Scheduled send time, e.g. "Sends tomorrow at 09:00". |
+| `disabled` | `boolean` | `false` | Disable the whole composer. |
+| `clearOnSend` | `boolean` | `true` | Empty the box after `onSend`. |
+| `top` | `ReactNode` | — | Above the textarea, e.g. the message being replied to (`#top`). |
+| `tools` | `ReactNode` | — | Extra tools at the start of the toolbar (`#tools`). |
+| `schedule` | `ReactNode` | — | After the send button, e.g. the schedule menu (`#schedule`). |
+| `value` | `string` | `""` | The draft (controlled; v-model). |
+| `defaultValue` | `string` | — | Initial draft when uncontrolled. |
+| `onChange` | `(value: string) => void` | — | The draft changed (receives the value, not the event). |
+| `onSend` | `(text: string) => void` | — | Send (or Ctrl/⌘+Enter) with a non-empty draft. |
+| `onAttach` | `() => void` | — | The attach button was pressed. |
+| `onSchedule` | `() => void` | — | The schedule chevron was pressed; open your menu. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

@@ -39,6 +39,19 @@ SourceRow — a document the system has ingested: a spine, the title, its extent
 | --- | --- | --- |
 | `badge` | — |  |
 
+**React** · `import { EcoSourceRow } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` (required) | `string` | — | The source’s name. |
+| `extent` | `string` | `"—"` | Pages, chapters, question count — "412 pages · chapters 1–12". |
+| `status` | `EcoDataBadge` | — | Indexed / Indexing / Not uploaded. |
+| `badge` | `ReactNode` | — | Replaces the status badge (`#badge`). |
+| `coverColor` | `string` | — | Spine colour (any CSS colour or token). Without it or `coverImage` the spine is a `ph` placeholder. |
+| `coverImage` | `string` | — | Spine image URL. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

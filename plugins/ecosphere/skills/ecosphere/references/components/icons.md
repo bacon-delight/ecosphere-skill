@@ -34,3 +34,12 @@ A RemixIcon glyph (the icon font ships with the stylesheet). Decorative by defau
 | --- | --- | --- | --- |
 | `name` (required) | `string` | — | RemixIcon name without `ri-`, e.g. `"add-line"`. A full `"ri-add-line"` also works. |
 | `label` | `string` | — | Accessible name. Omit for a decorative icon (`aria-hidden`). |
+
+**React** · `import { EcoIcon } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` (required) | `IconName` | — | RemixIcon name without `ri-`, e.g. `"add-line"`. A full `"ri-add-line"` also works. |
+| `label` | `string` | — | Accessible name. Omit for a decorative icon (`aria-hidden`). |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

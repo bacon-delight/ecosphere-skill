@@ -14,3 +14,12 @@ The Ecosphere landing background: three radial gradients drifting and rotating a
 | --- | --- | --- | --- |
 | `colors` | `[string, string, string]` | `["29, 87, 166", "92, 151, 234", "130, 180, 251"]` | Three gradient colours as `r, g, b` triplets. Defaults to accent, p3 and p1. |
 | `veil` | `number` | `0.55` | Opacity of the `--app-canvas` veil laid over the colour (0 = none). |
+
+**React** · `import { EcoAuroraBackground } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `colors` | `[string, string, string]` | `["29, 87, 166", "92, 151, 234", "130, 180, 251"]` | Three gradient colours as `r, g, b` triplets. Defaults to accent, p3 and p1. |
+| `veil` | `number` | `0.55` | Opacity of the `--app-canvas` veil laid over the colour (0 = none). |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

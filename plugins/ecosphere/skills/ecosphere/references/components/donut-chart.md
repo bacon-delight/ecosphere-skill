@@ -74,6 +74,30 @@ DonutChart — a pie with its middle given back: the same part-to-whole reading 
 | `actions` | — |  |
 | `footer` | — |  |
 
+**React** · `import { EcoDonutChart } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` (required) | `ChartSlice[]` | — | Label, value and optional slot per slice (six at most). |
+| `total` | `string \| number` | `the sum` | The figure in the hole. Default: the sum of the slices. |
+| `centerLabel` | `string` | — | The small caps line under it: "Requests", "of 500". |
+| `size` | `number` | `220` | viewBox size. |
+| `sort` | `boolean` | `true` | Largest first, clockwise from twelve o'clock. |
+| `legendValue` | `"percent" \| "value"` | `"percent"` | The number beside each legend label. |
+| `valueFormat` | `ChartFormat` | — | Formats values and the default total. |
+| `title` | `string` | — | Head and the svg label. |
+| `subtitle` | `string` | — | Head and the svg label. |
+| `caption` | `string` | — | Head and the svg label. |
+| `ariaLabel` | `string` | — | Head and the svg label. |
+| `legend` | `boolean` | `true` |  |
+| `emptyTitle` | `string` | `"No data yet"` | chart__empty when nothing has a value. |
+| `emptyText` | `string` | `"The ring appears once there is something to split."` | chart__empty when nothing has a value. |
+| `head` | `ReactNode` | — | Replaces the whole head (title, sub-title and actions). |
+| `actions` | `ReactNode` | — | Beside the title in `chart__head`: a Chart \| Table toggle, a menu. |
+| `footer` | `ReactNode` | — | After the legend and the caption. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

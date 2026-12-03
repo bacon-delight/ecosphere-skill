@@ -58,3 +58,15 @@ Tooltip — a short label for a control that has no visible text: what the icon 
 | --- | --- | --- |
 | `default` | — |  |
 | `content` | — |  |
+
+**React** · `import { EcoTooltip } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` | `string` | — | The tooltip text: a few words, no full stop ("Copy link"). `content` overrides it. |
+| `placement` | `EcoTooltipPlacement` | `"top"` | Side of the trigger the bubble opens on; `start` / `end` follow the writing direction. |
+| `disabled` | `boolean` | `false` | Renders no bubble and removes the trigger's `aria-describedby`. |
+| `content` | `ReactNode` | — | Richer bubble content (a shortcut, a short emphasis); replaces `text` (the `#content` slot). |
+| `children` | `ReactNode` | — | Exactly one focusable trigger. Its first element gets `aria-describedby` pointing at the bubble. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

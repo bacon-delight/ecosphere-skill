@@ -106,6 +106,20 @@ Tabs — a row of views of one thing, the active one underlined in `--accent`: p
 | --- | --- | --- |
 | `panel` | `{ item: EcoTabItem; }` |  |
 
+**React** · `import { EcoTabs } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` (required) | `EcoTabItem[]` | — | { key, label, count?, notify?, icon?, href?, disabled? }. notify renders the count as badge--notification (one tab per row at most). |
+| `size` | `"page" \| "section"` | `"section"` | `page` for the screen's main views (`tabs--page`); `section` shares the width equally. |
+| `label` | `string` | — | Accessible name of the row, e.g. "Views". |
+| `value` | `string` | `first tab` | Key of the active tab (controlled; v-model). Defaults to the first enabled tab. |
+| `defaultValue` | `string` | — | Initial value when uncontrolled. Key of the active tab. |
+| `onChange` | `(key: string) => void` | — | A tab was chosen (click, arrows, Home / End). |
+| `renderPanel` | `EcoTabPanelRender \| Record<string, EcoTabPanelRender>` | — | The `tabpanel` under the row, for the active tab: one function for every tab (`#panel`), or a record of functions keyed by tab key (`#panel-<key>`). Without it no panel renders. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## Markup and usage notes
 
 From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.

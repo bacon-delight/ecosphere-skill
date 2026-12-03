@@ -74,6 +74,22 @@ RowGroup — a titled band with its rows underneath: the unit you repeat when a 
 | `default` | — |  |
 | `actions` | `{ item: EcoRowItemData; }` |  |
 
+**React** · `import { EcoRowGroup } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` (required) | `string` | — | Band title. |
+| `tone` | `EcoScoreStep` | `1` | Band dot / default score step, 1…6. |
+| `level` | `2 \| 3 \| 4` | `2` | Heading level of the band title. |
+| `items` | `EcoRowItemData[]` | — | Rows as data; or put `EcoRowItem`s in `children`. |
+| `onOpen` | `(item: EcoRowItemData) => void` | — | A data row was opened. |
+| `onSave` | `(item: EcoRowItemData) => void` | — | A data row's save button was pressed. |
+| `onAction` | `(item: EcoRowItemData) => void` | — | A data row's primary was pressed. |
+| `renderActions` | `(scope: { item: EcoRowItemData }) => ReactNode` | — | Replaces each data row's badge, save button and primary (`#actions="{ item }"`). |
+| `children` | `ReactNode` | — | `EcoRowItem`s, instead of `items`. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
+
 ## EcoRowItem
 
 RowItem — one row of a RowGroup: avatar, a name with its `score` pill, a qualifier line, then a status badge and the row's actions. The row itself opens (role=button).
@@ -110,3 +126,26 @@ RowItem — one row of a RowGroup: avatar, a name with its `score` pill, a quali
 | --- | --- | --- |
 | `avatar` | — |  |
 | `actions` | — |  |
+
+**React** · `import { EcoRowItem } from "react-ecosphere";`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` (required) | `string` | — |  |
+| `hint` | `string` | — |  |
+| `initials` | `string` | — |  |
+| `avatar` | `ReactNode` | — | Replaces the initials avatar (`#avatar`). |
+| `score` | `string` | — | Score pill text, e.g. "95%". |
+| `scoreTone` | `EcoScoreStep` | `1` |  |
+| `status` | `EcoDataBadge` | — |  |
+| `saveButton` | `boolean` | `true` | Show the save (bookmark) button. |
+| `saved` | `boolean` | — |  |
+| `saveLabel` | `string` | `"Save"` |  |
+| `actionLabel` | `string` | `"Open"` | Primary action label (default "Open"); empty string hides it. |
+| `selected` | `boolean` | — |  |
+| `actions` | `ReactNode` | — | Replaces the status badge, save button and primary (`#actions`). |
+| `onOpen` | `(event: MouseEvent<HTMLDivElement> \| KeyboardEvent<HTMLDivElement>) => void` | — | The row was clicked, or Enter / Space pressed while it has focus. |
+| `onSave` | `() => void` | — | Row opened (click, Enter), bookmark toggled, primary clicked. |
+| `onAction` | `() => void` | — | Row opened (click, Enter), bookmark toggled, primary clicked. |
+
+`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
