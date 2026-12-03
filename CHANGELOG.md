@@ -2,6 +2,11 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## 1.3.7
+
+- Fixed: the `ecosphere` skill's front matter was not valid YAML (an unquoted `: ` in its description), so strict parsers skipped the skill: the skills CLI listed only `ecosphere-migrate`, and the plugin directories would have rejected it. The description is now quoted.
+- `npm run verify` parses every SKILL.md front matter as strict YAML.
+
 ## 1.3.6
 
 Slimmed down to fit the Claude plugin directory's 500 KiB text limit (about 810 KiB down to about 460 KiB). References still match vue-ecosphere 1.2.2 and react-ecosphere 1.2.2.

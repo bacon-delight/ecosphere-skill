@@ -7,6 +7,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import YAML from "yaml";
 import { PLUGIN, ROOT, SKILLS, VERSIONED, readJson } from "./lib.mjs";
 
 const errors = [];
@@ -136,15 +137,17 @@ for (const p of skillsSh.paths ?? []) if (!p.startsWith("./") || !exists(p)) fai
 
 /* ---------- skills ---------- */
 
-function frontmatter(text) {
+/** The SKILL.md front matter, parsed as strict YAML (the skills CLI, Gemini and the directories all do). */
+function frontmatter(text, where) {
 	const m = text.match(/^---\n([\s\S]*?)\n---\n/);
 	if (!m) return null;
-	const out = {};
-	for (const line of m[1].split("\n")) {
-		const kv = line.match(/^([a-z-]+):\s*(.*)$/);
-		if (kv) out[kv[1]] = kv[2].replace(/^["']|["']$/g, "");
+	try {
+		const data = YAML.parse(m[1]);
+		return data && typeof data === "object" ? data : null;
+	} catch (e) {
+		fail(`${where} front matter is not valid YAML (quote values that contain ": "): ${e.message.split("\n")[0]}`);
+		return {};
 	}
-	return out;
 }
 
 const skillDirs = fs.readdirSync(SKILLS, { withFileTypes: true }).filter((d) => d.isDirectory());
@@ -156,7 +159,7 @@ for (const d of skillDirs) {
 		continue;
 	}
 	const text = fs.readFileSync(file, "utf8");
-	const fm = frontmatter(text);
+	const fm = frontmatter(text, `skills/${d.name}/SKILL.md`);
 	if (!fm) fail(`skills/${d.name}/SKILL.md has no YAML frontmatter`);
 	else {
 		if (fm.name !== d.name) fail(`skills/${d.name}/SKILL.md name "${fm.name}" must match its folder`);
