@@ -2,6 +2,28 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## 1.3.4
+
+References regenerated from [vue-ecosphere 1.2.2](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.2.2) and [react-ecosphere 1.2.2](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.2.2) (was 1.2.0).
+
+react-ecosphere changes:
+
+Pinned to vue-ecosphere 1.2.2.
+
+#### Added
+
+- `EcoDialog`: `alert` (default `false`) renders `role="alertdialog"`, for a dialog that interrupts to
+  ask for a decision.
+
+#### Fixed
+
+- `EcoTabs` (and the notification tabs): a row of tabs wider than its container scrolls sideways
+  inside it instead of widening the page (stylesheet from vue-ecosphere 1.2.2).
+- `EcoDialog`: the subtitle describes the dialog (`aria-describedby`), so it is read with the title.
+- `useConfirm()` / `EcoConfirmHost`: a confirmation is an `alertdialog` described by its `text`.
+- `EcoCheckbox` and `EcoSwitch`: a label with no hint is wrapped in a `<span>`, so inline links in it
+  stay in one line of text instead of each becoming a row.
+
 ## 1.3.3
 
 References regenerated from [vue-ecosphere 1.2.2](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.2.2) (was 1.2.1) and [react-ecosphere 1.2.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.2.0).

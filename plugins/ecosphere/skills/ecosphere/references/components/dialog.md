@@ -246,6 +246,7 @@ Dialog — the centred modal: a title with one line of what it is for, a scrolli
 | `title` (required) | `ReactNode` | — | The title (`dlg__t`); it labels the dialog. Text, or a node. |
 | `subtitle` | `ReactNode` | — | One line of what the dialog is for (`dlg__s`). For a destructive dialog: what is lost. |
 | `danger` | `boolean` | `false` | The commit button becomes `btn--danger`. |
+| `alert` | `boolean` | `false` | The dialog interrupts to ask for a decision, like a confirmation (`role="alertdialog"`). Screen readers then read the subtitle with the title as soon as it opens. |
 | `wide` | `boolean` | `false` | 720px panel for a two-column form (`dlg--wide`). |
 | `confirmLabel` | `string` | — | Commit button label. Omit to render no default footer buttons. |
 | `cancelLabel` | `string` | `"Cancel"` | Tertiary button before the commit. |
