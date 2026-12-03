@@ -1,10 +1,10 @@
 # Tokens
 
-Every design token in vue-ecosphere 1.2.2, from the package's own `tokens.json` (importable as `vue-ecosphere/tokens.json`). Load `vue-ecosphere/styles.css` once and every token is a CSS custom property: `color: var(--text-primary)`, `gap: var(--gap-inline)`, `border-radius: var(--r-md)`.
+Every design token in vue-ecosphere 1.3.0, from the package's own `tokens.json` (importable as `vue-ecosphere/tokens.json`). Load `vue-ecosphere/styles.css` once and every token is a CSS custom property: `color: var(--text-primary)`, `gap: var(--gap-inline)`, `border-radius: var(--r-md)`.
 
 Never write a raw hex, px size, shadow or font-family where a token exists. To theme, override the custom properties after the stylesheet (`:root { --accent: …; }`), in one place.
 
-## Colour (64)
+## Colour (67)
 
 | Token | Value | Usage |
 | --- | --- | --- |
@@ -72,6 +72,9 @@ Never write a raw hex, px size, shadow or font-family where a token exists. To t
 | `--scrim` | `rgba(14,37,71,.5)` | The dim behind a modal: `.dlgscrim` and `.dscrim`. Darker and more saturated than `surface-inverse` so the dialog reads as lit from in front. |
 | `--ink-plate` | `rgba(18,32,47,.78)` | `text-primary` at 78% — the caption plate laid over imagery, as in `.scan__cap`. White ink on it clears 4.5:1 against any image beneath. |
 | `--tint-today` | `rgba(44,111,200,.05)` | `accent-quiet` at 5% — the wash marking today's column in `.tt`. Faint enough that an event sitting on it is unchanged. |
+| `--border-hover` | `#c4cbd6` | Hover border of inputs, textareas, OTP digits and the finder: a step darker than border-strong. |
+| `--scrollbar` | `#ccd3dd` | Scrollbar thumb in scrolling panes and lists. |
+| `--veil-surface` | `rgba(251,252,254,.86)` | Translucent surface behind the sticky masthead. |
 
 ## Type
 
@@ -169,9 +172,10 @@ The stylesheet carries the `@font-face` rules and the package ships the files (G
 | `--ease-ui` | `cubic-bezier(.22,.61,.36,1)` | The default UI curve, paired with the duration tokens in every transition. |
 | `--ease-out` | `cubic-bezier(.22,.61,.2,1)` | Curve for surfaces that enter or slide: `.detail__in`, `.profpane__in`, `.sidebar`, `.drawer`. |
 
-## Other (2)
+## Other (3)
 
 | Token | Value | Usage |
 | --- | --- | --- |
 | `--ring` | `0 0 0 3px rgba(44,111,200,.16)` | The violet focus halo on text controls: `.input:focus`, `.search__in:focus`, `.finder:focus-within`. |
 | `--ring-danger` | `0 0 0 3px rgba(155,44,78,.14)` | Red counterpart of `ring` for an invalid field. Declared, not referenced by any rule. |
+| `--scrim-blur` | `6px` | Blur behind the scrim of dialogs, drawers and the compose modal (backdrop-filter). 0px turns the frosted glass off. |

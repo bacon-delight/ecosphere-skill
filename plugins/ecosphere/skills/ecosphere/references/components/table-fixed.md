@@ -1,6 +1,6 @@
 # TableFixed (markup pattern)
 
-No component of its own: a class pattern from the design source at v1.2.2, built from the classes in the Ecosphere stylesheet. In Vue or React, compose it from Eco components; in plain HTML, write the markup with these classes.
+No component of its own: a class pattern from the design source at v1.3.0, built from the classes in the Ecosphere stylesheet. In Vue or React, compose it from Eco components; in plain HTML, write the markup with these classes.
 
 A wide table that scrolls sideways with the identifying column frozen at the left edge and the action column at the right.
 

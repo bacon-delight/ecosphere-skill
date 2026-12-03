@@ -1,8 +1,8 @@
 # Component index
 
-Every public export of vue-ecosphere 1.2.2, by group. Each line links to the reference file with its full API (props, events, slots, v-model) and the link to its docs page, which has live examples and the plain-HTML markup. Register all components with `app.use(Ecosphere)` or import each by name.
+Every public export of vue-ecosphere 1.3.0, by group. Each line links to the reference file with its full API (props, events, slots, v-model) and the link to its docs page, which has live examples and the plain-HTML markup. Register all components with `app.use(Ecosphere)` or import each by name.
 
-react-ecosphere 1.2.2 has every component below under the same name (`import { EcoButton } from "react-ecosphere";`). Each reference file adds its React props after the Vue API, and React samples next to the Vue ones.
+react-ecosphere 1.3.0 has every component below under the same name (`import { EcoButton } from "react-ecosphere";`). Each reference file adds its React props after the Vue API, and React samples next to the Vue ones.
 
 ## Actions
 
@@ -143,6 +143,8 @@ react-ecosphere 1.2.2 has every component below under the same name (`import { E
 - Colors — Blue on cool slate. → [components/colors.md](components/colors.md)
 - Spacing — Space, shape, elevation and motion tokens. → [components/spacing.md](components/spacing.md)
 - Typography — Two faces and a third slot for figures. → [components/typography.md](components/typography.md)
+- A MUI alternative for React (and Vue) — Ecosphere is an open-source React and Vue 3 component library for data-heavy apps: plain CSS tokens instead of CSS-in-JS, with the data table and charts included. → [components/mui.md](components/mui.md)
+- An Ant Design alternative for Vue and React — Ecosphere is an open-source design system for data-heavy Vue 3 and React apps. → [components/ant-design.md](components/ant-design.md)
 
 ## Markup patterns without a component
 
