@@ -37,7 +37,7 @@ At rest; the same header after 96px; a name longer than the header.
 Masthead — the institution's name where a topbar would be: tall at rest, tightening into a navbar as the page scrolls (the eyebrow collapses, the padding closes, the name drops to 16px over the first 96px). Put the year and term in the eyebrow and nothing else — it is the first thing to disappear. The name truncates rather than wrapping.
  The stylesheet drives the tightening with a root scroll timeline. When the page scrolls inside a container instead (pass `scroller`), or the browser has no scroll-driven animation, the component drives the same keyframes from the scroll position.
 
-`import { EcoMasthead } from "vue-ecosphere";`
+**Vue** · `import { EcoMasthead } from "vue-ecosphere";`
 
 **Props**
 
@@ -60,7 +60,7 @@ Masthead — the institution's name where a topbar would be: tall at rest, tight
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The institution's name where a topbar would be, tall at rest and tightening into a navbar as the page scrolls.
 

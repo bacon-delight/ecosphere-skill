@@ -21,7 +21,7 @@ A stack of spines reads as a shelf: how much a generated paper is actually drawi
 
 SourceRow — a document the system has ingested: a spine, the title, its extent, and whether it is indexed yet. A stack of spines reads as a shelf. For a general file or attachment row, use ListRow; this one is for sources a system reasons over.
 
-`import { EcoSourceRow } from "vue-ecosphere";`
+**Vue** · `import { EcoSourceRow } from "vue-ecosphere";`
 
 **Props**
 
@@ -41,7 +41,7 @@ SourceRow — a document the system has ingested: a spine, the title, its extent
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A document the system has ingested: a spine, the title, its extent, and whether it is indexed yet.
 

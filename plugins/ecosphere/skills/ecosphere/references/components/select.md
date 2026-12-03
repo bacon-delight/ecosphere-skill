@@ -197,7 +197,7 @@ const term = ref<string | null>(null);
 Select — a single choice from a short list: the `selbtn` combobox opens a `menu--select` listbox under it. Arrow keys move the highlight, Enter chooses, Escape closes, typing jumps. A disabled option stays in the list with a `hint` saying why. While nothing is chosen the placeholder says what to choose ("Choose a region"), not "Select…".
  Past about twenty options, or when they come from a server, make it `searchable`: the open list gets a `menu__find` box that takes focus and filters as you type. For server-side search set `:filter="false"`, answer `search` by replacing `options`, and show `loading` meanwhile. `clearable` adds a × while a value is chosen; use it only where "nothing" is a valid answer.
 
-`import { EcoSelect } from "vue-ecosphere";`
+**Vue** · `import { EcoSelect } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`V \| null`), `v-model:open` (`boolean`)
 
@@ -247,7 +247,7 @@ Select — a single choice from a short list: the `selbtn` combobox opens a `men
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A single choice from a list: the `selbtn` trigger opens a `menu--select` listbox under it, and the chosen value shows in the trigger.
 

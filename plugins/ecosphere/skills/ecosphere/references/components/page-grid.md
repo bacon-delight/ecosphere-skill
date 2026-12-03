@@ -74,7 +74,7 @@ The section below the fold: a heading with one link or control opposite it.
 
 PageGrid — the four column shapes a screen needs. `2` and `3` are auto-fit card grids that reflow without breakpoints; `rail` is a working column beside a fixed `--rail-w` rail; `studio` is the three-pane editor shape. All four stack to one column at 1240px.
 
-`import { EcoPageGrid } from "vue-ecosphere";`
+**Vue** · `import { EcoPageGrid } from "vue-ecosphere";`
 
 **Props**
 
@@ -93,7 +93,7 @@ PageGrid — the four column shapes a screen needs. `2` and `3` are auto-fit car
 
 Section — the section below the fold: a display-face heading with one link or control opposite it (`#action`), `--gap-section` clear of what came before.
 
-`import { EcoSection } from "vue-ecosphere";`
+**Vue** · `import { EcoSection } from "vue-ecosphere";`
 
 **Props**
 
@@ -113,7 +113,7 @@ Section — the section below the fold: a display-face heading with one link or 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The four column shapes an ERP screen needs, and the section header that separates them.
 

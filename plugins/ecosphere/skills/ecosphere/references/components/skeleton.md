@@ -59,7 +59,7 @@ loading--inline drops the padding and starts with a visible line saying what is 
 Skeleton — loading placeholders shaped like the content they stand in for: rows for a list, bars for a table, a block for a chart. A grey box reads as "something is loading"; use `EcoPlaceholder` (a hatch) for space that is simply empty.
  Give it a `label` to make it the loading region itself (`loading`, `role="status"`): `layout="block"` for a view or panel (with a hidden status line), `"inline"` inside a card or drawer section (with a visible `body-sm` line), `"line"` for one form field's options. Set `aria-busy="true"` on the region whose content is being replaced.
 
-`import { EcoSkeleton } from "vue-ecosphere";`
+**Vue** · `import { EcoSkeleton } from "vue-ecosphere";`
 
 **Props**
 

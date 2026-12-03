@@ -42,7 +42,7 @@ The content slot takes a little markup, such as the shortcut. Do not set the ico
 
 Tooltip — a short label for a control that has no visible text: what the icon does, or the shortcut. Wrap exactly one focusable element; it gets `aria-describedby` pointing at the bubble. Never put the control's only name in a tooltip (an icon button still needs its `aria-label`), never put anything to click inside one, and do not also set the trigger's own `tip`. Opens on hover after the same 400ms delay as `[data-tip]`, at once on keyboard focus; closes on mouseleave, blur and Escape (which it consumes, so a surrounding dialog stays open). The bubble is positioned against the inline wrapper, not teleported: pick a `placement` that stays clear of clipping containers. Like `[data-tip]`, the bubble is not shown on touch screens or below 1024px; the description still reaches assistive tech there.
 
-`import { EcoTooltip } from "vue-ecosphere";`
+**Vue** · `import { EcoTooltip } from "vue-ecosphere";`
 
 **Props**
 

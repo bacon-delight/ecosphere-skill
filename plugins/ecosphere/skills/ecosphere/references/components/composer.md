@@ -31,7 +31,7 @@ const when = ref<string | undefined>();
 
 Composer — the reply box: a `comp__in` textarea over a toolbar with attach and a split send. Send stays disabled until there is something to send; Ctrl/⌘+Enter sends. The chevron beside Send asks to schedule it (`schedule`), and `when` shows the scheduled time in `cwhen`.
 
-`import { EcoComposer } from "vue-ecosphere";`
+**Vue** · `import { EcoComposer } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`string`)
 

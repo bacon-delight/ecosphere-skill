@@ -226,7 +226,7 @@ const sort = ref<EcoTableSort | null>({ key: "request", dir: "asc" });
 
 DataTable — the table with its working parts in one frame: a title and count with tools, a bar for search and filter chips, the scrolling table, and a footer for the pager. When rows are checked, the same top bar switches to `is-sel`: it says how many are selected, shows the bulk actions (`#actions`) and "Clear selection" — one row of controls in two states, never a second bar. Keep one filled button there; a destructive action names the count ("Delete 2 requests"). Loading keeps the header with skeleton rows; no rows shows the `#empty` slot inside the frame; a failed load shows a notice with Retry, never an empty table. An `expandable` row opens its `#expanded` detail in a full-width row under it; keep that for a row's secondary facts, and nest rows with `EcoTreeTable` instead. Put any other table (e.g. `EcoTreeTable`) in the default slot to frame it instead.
 
-`import { EcoDataTable } from "vue-ecosphere";`
+**Vue** · `import { EcoDataTable } from "vue-ecosphere";`
 
 **v-model:** `v-model:selected` (`EcoRowKey[]`), `v-model:sort` (`EcoTableSort \| null`), `v-model:expanded` (`EcoRowKey[]`)
 
@@ -288,7 +288,7 @@ DataTable — the table with its working parts in one frame: a title and count w
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The table with its working parts in one frame: a title and count, tools, search and filter chips, sortable headers, row selection with a bulk bar, frozen columns, row actions, loading, empty and error states, and a pager with rows-per-page.
 

@@ -59,7 +59,7 @@ const periods = ref(["P1", "P2", "P4"]);
 
 ChoicePills — many small values chosen at once: sections, working days, periods. Short values, a closed set, several picked. `addable` puts one dashed `pill--add` at the end: the escape from the enumeration ("Stream instead"), not another value in it.
 
-`import { EcoChoicePills } from "vue-ecosphere";`
+**Vue** · `import { EcoChoicePills } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`V[]`)
 
@@ -89,7 +89,7 @@ ChoicePills — many small values chosen at once: sections, working days, period
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Many small values chosen at once: sections, working days, the periods a subject may fall in.
 

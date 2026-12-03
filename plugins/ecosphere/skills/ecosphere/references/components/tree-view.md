@@ -67,7 +67,7 @@ const depot = (id: string, label: string, code: string): EcoTreeNode => ({ id, l
 
 TreeView — a hierarchy: the path of ancestors down to the current node, then that node's children in branches that open with a disclosure button, tied to their parent by connector lines. By default it follows the ARIA disclosure pattern (names are links, toggles are buttons, Tab moves through them). With `selectable` it becomes a selection widget on the full ARIA tree pattern: `role="tree"`, one roving tab stop, Up/Down, Right/Left to open, close or move, Home/End, type-ahead, and Enter/Space to select (`v-model:selected`). Open branches live in `v-model:expanded`; listen to `toggle` to load a branch the first time it opens. A node that repeats among its ancestors is never expanded again.
 
-`import { EcoTreeView } from "vue-ecosphere";`
+**Vue** · `import { EcoTreeView } from "vue-ecosphere";`
 
 **v-model:** `v-model:expanded` (`string[]`), `v-model:selected` (`string \| string[] \| null`)
 
@@ -99,7 +99,7 @@ TreeView — a hierarchy: the path of ancestors down to the current node, then t
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A hierarchy of links: the path of ancestors down to the current node, then that node's children in branches that open with a disclosure button and load the first time they open, each tied to its parent by connector lines.
 

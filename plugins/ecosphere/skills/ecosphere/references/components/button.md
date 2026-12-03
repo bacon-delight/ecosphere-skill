@@ -71,7 +71,7 @@ Only on the hero wash: a white button and a glass ghost.
 
 Button — one `primary` (or `danger`) per region; everything else secondary, tertiary or an icon button. `onfill` / `ghostfill` sit on the hero wash only. Name the consequence on a destructive button: "Delete request", never "OK". While its action runs, set `loading`: the leading icon becomes a spinner, the label stays (so the width barely moves), the variant keeps its colour and clicks are ignored.
 
-`import { EcoButton } from "vue-ecosphere";`
+**Vue** · `import { EcoButton } from "vue-ecosphere";`
 
 **Props**
 

@@ -40,7 +40,7 @@ One gradient wash per screen, and never behind data. The key words of the line a
 
 Hero — the dashboard moment: the one gradient wash per screen (with noise), a big count, a line with its key words in white (`hi`), on-fill CTAs and an optional glass panel of follow-ups beside it. Never put it behind data. Buttons inside take `onfill` / `ghostfill`.
 
-`import { EcoHero } from "vue-ecosphere";`
+**Vue** · `import { EcoHero } from "vue-ecosphere";`
 
 **Props**
 
@@ -73,7 +73,7 @@ Hero — the dashboard moment: the one gradient wash per screen (with noise), a 
 
 HeroPanelRow — one follow-up in the hero's glass panel (`prow`): initials, a name, a muted hint line, and a chevron. The whole row is the button.
 
-`import { EcoHeroPanelRow } from "vue-ecosphere";`
+**Vue** · `import { EcoHeroPanelRow } from "vue-ecosphere";`
 
 **Props**
 
@@ -98,6 +98,6 @@ HeroPanelRow — one follow-up in the hero's glass panel (`prow`): initials, a n
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The Hero showcase page from the standalone version (`components/Layout/Hero/Hero.html`): plain HTML with the system’s classes — copy the markup.

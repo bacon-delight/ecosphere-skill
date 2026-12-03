@@ -46,7 +46,7 @@ The ring and the filled button point at the same card, and there is exactly one 
 
 PlanCard — a price card: eyebrow (what it is filed under), a promise as the title (what is being bought), the price with its period, what is included, and one action. `picked` marks the recommended plan with the selection ring and makes its button the one primary in the set — exactly one of each. Lead every list after the first with "Everything in <previous>". Lay several out in a `cg cg--3` grid; `plan__f` keeps the buttons on one baseline.
 
-`import { EcoPlanCard } from "vue-ecosphere";`
+**Vue** · `import { EcoPlanCard } from "vue-ecosphere";`
 
 **Props**
 
@@ -75,7 +75,7 @@ PlanCard — a price card: eyebrow (what it is filed under), a promise as the ti
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The guardian-facing price card: eyebrow, promise, price, what is included, and one action.
 

@@ -89,7 +89,7 @@ Say what is missing and for when.
 
 BarList — a ranked list of named values: a two-line label, the value, its share of the total and Meter's bar scaled to the largest item. A real `ol`, because the order is the ranking. `limit` shows the top N with a "Show all" disclosure; `scaleMax` scales two related groups (increases and decreases) to one largest absolute change. Bars are `aria-hidden`: the value and the share are always in the row as text.
 
-`import { EcoBarList } from "vue-ecosphere";`
+**Vue** · `import { EcoBarList } from "vue-ecosphere";`
 
 **v-model:** `v-model:expanded` (`boolean`)
 
@@ -116,7 +116,7 @@ BarList — a ranked list of named values: a two-line label, the value, its shar
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A ranked list of named values, each row with a two-line label, its value, its share of the total and a bar scaled to the largest item.
 

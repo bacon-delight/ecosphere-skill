@@ -72,7 +72,7 @@ const wrong = ref("428913");
 
 OtpField — a one-time code, one box per digit, so a person sees how long the code is before typing. Typing advances, Backspace goes back, a paste fills every box. A wrong code is wrong as a whole: the group turns `is-invalid`. Say where the code went in the hint, masked.
 
-`import { EcoOtpField } from "vue-ecosphere";`
+**Vue** · `import { EcoOtpField } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`string`)
 
@@ -114,7 +114,7 @@ OtpField — a one-time code, one box per digit, so a person sees how long the c
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A one-time code, one box per digit, in four, five or six digits.
 

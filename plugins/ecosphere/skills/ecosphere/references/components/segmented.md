@@ -38,7 +38,7 @@ const stage = ref<string | null>("all");
 
 Segmented — one choice over a few exclusive options (up to about six), all visible at once. Put the count inside the option ("Received 78") so the control doubles as the summary. `mark` colours the selected option in a register (present, absent, late); `tight` narrows it for a control that repeats down a column.
 
-`import { EcoSegmented } from "vue-ecosphere";`
+**Vue** · `import { EcoSegmented } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`V \| null`)
 
@@ -60,7 +60,7 @@ Segmented — one choice over a few exclusive options (up to about six), all vis
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A filter over one dimension where the options are few, exclusive, and worth seeing all at once.
 

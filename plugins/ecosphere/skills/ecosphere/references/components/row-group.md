@@ -48,7 +48,7 @@ Compose rows yourself with EcoRowItem.
 
 RowGroup — a titled band with its rows underneath: the unit you repeat when a list is ranked or bucketed rather than flat. The band dot takes the same `dot1`…`dot6` ramp as `score`, so a group's colour and its rows' scores agree. Two or three groups per view.
 
-`import { EcoRowGroup } from "vue-ecosphere";`
+**Vue** · `import { EcoRowGroup } from "vue-ecosphere";`
 
 **Props**
 
@@ -78,7 +78,7 @@ RowGroup — a titled band with its rows underneath: the unit you repeat when a 
 
 RowItem — one row of a RowGroup: avatar, a name with its `score` pill, a qualifier line, then a status badge and the row's actions. The row itself opens (role=button).
 
-`import { EcoRowItem } from "vue-ecosphere";`
+**Vue** · `import { EcoRowItem } from "vue-ecosphere";`
 
 **Props**
 

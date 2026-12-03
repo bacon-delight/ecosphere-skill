@@ -60,7 +60,7 @@ const to = ref("2026-08-31");
 
 DatePicker — a date field with a calendar glyph, and the `cal` month grid that opens from it in the popover layer. The typed field stays editable: typing is faster for a known date, the grid for "a Tuesday near the end of the month". Write the format as the hint (`DD/MM/YYYY`). `is-today` rings today, `is-sel` fills the chosen day; days outside `min`/`max` are disabled. `v-model` is an ISO date string, `YYYY-MM-DD`.
 
-`import { EcoDatePicker } from "vue-ecosphere";`
+**Vue** · `import { EcoDatePicker } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`string`), `v-model:open` (`boolean`)
 
@@ -101,7 +101,7 @@ DatePicker — a date field with a calendar glyph, and the `cal` month grid that
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A date field with a calendar glyph, and the `cal` month grid that opens from it in the popover layer.
 

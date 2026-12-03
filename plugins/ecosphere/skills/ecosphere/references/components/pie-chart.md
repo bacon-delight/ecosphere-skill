@@ -47,7 +47,7 @@ const three = [
 
 PieChart — part-to-whole at a glance: up to six slices, each a categorical slot, separated by a 2px gap in the surface. Slices run clockwise from twelve o'clock, largest first. Past six, the tail is grouped into "Other". Always ships the legend with numbers beside it: a pie without numbers asks the reader to estimate angles. For "which is bigger", use a bar chart.
 
-`import { EcoPieChart } from "vue-ecosphere";`
+**Vue** · `import { EcoPieChart } from "vue-ecosphere";`
 
 **Props**
 
@@ -76,7 +76,7 @@ PieChart — part-to-whole at a glance: up to six slices, each a categorical slo
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Part-to-whole at a glance: up to six slices, each a categorical slot, separated by a 2px gap in the surface rather than a border.
 

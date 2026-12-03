@@ -33,7 +33,7 @@ Filled rather than tinted, no dot, tabular figures. Under two digits it is a 19p
 
 Badge — a status label with a dot (success, warning, danger, accent, neutral), or with `count` a notification count (`badge--notification`): filled, no dot, tabular figures. Status colour is never alone — every status badge carries its own text label. A count defaults to danger; pass `tone="accent"` or `"neutral"` when it is informational rather than urgent.
 
-`import { EcoBadge } from "vue-ecosphere";`
+**Vue** · `import { EcoBadge } from "vue-ecosphere";`
 
 **Props**
 

@@ -44,7 +44,7 @@ One step per prerequisite: the same question — what did and did not pass.
 
 Checklist — two thin rows that carry an audit trail: `step` for what was satisfied (a tick disc when met, a cross under `step--miss` when not — never colour alone), and `bp` for how a total was reached: a named part, its arithmetic and its contribution.
 
-`import { EcoChecklist } from "vue-ecosphere";`
+**Vue** · `import { EcoChecklist } from "vue-ecosphere";`
 
 **Props**
 
@@ -61,7 +61,7 @@ Checklist — two thin rows that carry an audit trail: `step` for what was satis
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Two thin rows that carry an audit trail: `step` for what was satisfied, `bp` for how a total was reached.
 

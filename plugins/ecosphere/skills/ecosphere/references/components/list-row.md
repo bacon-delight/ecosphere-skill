@@ -64,7 +64,7 @@ Pass any badge markup through the #badge slot.
 
 ListRow — the workhorse list row: leading star toggle, avatar, a title/subtitle/preview block that truncates, a status badge, meta and an overflow button. Unread by default; `read` settles it back. Order inside the body is fixed: title, unread dot, subtitle, em-dash, preview — only the preview truncates.
 
-`import { EcoListRow } from "vue-ecosphere";`
+**Vue** · `import { EcoListRow } from "vue-ecosphere";`
 
 **v-model:** `v-model:starred` (`boolean`)
 
@@ -110,7 +110,7 @@ ListRow — the workhorse list row: leading star toggle, avatar, a title/subtitl
 
 ListRows — the surface that holds a stack of `EcoListRow`s and owns their dividers.
 
-`import { EcoListRows } from "vue-ecosphere";`
+**Vue** · `import { EcoListRows } from "vue-ecosphere";`
 
 **Slots**
 

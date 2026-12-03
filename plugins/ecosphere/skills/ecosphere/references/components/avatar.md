@@ -30,7 +30,7 @@ Word initials, not the first two letters: Alex Jordan is AJ, Analytics warehouse
 
 Avatar — initials (or a photo) in four sizes. Initials are word initials, not the first two letters: Alex Jordan is AJ, Analytics warehouse AW. Decorative by default (`aria-hidden`) because the name is usually already on screen; pass `label` when the avatar stands alone.
 
-`import { EcoAvatar } from "vue-ecosphere";`
+**Vue** · `import { EcoAvatar } from "vue-ecosphere";`
 
 **Props**
 

@@ -23,7 +23,7 @@ The step is yours to choose from the figure; the colour never travels without it
 
 Score — a match-score pill on the six-step scale, `sc1` (best) to `sc6`. Its figure always travels with the colour, so the state survives for anyone who cannot separate the hues.
 
-`import { EcoScore } from "vue-ecosphere";`
+**Vue** · `import { EcoScore } from "vue-ecosphere";`
 
 **Props**
 

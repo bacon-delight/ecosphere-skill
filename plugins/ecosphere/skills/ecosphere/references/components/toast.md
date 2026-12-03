@@ -48,7 +48,7 @@ The left rule and icon carry the status; the surface stays white.
 
 Toaster — the fixed bottom-left `toasts` stack that shows what `useToast()` pushes, newest at the bottom. Mount it once near the root of the app.
 
-`import { EcoToaster } from "vue-ecosphere";`
+**Vue** · `import { EcoToaster } from "vue-ecosphere";`
 
 **Props**
 
@@ -60,7 +60,7 @@ Toaster — the fixed bottom-left `toasts` stack that shows what `useToast()` pu
 
 Toast — a title you can read in half a second, plus an optional line that says what it means. The type carries the status through the left rule and a fixed icon; the surface stays white. Title is a fact ("Rotation failed"); the description says what did not happen and what to do. One action at most — a toast that needs two decisions needs to be a Dialog. Usually rendered by `EcoToaster` from `useToast()`; usable on its own too.
 
-`import { EcoToast } from "vue-ecosphere";`
+**Vue** · `import { EcoToast } from "vue-ecosphere";`
 
 **Props**
 

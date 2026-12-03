@@ -314,7 +314,7 @@ const columns: EcoTableColumn[] = [
 
 Table — the base table: a header, hairline-separated rows, figure columns and an optional compact density. Data-driven: pass `columns` and `rows`, and override any cell with a `#cell-<key>` slot or header with `#head-<key>`. Figures go in `numeric` columns (`col-num`, right-aligned, tabular). Never striped. Selection is the violet tint with an accent rule; sortable headers carry `aria-sort` and a `sortbtn`. Pin the identifying first column and the action column of a wide table with `pinFirst` / `pinLast`. An `expandable` row gets a chevron toggle in a leading column and opens its `#expanded` content in a full-width row directly under it — for a row's secondary detail, not for a hierarchy (use EcoTreeTable).
 
-`import { EcoTable } from "vue-ecosphere";`
+**Vue** · `import { EcoTable } from "vue-ecosphere";`
 
 **v-model:** `v-model:selected` (`EcoRowKey[]`), `v-model:sort` (`EcoTableSort \| null`), `v-model:expanded` (`EcoRowKey[]`)
 
@@ -367,7 +367,7 @@ Table — the base table: a header, hairline-separated rows, figure columns and 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The base table: a header, hairline-separated rows, a figure column and an optional compact density.
 

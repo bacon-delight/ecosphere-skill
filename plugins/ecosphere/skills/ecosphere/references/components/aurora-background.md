@@ -6,7 +6,7 @@ Group: General · No docs page; API from the source at v1.1.0.
 
 The Ecosphere landing background: three radial gradients drifting and rotating at co-prime periods so the pattern never visibly repeats. Same motion as the original v0 landing page, recoloured to the system's blues. Motion stops under `prefers-reduced-motion`. Place it inside a `position: relative` container.
 
-`import { EcoAuroraBackground } from "vue-ecosphere";`
+**Vue** · `import { EcoAuroraBackground } from "vue-ecosphere";`
 
 **Props**
 

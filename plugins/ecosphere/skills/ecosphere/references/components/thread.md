@@ -85,7 +85,7 @@ const messages = ref<ThreadItem[]>([
 Thread — a chat-style conversation in the detail pane. The other party sits on the left in the sunken surface, you on the right in the accent: the side does the work, so nobody has to read a label to know who spoke. Consecutive messages from one side group into a burst with one timestamp and one avatar. The message box is attach, one growing textarea and a round send that is enabled only when there is text.
  It renders its own `.split.is-open` wrapper, which is what makes the detail pane visible.
 
-`import { EcoThread } from "vue-ecosphere";`
+**Vue** · `import { EcoThread } from "vue-ecosphere";`
 
 **v-model:** `v-model:draft` (`string`)
 

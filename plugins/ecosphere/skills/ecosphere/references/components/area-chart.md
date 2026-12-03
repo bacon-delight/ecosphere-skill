@@ -85,7 +85,7 @@ const months = ["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"];
 
 AreaChart — one series over time, drawn the way the system's cards draw it: a smoothed curve, a gradient fading from 22% to nothing at the baseline, a dot on every point and a `tipbox` per point on hover or focus. For a volume (requests received, storage used), never a rate. No y-axis: lead with the figure in the head. `small` drops the month labels for small multiples; pass a shared `max` so the multiples share a scale.
 
-`import { EcoAreaChart } from "vue-ecosphere";`
+**Vue** · `import { EcoAreaChart } from "vue-ecosphere";`
 
 **Props**
 
@@ -125,7 +125,7 @@ AreaChart — one series over time, drawn the way the system's cards draw it: a 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 One series over time, drawn the way the system's own cards draw it: a smoothed curve, a gradient that fades from 22% to nothing at the baseline, a dot on every point, and a tooltip per point on hover.
 

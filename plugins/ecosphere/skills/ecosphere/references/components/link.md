@@ -34,7 +34,7 @@ Inside running text, where colour alone should not carry the link.
 
 Link — an inline text link: plain, underlined (`link--ul`), or with a trailing arrow that nudges on hover. Renders an `<a>` with `href`, otherwise a `<button>` for an in-page action ("Mark all as read").
 
-`import { EcoLink } from "vue-ecosphere";`
+**Vue** · `import { EcoLink } from "vue-ecosphere";`
 
 **Props**
 

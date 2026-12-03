@@ -95,7 +95,7 @@ const notifyOptions = [
 
 Checkbox — a labelled on/off choice: the native `cbox` inside a `checkbox` label, so the whole line toggles. Write the label as the thing that becomes true when checked. Set `indeterminate` on a parent box whose children are partly checked (it is a property, not an attribute).
 
-`import { EcoCheckbox } from "vue-ecosphere";`
+**Vue** · `import { EcoCheckbox } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`boolean`)
 
@@ -129,7 +129,7 @@ Checkbox — a labelled on/off choice: the native `cbox` inside a `checkbox` lab
 
 CheckboxGroup — related checkboxes under one legend (`fieldset.checkgroup`). `row` lays short options side by side. An error shows once, under the group, and marks every box invalid.
 
-`import { EcoCheckboxGroup } from "vue-ecosphere";`
+**Vue** · `import { EcoCheckboxGroup } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`V[]`)
 
@@ -162,7 +162,7 @@ CheckboxGroup — related checkboxes under one legend (`fieldset.checkgroup`). `
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A labelled on/off choice: the `cbox` box inside a `checkbox` label, with an optional hint, plus `checkgroup` for a set of related choices under one legend.
 

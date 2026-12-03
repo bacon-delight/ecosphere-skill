@@ -47,7 +47,7 @@ A card title with one link opposite it, and rows in the body.
 
 Card — the resting surface: `--el-rest` and nothing more, and it does not lift on hover. An optional head carries an eyebrow or a card title on the left and controls on the right (`#actions`); the body holds the content. `#footer` sits after the body, edge to edge.
 
-`import { EcoCard } from "vue-ecosphere";`
+**Vue** · `import { EcoCard } from "vue-ecosphere";`
 
 **Props**
 

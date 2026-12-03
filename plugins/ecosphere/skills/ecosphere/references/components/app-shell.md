@@ -49,7 +49,7 @@ The active item takes a 2px accent bar, never a filled pill. In the rail, each i
 
 AppShell — the frame every screen sits in: a fixed sidebar, a topbar, and the work area between them. The brand lockup is type, not an asset: an accent tile with one letter, then the product name with its qualifier muted. Collapsing to the rail is a layout state (`data-rail` on `body`), not a theme. Below 1024px the sidebar becomes an off-canvas drawer opened from the topbar burger.
 
-`import { EcoAppShell } from "vue-ecosphere";`
+**Vue** · `import { EcoAppShell } from "vue-ecosphere";`
 
 **v-model:** `v-model:rail` (`boolean`), `v-model:open` (`boolean`)
 
@@ -88,7 +88,7 @@ AppShell — the frame every screen sits in: a fixed sidebar, a topbar, and the 
 
 NavItem — one sidebar destination: an icon, its label, an optional count. The active item takes a 2px accent bar, never a filled pill. `data-label` becomes the hover tooltip when the sidebar is collapsed to the rail. Pass `to` to route through vue-router's RouterLink when the app has it installed, or `href` for a plain link.
 
-`import { EcoNavItem } from "vue-ecosphere";`
+**Vue** · `import { EcoNavItem } from "vue-ecosphere";`
 
 **Props**
 
@@ -118,7 +118,7 @@ NavItem — one sidebar destination: an icon, its label, an optional count. The 
 
 NavSection — a section label between groups of nav items, set as an eyebrow. A sidebar that runs past about six items stops being scannable without them. Hidden in the rail.
 
-`import { EcoNavSection } from "vue-ecosphere";`
+**Vue** · `import { EcoNavSection } from "vue-ecosphere";`
 
 **Props**
 
@@ -134,7 +134,7 @@ NavSection — a section label between groups of nav items, set as an eyebrow. A
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The frame every screen sits in: a fixed sidebar, a topbar, and the work area between them.
 

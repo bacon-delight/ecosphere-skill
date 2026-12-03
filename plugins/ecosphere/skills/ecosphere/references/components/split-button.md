@@ -25,7 +25,7 @@ From the composer: the main half sends now, the caret opens the schedule choices
 
 SplitButton — a primary action with a caret that opens related choices ("Send" / "Schedule send"). The main half emits `click`; the caret emits `menu` and toggles `v-model:open`, which drives `aria-expanded` and rotates the chevron. Pair it with an `EcoMenu` for the choices.
 
-`import { EcoSplitButton } from "vue-ecosphere";`
+**Vue** · `import { EcoSplitButton } from "vue-ecosphere";`
 
 **v-model:** `v-model:open` (`boolean`)
 

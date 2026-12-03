@@ -57,7 +57,7 @@ A single marker and its value with no line; at 360px the labels thin and the mar
 
 StepLineChart — a value that holds until it changes (a price, a rate, a tier), drawn step-after: flat while it applies, a vertical where it changed, a hollow marker with its value at each change. Placed by effective date when every point has a `date` (x proportional to time), otherwise evenly by version. The y axis does not start at zero; it is padded by 40% of the range, never less than 8% of the highest value. Labels thin to the width; every value stays in the tooltip.
 
-`import { EcoStepLineChart } from "vue-ecosphere";`
+**Vue** · `import { EcoStepLineChart } from "vue-ecosphere";`
 
 **Props**
 
@@ -94,7 +94,7 @@ StepLineChart — a value that holds until it changes (a price, a rate, a tier),
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A value that holds until it changes — a price, a rate, a tier — drawn as a step-after line: flat while the value applies, a vertical step where it changed, and a hollow marker with its value at each change.
 

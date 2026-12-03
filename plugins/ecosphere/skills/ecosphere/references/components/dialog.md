@@ -91,7 +91,7 @@ dlg--wide for a two-column form; dlgrow for the sub-records.
 
 Dialog — the centred modal: a title with one line of what it is for, a scrolling body, and a footer whose last button commits. Name the consequence on the commit button ("Add destination", "Delete destination"), never "OK". A destructive dialog puts `btn--danger` in that position and its subtitle says what is lost. While the commit runs, set `confirmLoading`: the commit button shows its spinner and the dialog stays put (Cancel, ×, Escape and the scrim do nothing) until you close it or clear the flag.
 
-`import { EcoDialog } from "vue-ecosphere";`
+**Vue** · `import { EcoDialog } from "vue-ecosphere";`
 
 **v-model:** `v-model:open` (`boolean`)
 
@@ -133,7 +133,7 @@ Dialog — the centred modal: a title with one line of what it is for, a scrolli
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The centred modal: a title with one line of what it is for, a scrolling body, and a footer whose last button commits.
 

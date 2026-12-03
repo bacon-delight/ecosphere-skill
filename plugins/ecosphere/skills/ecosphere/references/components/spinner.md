@@ -67,7 +67,7 @@ With prefers-reduced-motion the ring stops turning and pulses slowly instead. It
 Spinner — a ring that says work is in flight: a save, a refresh, a region being recomputed. It is honest for a second or two; for a page or section that is loading its data for the first time, use `EcoSkeleton` instead (shaped like the content, so nothing jumps).
  Alone it is a `role="status"` region named by `label` (visually hidden), with an optional visible `caption` under the ring that says what is happening ("Recalculating totals…"). With a default slot it wraps content: the content stays in place, dimmed under a mask with the ring centred, `aria-busy` and inert (no pointer, no keyboard) while `spinning`. Keep the control that started the work outside the wrapper, or it loses focus when the region goes inert. For a busy button use the button's own `loading`, not a spinner beside it.
 
-`import { EcoSpinner } from "vue-ecosphere";`
+**Vue** · `import { EcoSpinner } from "vue-ecosphere";`
 
 **Props**
 

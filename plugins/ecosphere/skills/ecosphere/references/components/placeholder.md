@@ -30,7 +30,7 @@ The caption sits on an ink plate so white text clears 4.5:1 over a photographed 
 
 Placeholder — the `ph` hatch for space that is empty (a book spine, an image slot), and with `caption` the `scan` viewport a scanned page sits in, captioned on an ink plate. A hatch reads as "nothing is here"; use `EcoSkeleton` for "something is loading". Put the page and question in the caption so a marker knows which sheet a cropped answer came from.
 
-`import { EcoPlaceholder } from "vue-ecosphere";`
+**Vue** · `import { EcoPlaceholder } from "vue-ecosphere";`
 
 **Props**
 
@@ -49,7 +49,7 @@ Placeholder — the `ph` hatch for space that is empty (a book spine, an image s
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A hatch for space that is empty, and the captioned viewport a scanned page sits in.
 

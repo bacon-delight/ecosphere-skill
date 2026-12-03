@@ -51,7 +51,7 @@ function markAll() {
 
 Notifications — the popover under the bell: a heading with "Mark all as read", a tab per category, rows (`nrow`) grouped under section labels, and a footer link to the full list. Opens from its own bell icon button (or the `trigger` slot), closes on Escape and outside click.
 
-`import { EcoNotifications } from "vue-ecosphere";`
+**Vue** · `import { EcoNotifications } from "vue-ecosphere";`
 
 **v-model:** `v-model:open` (`boolean`), `v-model:tab` (`string`)
 

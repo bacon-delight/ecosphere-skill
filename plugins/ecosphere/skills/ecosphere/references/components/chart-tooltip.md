@@ -73,7 +73,7 @@ const signedRows = [
 
 ChartTooltip — the `ctip` card that opens beside the column or point under the pointer or keyboard focus: the period as a title, a total, one keyed row per series (top segment first) and a note. Place it inside `chart__fig`, after the `svg`. It stays `aria-hidden`: the hit area's label already says everything. Escape closes it.
 
-`import { EcoChartTooltip } from "vue-ecosphere";`
+**Vue** · `import { EcoChartTooltip } from "vue-ecosphere";`
 
 **Props**
 
@@ -102,7 +102,7 @@ ChartTooltip — the `ctip` card that opens beside the column or point under the
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A card that opens beside the column or point under the pointer or keyboard focus and lists everything at that position: the period as a title, a total, and one row per series with its key and value.
 

@@ -57,7 +57,7 @@ const showImport = ref(true);
 
 Notice — an inline plan or limit notice: an icon, a bold fact then what it means, and at most one action link. The row aligns to the top so the icon sits with the first line; the action centres itself. Vertical spacing is the parent's job (no outer margin). `tone` colours the stripe, icon and action: `warning` (the default) for limits, `info` for neutral news, `success` for something done, `danger` for something that failed or cannot be undone. Let the words carry the meaning too; never rely on the colour alone. `dismissible` adds a × that only emits `dismiss`: the parent removes the notice (`v-if`) and remembers that it did.
 
-`import { EcoNotice } from "vue-ecosphere";`
+**Vue** · `import { EcoNotice } from "vue-ecosphere";`
 
 **Props**
 

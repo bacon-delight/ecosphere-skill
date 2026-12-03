@@ -47,7 +47,7 @@ const filterOn = ref(false);
 
 SearchField — `search` is the full-width page bar; `finder` is the compact one that sits in a toolbar and carries its own filter button. The clear button shows only while there is a value. Enter emits `search`; Escape clears.
 
-`import { EcoSearchField } from "vue-ecosphere";`
+**Vue** · `import { EcoSearchField } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`string`)
 

@@ -1,6 +1,6 @@
 # Composables and helpers
 
-Non-component exports, verbatim from the source. Import them with `import { … } from "vue-ecosphere";`.
+Non-component exports, verbatim from the vue-ecosphere source. Import them with `import { … } from "vue-ecosphere";`.
 
 ## useConfirm
 

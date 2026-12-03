@@ -46,7 +46,7 @@ Down a list, the bar keeps a fixed share of the row so every bar lines up.
 
 Meter — one proportion, as a 6px bar (one column of many: a table cell, beside a label, down a list) or a 92px ring (a single figure leading a card). Always paired with its figure. `state` colours the fill by state, not by value: use it only where high and low genuinely mean good and bad.
 
-`import { EcoMeter } from "vue-ecosphere";`
+**Vue** · `import { EcoMeter } from "vue-ecosphere";`
 
 **Props**
 
@@ -66,7 +66,7 @@ Meter — one proportion, as a 6px bar (one column of many: a table cell, beside
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 One proportion, in the two shapes a dashboard needs: a 6px bar and a 92px ring.
 

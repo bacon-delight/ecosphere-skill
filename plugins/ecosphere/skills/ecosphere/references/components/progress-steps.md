@@ -73,7 +73,7 @@ Complete steps link back to their own URL. Below 640px only the current title sh
 
 ProgressSteps — the ordered steps of a long-running job, each with a state marker and badge; only the current step carries its description and live counts. `horizontal` lays the list out as a compact numbered row for a multi-step form. It does not poll or infer anything: derive each state from what the job recorded, and never show a percentage it did not measure. Replaces the old Stepper.
 
-`import { EcoProgressSteps } from "vue-ecosphere";`
+**Vue** · `import { EcoProgressSteps } from "vue-ecosphere";`
 
 **Props**
 
@@ -96,7 +96,7 @@ ProgressSteps — the ordered steps of a long-running job, each with a state mar
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The ordered steps of a long-running job, each with a state marker and a state badge, where only the current step carries its description and live counts; `steps--h` lays the same list out as a compact numbered row for a multi-step form.
 

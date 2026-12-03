@@ -97,7 +97,7 @@ A row whose id is already among its ancestors never gets a toggle, so a cycle ca
 
 TreeTable — nested rows inside a table: a row with children gets a toggle in its name cell, and opening it shows that level's rows directly beneath it, indented one step per level, with their own loading, failed, empty and "show more" rows. Rows stay flat `tr`s in one `tbody`. A row whose id repeats among its ancestors never gets a toggle, so a cycle cannot loop. Native table semantics with disclosure buttons, not `role="treegrid"`. Frame it in `EcoDataTable` (default slot) or a `tablewrap`. Listen to `toggle` to load a level.
 
-`import { EcoTreeTable } from "vue-ecosphere";`
+**Vue** · `import { EcoTreeTable } from "vue-ecosphere";`
 
 **v-model:** `v-model:expanded` (`string[]`)
 
@@ -133,7 +133,7 @@ TreeTable — nested rows inside a table: a row with children gets a toggle in i
 
 DataTable — the table with its working parts in one frame: a title and count with tools, a bar for search and filter chips, the scrolling table, and a footer for the pager. When rows are checked, the same top bar switches to `is-sel`: it says how many are selected, shows the bulk actions (`#actions`) and "Clear selection" — one row of controls in two states, never a second bar. Keep one filled button there; a destructive action names the count ("Delete 2 requests"). Loading keeps the header with skeleton rows; no rows shows the `#empty` slot inside the frame; a failed load shows a notice with Retry, never an empty table. An `expandable` row opens its `#expanded` detail in a full-width row under it; keep that for a row's secondary facts, and nest rows with `EcoTreeTable` instead. Put any other table (e.g. `EcoTreeTable`) in the default slot to frame it instead.
 
-`import { EcoDataTable } from "vue-ecosphere";`
+**Vue** · `import { EcoDataTable } from "vue-ecosphere";`
 
 **v-model:** `v-model:selected` (`EcoRowKey[]`), `v-model:sort` (`EcoTableSort \| null`), `v-model:expanded` (`EcoRowKey[]`)
 
@@ -195,7 +195,7 @@ DataTable — the table with its working parts in one frame: a title and count w
 
 ## Markup and usage notes: TreeTable
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Nested rows inside a table: a row with children gets a toggle in its name cell, and opening it loads that level's rows directly beneath it, indented one step per level, with their own loading, failed, empty and paging rows.
 
@@ -234,7 +234,7 @@ Use it when parent and child rows share columns worth comparing (counts, vehicle
 
 ## Markup and usage notes: DataTable
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The table with its working parts in one frame: a title and count, tools, search and filter chips, sortable headers, row selection with a bulk bar, frozen columns, row actions, loading, empty and error states, and a pager with rows-per-page.
 

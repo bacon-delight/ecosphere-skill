@@ -26,7 +26,7 @@ A starting set. All 3,036 RemixIcon glyphs are available — select a tile to co
 
 A RemixIcon glyph (the icon font ships with the stylesheet). Decorative by default; pass `label` to make it meaningful to assistive tech.
 
-`import { EcoIcon } from "vue-ecosphere";`
+**Vue** · `import { EcoIcon } from "vue-ecosphere";`
 
 **Props**
 

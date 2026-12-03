@@ -57,7 +57,7 @@ Type a page and press Enter.
 
 Pagination — paging for a table or a list: the range and total ("51–75 of 187"), an optional rows-per-page or go-to-page control, and the page row. `bar` sits inside a table or card footer, `row` under a list, `compact` is prev / position / next. At most seven page buttons, the rest elided with `pg--gap`; prev and next disable at the ends rather than disappear.
 
-`import { EcoPagination } from "vue-ecosphere";`
+**Vue** · `import { EcoPagination } from "vue-ecosphere";`
 
 **v-model:** `v-model:page` (`number`), `v-model:pageSize` (`number`)
 
@@ -90,7 +90,7 @@ Pagination — paging for a table or a list: the range and total ("51–75 of 18
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Paging for a table or a list: the count, an optional rows-per-page or go-to-page control, and the page row — in a full bar, a plain row, or prev / position / next.
 

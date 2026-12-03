@@ -47,7 +47,7 @@ const section = ref("9B");
 
 LeaderRow — the compact row a rail is made of: position, avatar, a name with one line of why it is here, and its state. `top` puts the leader's numeral in accent; leave `rank` out when the list is not ranked. `selectable` renders the row as a button (`lbrl`) for a rail that selects what the body shows; selected takes the violet selection tint.
 
-`import { EcoLeaderRow } from "vue-ecosphere";`
+**Vue** · `import { EcoLeaderRow } from "vue-ecosphere";`
 
 **Props**
 
@@ -77,7 +77,7 @@ LeaderRow — the compact row a rail is made of: position, avatar, a name with o
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The compact row a rail is made of: position, avatar, a name with one line of why it is here, and its state.
 

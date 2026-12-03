@@ -68,7 +68,7 @@ A blocked control is always paired with the reason.
 
 EmailField — the mail glyph inside the box (`ifield`) and `type="email"` for the right keyboard. It validates on blur, not on every keystroke, and says what is missing rather than "invalid email". An `error` you pass always wins over the built-in check.
 
-`import { EcoEmailField } from "vue-ecosphere";`
+**Vue** · `import { EcoEmailField } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`string`)
 
@@ -98,7 +98,7 @@ EmailField — the mail glyph inside the box (`ifield`) and `type="email"` for t
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 An email field: the `ifield` wrapper puts a mail glyph inside the box, and `type="email"` brings the right keyboard.
 

@@ -64,7 +64,7 @@ function refresh() {
 
 IconButton — an icon-only button: default, small, outlined, with an unread dot, or a star toggle. Every icon-only button needs an `aria-label` (the required `label`); `tip` adds the hover tooltip, which is not a substitute for it. A toggled-on icon takes the filled glyph (`ri-star-fill`), and `is-on` carries the colour change only. While its action runs, set `loading`: the glyph becomes a spinner and clicks are ignored; the `label` still names the action.
 
-`import { EcoIconButton } from "vue-ecosphere";`
+**Vue** · `import { EcoIconButton } from "vue-ecosphere";`
 
 **v-model:** `v-model:pressed` (`boolean`)
 

@@ -55,7 +55,7 @@ const year = ref<string | null>("2026");
 
 CycleSelect — the header control that says which cycle, year or term the whole screen shows. The key sits inside the button in small caps ("Cycle 2027–28"), so it reads as a statement about the page, not a filter. It opens a `Menu` widened by `cycmenu`. Put it first in `pacts`.
 
-`import { EcoCycleSelect } from "vue-ecosphere";`
+**Vue** · `import { EcoCycleSelect } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`V \| null`), `v-model:open` (`boolean`)
 
@@ -78,7 +78,7 @@ CycleSelect — the header control that says which cycle, year or term the whole
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The control that says which cycle, year or term the whole screen is showing.
 

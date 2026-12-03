@@ -37,7 +37,7 @@ A question as it appears in a paper or a marked script: number, question, marks,
 
 QuestionItem — a question as it appears in a paper or a marked script: number, question, marks, and what hangs off it — `cite` chips for where it came from (an unattributed question is one a teacher has to verify), or Checklist steps as its mark scheme.
 
-`import { EcoQuestionItem } from "vue-ecosphere";`
+**Vue** · `import { EcoQuestionItem } from "vue-ecosphere";`
 
 **Props**
 
@@ -59,7 +59,7 @@ QuestionItem — a question as it appears in a paper or a marked script: number,
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A question as it appears in a paper or in a marked script: number, question, marks, and what hangs off it.
 

@@ -78,7 +78,7 @@ Old value struck through, the new one, a signed badge; a screen reader hears one
 
 Stat — the figure a dashboard leads with: an eyebrow, a value with its delta, and optionally a segmented bar with its legend. Lead with the number, not a chart. Say what the delta is measured against or leave it off. The figure is always `--font-num`, tabular. Put a period control (`wknav`) in the `#actions` slot.
 
-`import { EcoStat } from "vue-ecosphere";`
+**Vue** · `import { EcoStat } from "vue-ecosphere";`
 
 **Props**
 
@@ -100,7 +100,7 @@ Stat — the figure a dashboard leads with: an eyebrow, a value with its delta, 
 
 Kpi — one headline figure on its own card (`card kpi`); lay several out in a `kpis` grid. The delta is an arrow and a word ("Up 6.1%") with what it is measured against; it is neutral unless the direction is a judgement (`judgement="good" | "bad"`). With nothing to compare, leave the delta out and say why in the helper. `loading` keeps label and icon.
 
-`import { EcoKpi } from "vue-ecosphere";`
+**Vue** · `import { EcoKpi } from "vue-ecosphere";`
 
 **Props**
 
@@ -121,7 +121,7 @@ Kpi — one headline figure on its own card (`card kpi`); lay several out in a `
 
 ValueChange — one value moving from before to after: the old value struck through, an arrow, the new value and a signed badge. Every visual part is hidden from assistive tech and an `sr` sentence says the change. Without `from`, it shows the value alone (unchanged / new). Sign the badge with a true minus (U+2212). Neutral unless up or down is plainly better.
 
-`import { EcoValueChange } from "vue-ecosphere";`
+**Vue** · `import { EcoValueChange } from "vue-ecosphere";`
 
 **Props**
 
@@ -135,7 +135,7 @@ ValueChange — one value moving from before to after: the old value struck thro
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The figures a dashboard leads with: an eyebrow, a value with its delta, a segmented bar and its legend.
 

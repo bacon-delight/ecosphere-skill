@@ -79,7 +79,7 @@ const stock: KeyValueItem[] = [
 
 KeyValue — a real `<dl>` for the facts of one record: term muted, value primary. Plain `kv` for up to about six facts; `grid` (`kv--grid`) for a full record, term over value in columns. Empty values show a muted dash with "Not recorded" for screen readers — never a blank `dd`. Booleans read "Yes" or "No". Keep it to facts that are read, not edited.
 
-`import { EcoKeyValue } from "vue-ecosphere";`
+**Vue** · `import { EcoKeyValue } from "vue-ecosphere";`
 
 **Props**
 
@@ -99,7 +99,7 @@ KeyValue — a real `<dl>` for the facts of one record: term muted, value primar
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A real `<dl>` for the facts of a record: term in `--text-muted`, value in `--text-primary`.
 

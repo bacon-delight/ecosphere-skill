@@ -45,7 +45,7 @@ Pick the donut over a meter when the remainder matters as much as the used part;
 
 DonutChart — a pie with its middle given back: the same part-to-whole reading plus the total the slices add up to (or the one ratio the ring is about) in `donut__n`, with its label in `donut__l`. Six slices at most, never for comparing close values, always a legend with numbers. For a single ratio against a limit, pass two slices and give the remainder `slot: "rest"`.
 
-`import { EcoDonutChart } from "vue-ecosphere";`
+**Vue** · `import { EcoDonutChart } from "vue-ecosphere";`
 
 **Props**
 
@@ -76,7 +76,7 @@ DonutChart — a pie with its middle given back: the same part-to-whole reading 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A pie with its middle given back: the same part-to-whole reading, plus room for the total the slices add up to.
 

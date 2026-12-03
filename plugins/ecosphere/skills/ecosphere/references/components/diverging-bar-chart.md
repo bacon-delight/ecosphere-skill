@@ -61,7 +61,7 @@ const data = raw.map(([label, year, over, under]) => ({
 
 DivergingBarChart — two opposed amounts per period, growing up and down from one strong zero line: over above it in `s1`, under below it in `s6`. One shared "nice" scale, signed ticks, bars 60% of the band (at most 26 units) that stop 1px short of zero, a 3px stub for a tiny amount, and a two-line month / year axis thinned from the latest. Never red and green: the sides are named in words in the legend, the ticks, the tooltip and every hit label.
 
-`import { EcoDivergingBarChart } from "vue-ecosphere";`
+**Vue** · `import { EcoDivergingBarChart } from "vue-ecosphere";`
 
 **Props**
 
@@ -99,7 +99,7 @@ DivergingBarChart — two opposed amounts per period, growing up and down from o
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Two opposed amounts per period, drawn as bars growing up and down from one strong zero line: what went over above the line, what came in under below it.
 

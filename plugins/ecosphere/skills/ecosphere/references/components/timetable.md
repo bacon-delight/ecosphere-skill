@@ -133,7 +133,7 @@ const rows: TimetableRow[] = [
 Timetable — a week as a fixed time gutter plus one absolutely-positioned column per day. Rows are 56px per period and an event is placed by its start and end time, so a double period is one element and a lesson that starts mid-period lands where it starts.
  Colour is the subject, not the state (`subj1`…`subj6`). A clash is not a colour: it is a glyph in the corner — warning for a soft clash, danger (`crit`) for one that cannot ship. `slots` are empty periods as dashed targets; break rows become a band across every day; the now-line is a 1px danger rule that never eats a click. Set `card` to wrap the grid in the artifact's flush card, with the legend under the card (or put it in a flush `EcoCard` yourself).
 
-`import { EcoTimetable } from "vue-ecosphere";`
+**Vue** · `import { EcoTimetable } from "vue-ecosphere";`
 
 **Props**
 
@@ -156,7 +156,7 @@ Timetable — a week as a fixed time gutter plus one absolutely-positioned colum
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A week as a fixed time gutter plus one absolutely-positioned column per day.
 

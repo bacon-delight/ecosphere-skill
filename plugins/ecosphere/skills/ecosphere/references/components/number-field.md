@@ -74,7 +74,7 @@ const retries = ref<number | null>(14);
 
 NumberField — a figure you can edit (`input--num`, tabular figures), with optional steppers and a unit inside the box. A text input with `inputmode="numeric"`, never `type="number"`. Use the steppers only where a person nudges the value; they disable at the end of the range. Say the range in the hint so the limit is known before the field refuses it.
 
-`import { EcoNumberField } from "vue-ecosphere";`
+**Vue** · `import { EcoNumberField } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`number \| null`)
 
@@ -114,7 +114,7 @@ NumberField — a figure you can edit (`input--num`, tabular figures), with opti
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A figure you can edit: the `input--num` field, with optional steppers and a unit inside the box.
 

@@ -1,6 +1,6 @@
 # Types
 
-Every public type, verbatim from the source. Import them with `import type { … } from "vue-ecosphere";`.
+Every public type, verbatim from the vue-ecosphere source. Import them with `import type { … } from "vue-ecosphere";`.
 
 ## src/lib/types.ts
 

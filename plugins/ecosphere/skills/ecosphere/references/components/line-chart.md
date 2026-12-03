@@ -53,7 +53,7 @@ const series = [
 
 LineChart — change over time: a 2px line per series in its slot, a dot on the last point and the value beside it. Two to four series; one y-axis only. Label the line ends rather than every point. `emphasis` keeps one series in its slot colour and greys the rest (`--text-disabled`), which is almost always clearer than several colours competing. Hover or focus a period for a ChartTooltip listing every series.
 
-`import { EcoLineChart } from "vue-ecosphere";`
+**Vue** · `import { EcoLineChart } from "vue-ecosphere";`
 
 **Props**
 
@@ -93,7 +93,7 @@ LineChart — change over time: a 2px line per series in its slot, a dot on the 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Change over time: a 2px line per series, a dot on the last point, and the value beside it.
 

@@ -57,7 +57,7 @@ Left: each opens on its own. Right: exclusive, one open at a time, for parallel 
 
 Disclosure — a section that shows its summary line and hides its detail until opened, built on native `<details>`/`<summary>`. Use it for secondary detail most readers skip (timing, notes, a breakdown behind a total); never hide something needed to finish the task. Keep the summary to one short line of plain text: the whole summary is already the control. Stack several inside `EcoDisclosureGroup` for the bordered `discs` accordion.
 
-`import { EcoDisclosure } from "vue-ecosphere";`
+**Vue** · `import { EcoDisclosure } from "vue-ecosphere";`
 
 **v-model:** `v-model:open` (`boolean`)
 
@@ -91,7 +91,7 @@ Disclosure — a section that shows its summary line and hides its detail until 
 
 DisclosureGroup — the bordered `discs` accordion: one frame, hairline dividers, 48px rows. Each item opens on its own by default; `exclusive` keeps one open at a time (the native `details[name]` behaviour) for parallel, mutually exclusive answers such as FAQs. Do not nest an accordion inside an accordion.
 
-`import { EcoDisclosureGroup } from "vue-ecosphere";`
+**Vue** · `import { EcoDisclosureGroup } from "vue-ecosphere";`
 
 **Props**
 
@@ -108,7 +108,7 @@ DisclosureGroup — the bordered `discs` accordion: one frame, hairline dividers
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A section that shows its summary line and hides its detail until opened, built on the native `<details>` and `<summary>`: `disc` on its own, or several stacked in a bordered `discs` accordion.
 

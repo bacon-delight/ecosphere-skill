@@ -87,7 +87,7 @@ function save(v: boolean) {
 
 Switch — an on/off setting that takes effect the moment it flips ("Email me when a request is assigned"). When the choice only applies on Save, use a Checkbox instead. Write the label as the thing that is true while the switch is on, never "Enable …", and do not add an On/Off word beside it: the track already says so. A native `input type="checkbox" role="switch"`, so it posts with a form and Space toggles it; the whole line is the label. Set `loading` while the change saves: the switch is `aria-busy` and ignores input until it clears. Extra attributes (aria-label for a switch without a visible label, value, listeners) go to the `<input>`.
 
-`import { EcoSwitch } from "vue-ecosphere";`
+**Vue** · `import { EcoSwitch } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`boolean`)
 

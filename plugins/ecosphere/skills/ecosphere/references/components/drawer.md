@@ -64,7 +64,7 @@ const phone = ref("+44 20 7946 0958");
 
 Drawer — a right-side panel for a record or a queue you read beside the list rather than instead of it ("Reminders due"). Modal: Escape and the scrim close it, focus stays inside while it is open and returns to the control that opened it. Leave `width` unset unless the content has a natural width (a short form is narrower, a record with a wide table wider); below 1024px the drawer spans the screen whatever `width` says.
 
-`import { EcoDrawer } from "vue-ecosphere";`
+**Vue** · `import { EcoDrawer } from "vue-ecosphere";`
 
 **v-model:** `v-model:open` (`boolean`)
 

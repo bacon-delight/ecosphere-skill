@@ -63,7 +63,7 @@ const open = ref(false);
 
 ComposeModal — the centred new-message window for long-form composition: To (with Cc and Bcc on demand), Subject, the message, a formatting bar, and a footer with Send (and an optional schedule split), attach and discard. Put record context in the `rail` slot. Use Dialog for short decisions and Drawer for a record read beside the list. While the message goes out, set `sendLoading`: Send shows its spinner and the window stays open (×, Discard and Escape do nothing) until you close it or clear the flag.
 
-`import { EcoComposeModal } from "vue-ecosphere";`
+**Vue** · `import { EcoComposeModal } from "vue-ecosphere";`
 
 **v-model:** `v-model:open` (`boolean`), `v-model:to` (`string`), `v-model:cc` (`string`), `v-model:bcc` (`string`), `v-model:subject` (`string`), `v-model:body` (`string`)
 

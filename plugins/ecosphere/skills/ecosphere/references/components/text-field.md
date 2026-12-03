@@ -114,7 +114,7 @@ const own = ref("Northwind");
 
 TextField — a labelled `input` with an optional required mark and one line of help. Put a glyph inside the box with `icon` (or `iconEnd`); the glyph is inert and never a button. For a password, add `reveal`: an eye button at the end of the box shows and hides what was typed (it takes the end of the box over `iconEnd`). Extra attributes (name, autocomplete, inputmode, listeners) go to the `<input>`.
 
-`import { EcoTextField } from "vue-ecosphere";`
+**Vue** · `import { EcoTextField } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`string`)
 
@@ -156,7 +156,7 @@ TextField — a labelled `input` with an optional required mark and one line of 
 
 Field — the label, the control and one line of help. A `field__hint` says the format; a `field__err` replaces it when the value is wrong. Never stack the two. Every form control in this group renders inside one; use it directly to label your own control.
 
-`import { EcoField } from "vue-ecosphere";`
+**Vue** · `import { EcoField } from "vue-ecosphere";`
 
 **Props**
 
@@ -186,7 +186,7 @@ Field — the label, the control and one line of help. A `field__hint` says the 
 
 Field grid — two fields side by side (`fgrid`), e.g. Title and Company.
 
-`import { EcoFieldGrid } from "vue-ecosphere";`
+**Vue** · `import { EcoFieldGrid } from "vue-ecosphere";`
 
 **Props**
 

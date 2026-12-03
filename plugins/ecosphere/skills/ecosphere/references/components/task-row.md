@@ -38,7 +38,7 @@ Wrap the rows in EcoTaskRows: it owns the surface and the dividers. Three ranked
 
 TaskRow — a row that owes you an action: media, a two-line body with a due date, then one primary and two outlined icon buttons. Taller and calmer than ListRow — use it where the list is a to-do, not an archive. The primary always names the action, never "OK".
 
-`import { EcoTaskRow } from "vue-ecosphere";`
+**Vue** · `import { EcoTaskRow } from "vue-ecosphere";`
 
 **Props**
 
@@ -77,7 +77,7 @@ TaskRow — a row that owes you an action: media, a two-line body with a due dat
 
 TaskRows — wrap task rows in it: it owns the surface, the border and the dividers, so a row is never flush against whatever happens to contain it.
 
-`import { EcoTaskRows } from "vue-ecosphere";`
+**Vue** · `import { EcoTaskRows } from "vue-ecosphere";`
 
 **Slots**
 

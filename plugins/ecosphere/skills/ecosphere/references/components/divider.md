@@ -56,7 +56,7 @@ For a short word between two alternatives.
 
 Divider — a hairline between two runs of content that belong to the same surface. With a `label` it names the run below it ("Guardian details") in small caps, so it sits further from what came before than from what follows; keep the label to a few words. Between cards or page sections, use the section's own spacing instead of a rule. Set `first` when it opens its container (drops the top margin).
 
-`import { EcoDivider } from "vue-ecosphere";`
+**Vue** · `import { EcoDivider } from "vue-ecosphere";`
 
 **Props**
 

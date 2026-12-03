@@ -85,7 +85,7 @@ A table's column chooser: the entries scroll, and Compact rows stays in reach un
 
 Menu — a popup list anchored to the control that opened it: actions, a checklist, a single choice with a tick, or a long checklist that scrolls under a fixed footer. Actions close the menu; checklist entries toggle without closing. A menu is never the only way to reach something the page needs often.
 
-`import { EcoMenu } from "vue-ecosphere";`
+**Vue** · `import { EcoMenu } from "vue-ecosphere";`
 
 **v-model:** `v-model:open` (`boolean`), `v-model:checked` (`(string \| number)[]`), `v-model:selected` (`string \| number`)
 
@@ -131,7 +131,7 @@ Menu — a popup list anchored to the control that opened it: actions, a checkli
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A popup list anchored to the control that opened it: actions, a checklist, a single choice with a tick, or a long checklist that scrolls under a fixed footer.
 

@@ -41,7 +41,7 @@ const reminder = ref("");
 
 TimePicker — a time field with a clock glyph, and the `timelist` of times that opens from it, banded by `timelist__sec` (Morning, Afternoon, Evening). Offer the times people actually pick (`step`, `start`, `end`) and keep the field typed for anything the list does not hold. Say the timezone in the hint. `v-model` is 24-hour `HH:mm`.
 
-`import { EcoTimePicker } from "vue-ecosphere";`
+**Vue** · `import { EcoTimePicker } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`string`), `v-model:open` (`boolean`)
 
@@ -80,7 +80,7 @@ TimePicker — a time field with a clock glyph, and the `timelist` of times that
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A time field with a clock glyph, and the `timelist` column of times that opens from it in the popover layer.
 

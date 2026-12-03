@@ -175,7 +175,7 @@ At 360px the bands narrow, bars keep 60% of them and labels thin to every other 
 
 BarChart — magnitude compared across periods or categories: flat columns or bars from zero, 60% of the band (at most 64 units), a 3px radius on the data end only, a strong baseline. Forms: `columns` (values on the caps, no axis), `ghost` (against last period, with a scale), `stacked` (parts of a whole; with a y-axis past eight periods), `horizontal` (long names) and `emphasis` (one bar in accent, the rest `s-rest`, optionally against a `target`). Label the caps or keep the axis, never both. Hover or focus a band for its ChartTooltip.
 
-`import { EcoBarChart } from "vue-ecosphere";`
+**Vue** · `import { EcoBarChart } from "vue-ecosphere";`
 
 **Props**
 
@@ -227,7 +227,7 @@ BarChart — magnitude compared across periods or categories: flat columns or ba
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Magnitude compared across periods or categories, drawn as flat blue columns or bars on a quiet frame: solid fills, a small radius at the data end only, a light baseline, and the value or the scale only where it helps the reader.
 

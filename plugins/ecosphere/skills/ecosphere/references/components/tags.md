@@ -30,7 +30,7 @@ Or write the tags yourself when they need their own markup.
 
 Tags — a wrapping tag cloud (`tags`), e.g. "what you have in common". Pass `items` or `EcoTag` children.
 
-`import { EcoTags } from "vue-ecosphere";`
+**Vue** · `import { EcoTags } from "vue-ecosphere";`
 
 **Props**
 
@@ -48,7 +48,7 @@ Tags — a wrapping tag cloud (`tags`), e.g. "what you have in common". Pass `it
 
 Tag — one pill in a tag cloud (`tag`), e.g. a shared group or school. Sits inside `EcoTags`.
 
-`import { EcoTag } from "vue-ecosphere";`
+**Vue** · `import { EcoTag } from "vue-ecosphere";`
 
 **Props**
 

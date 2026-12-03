@@ -47,7 +47,7 @@ A scope control belongs in the header, ahead of the buttons.
 
 PageHeader — eyebrow, title, one sentence of what the screen governs, and the actions on the same baseline. Use the description to say what depends on this screen; leave it off when the title is self-evident. Keep one primary button in `#actions`; a scope control (CycleSelect) goes ahead of the buttons. Actions wrap rather than compress.
 
-`import { EcoPageHeader } from "vue-ecosphere";`
+**Vue** · `import { EcoPageHeader } from "vue-ecosphere";`
 
 **Props**
 
@@ -69,7 +69,7 @@ PageHeader — eyebrow, title, one sentence of what the screen governs, and the 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Eyebrow, title, one sentence of what the screen governs, and the actions on the same baseline.
 

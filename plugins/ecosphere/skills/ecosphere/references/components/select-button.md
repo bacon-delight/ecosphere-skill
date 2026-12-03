@@ -74,7 +74,7 @@ const lab = ref<string | null>("204");
 
 SelectButton — a disclosure button opening a `Menu`, for a choice a native select cannot show: "Block A · 9 rooms, 4 unassigned" is the decision, "Block A" a guess at it. It matches `input` exactly, so it sits in an `fgrid` beside real inputs. The trigger shows the chosen value; the label sits above it.
 
-`import { EcoSelectButton } from "vue-ecosphere";`
+**Vue** · `import { EcoSelectButton } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`V \| null`), `v-model:open` (`boolean`)
 
@@ -112,7 +112,7 @@ SelectButton — a disclosure button opening a `Menu`, for a choice a native sel
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A disclosure button that opens a `Menu`, for a choice a native `<select>` cannot show.
 

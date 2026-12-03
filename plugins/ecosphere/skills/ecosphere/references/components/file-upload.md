@@ -88,7 +88,7 @@ function upload() {
 
 FileUpload — the `upload` panel opens a hidden file input from a real button, and the `uplist` queue under it shows each file with its size, status, any error and a remove control. Drag and drop is an enhancement (`is-dragover`); the Choose button always stays. While a file uploads, remove and Add more are disabled so the queue cannot change under it. Uploading is your code: report each file's state through `status`.
 
-`import { EcoFileUpload } from "vue-ecosphere";`
+**Vue** · `import { EcoFileUpload } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`File[]`)
 
@@ -132,7 +132,7 @@ FileUpload — the `upload` panel opens a hidden file input from a real button, 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A file picker for one or more files: the `upload` panel opens a hidden file input from a real button, and the `uplist` queue under it shows each picked file with its size, status, any error and a remove control.
 

@@ -90,7 +90,7 @@ const ukCode = ref("+44");
 
 PhoneField — a dial code and a number in one box: one border, one focus ring. The number keeps its formatting as typed. On an invalid number the whole `phonefield` turns, and the error says what a valid number looks like in that country. `v-model` is the number, `v-model:code` the dial code; `codes` fills the dial-code menu.
 
-`import { EcoPhoneField } from "vue-ecosphere";`
+**Vue** · `import { EcoPhoneField } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`string`), `v-model:code` (`string`)
 
@@ -127,7 +127,7 @@ PhoneField — a dial code and a number in one box: one border, one focus ring. 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A dial code and a number in one box: a `phonefield__cc` menu trigger, a hairline, and a `--font-num` input.
 

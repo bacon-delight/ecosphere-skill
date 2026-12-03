@@ -41,7 +41,7 @@ const thisQuarter = { name: "This quarter", values: [82, 74, 64, 58, 88, 92] };
 
 RadarChart — a profile across five to seven measures on one shared scale: a web of four rings and a spoke per axis, each series a 2px outline over a 14% wash in its slot. At most two series; every axis must point the same way (higher is better). It answers "what is this profile", never "which measure is largest" — for ranking, use a bar chart. Keep the axis order fixed.
 
-`import { EcoRadarChart } from "vue-ecosphere";`
+**Vue** · `import { EcoRadarChart } from "vue-ecosphere";`
 
 **Props**
 
@@ -72,7 +72,7 @@ RadarChart — a profile across five to seven measures on one shared scale: a we
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A profile across a handful of measures on one scale: a web of rings and spokes, with each series a 2px outline over a 14% wash.
 

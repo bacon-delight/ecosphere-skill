@@ -70,7 +70,7 @@ const values = ref<EcoFilterValues>({
 
 FilterChips — one chip per filterable column, each opening its own menu: a checklist of options, a minimum and maximum, or one exact value. An idle chip is the column name and a chevron; once it has a value it shows the column, the first value (cut to 15 characters), "+N" for the rest and a × that clears it. Keep the chips in the table's column order; "Clear filters" shows only while something is filtered.
 
-`import { EcoFilterChips } from "vue-ecosphere";`
+**Vue** · `import { EcoFilterChips } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`EcoFilterValues`)
 
@@ -92,7 +92,7 @@ FilterChips — one chip per filterable column, each opening its own menu: a che
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 One chip per filterable column, each opening its own menu: a checklist of options, a minimum and maximum, or one exact value.
 

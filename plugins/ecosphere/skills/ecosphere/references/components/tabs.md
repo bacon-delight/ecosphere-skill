@@ -80,7 +80,7 @@ When each view is worth a URL, give every tab an href: the row becomes nav.tabs 
 
 Tabs — a row of views of one thing, the active one underlined in `--accent`: page tabs across the top of a screen (`size="page"`), or section tabs inside a card or drawer. When every tab has an `href` the row renders as links (`nav.tabs`, `aria-current`), for views worth a URL; otherwise it is a `tablist` that switches content in place with arrow keys. A count goes in `tab__n`; one that asks for attention (`notify`) is `badge--notification`.
 
-`import { EcoTabs } from "vue-ecosphere";`
+**Vue** · `import { EcoTabs } from "vue-ecosphere";`
 
 **v-model:** `v-model` (`string`)
 
@@ -108,7 +108,7 @@ Tabs — a row of views of one thing, the active one underlined in `--accent`: p
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A row of views of one thing, with the active one underlined in `--accent`: page tabs across the top of a screen, or section tabs inside a card or a drawer.
 
