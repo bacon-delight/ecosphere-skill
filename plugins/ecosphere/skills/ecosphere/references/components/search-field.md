@@ -4,69 +4,7 @@ Group: Forms · Docs: https://ecosphere.dev/docs/forms/search-field · Component
 
 The page search bar and the compact finder with its filter.
 
-## Examples
-
-### Page search
-
-Type and press Enter; Escape or the clear button empties it.
-
-Vue:
-
-```vue
-<script setup lang="ts">
-import { ref } from "vue";
-
-const q = ref("");
-const searched = ref("");
-</script>
-
-<template>
-<EcoSearchField v-model="q" placeholder="Search requests, owners, or destinations"
-  label="Search requests" @search="(v) => (searched = v)" />
-</template>
-```
-
-React:
-
-```tsx
-const [q, setQ] = useState("");
-const [searched, setSearched] = useState("");
-
-<EcoSearchField value={q} onChange={setQ} placeholder="Search requests, owners, or destinations"
-  label="Search requests" onSearch={setSearched} />
-```
-
-### Finder
-
-Sits inside a toolbar and carries its own filter button.
-
-Vue:
-
-```vue
-<script setup lang="ts">
-import { ref } from "vue";
-
-const f = ref("");
-const filterOn = ref(false);
-</script>
-
-<template>
-<EcoSearchField v-model="f" variant="finder" placeholder="Filter requests"
-  label="Filter requests" filter-label="Filter requests" :filter-active="filterOn"
-  @filter="filterOn = !filterOn" />
-</template>
-```
-
-React:
-
-```tsx
-const [f, setF] = useState("");
-const [filterOn, setFilterOn] = useState(false);
-
-<EcoSearchField value={f} onChange={setF} variant="finder" placeholder="Filter requests"
-  label="Filter requests" filterLabel="Filter requests" filterActive={filterOn}
-  onFilter={() => setFilterOn((on) => !on)} />
-```
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/forms/search-field
 
 ## EcoSearchField
 

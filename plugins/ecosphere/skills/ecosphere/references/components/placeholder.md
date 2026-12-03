@@ -4,39 +4,7 @@ Group: Data display · Docs: https://ecosphere.dev/docs/data/placeholder · Comp
 
 A hatch for space that is empty, and the captioned viewport a scanned page sits in.
 
-## Examples
-
-### ph — at three sizes
-
-A hatch reads as “nothing is here”; a grey box reads as “something is loading”. Use Skeleton for the second.
-
-Vue:
-
-```vue
-<div class="crow">
-  <EcoPlaceholder width="30px" height="38px" radius="4px" />
-  <EcoPlaceholder width="120px" height="80px" radius="var(--r-md)" />
-  <EcoPlaceholder height="80px" radius="var(--r-md)" style="flex:1" />
-</div>
-```
-
-React:
-
-```tsx
-<div className="crow">
-  <EcoPlaceholder width="30px" height="38px" radius="4px" />
-  <EcoPlaceholder width="120px" height="80px" radius="var(--r-md)" />
-  <EcoPlaceholder height="80px" radius="var(--r-md)" style={{ flex: 1 }} />
-</div>
-```
-
-### scan — a viewport with its caption plate
-
-The caption sits on an ink plate so white text clears 4.5:1 over a photographed page.
-
-```vue
-<EcoPlaceholder caption="Scanned sheet · page 2 of 4 · question 3 and 4" />
-```
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/data/placeholder
 
 ## EcoPlaceholder
 
@@ -70,13 +38,3 @@ Placeholder — the `ph` hatch for space that is empty (a book spine, an image s
 | `children` | `ReactNode` | — |  |
 
 `className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
-
-## Markup and usage notes
-
-From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
-
-A hatch for space that is empty, and the captioned viewport a scanned page sits in.
-
-`ph` is a 135° repeating gradient, not a grey box, and the distinction is the point: a hatch reads as *nothing is here*, a grey box reads as *something is loading*. Use `Skeleton` for the second. Apply `ph` to whatever needs the fill — a book spine, an image slot, a scan viewport — rather than adding an element for it.
-
-`scan` is the viewport itself: 300px minimum, with `scan__cap` anchored in the corner on an `--ink-plate` ground so white text clears 4.5:1 over whatever is underneath. Put the page and question in the caption. A marker looking at a cropped answer needs to know which sheet it came from, and the plate stays legible over a photographed page in a way a caption underneath does not.

@@ -4,61 +4,7 @@ Group: Layout · Docs: https://ecosphere.dev/docs/layout/masthead · Components:
 
 The institution's name where a topbar would be, tall at rest and tightening into a navbar as the page scrolls.
 
-## Examples
-
-### Tightening on scroll
-
-Scroll the pane. Over the first 96px the eyebrow collapses, the padding closes and the name drops to 16px. Page titles and actions belong in a PageHeader below it, inside the scroll.
-
-Vue:
-
-```vue
-<!-- At the top of a page that scrolls the document: the stylesheet's scroll timeline does it all -->
-<EcoMasthead eyebrow="Academic year 2026–27 · term 2" title="Ridgeview Public School" />
-
-<!-- Inside a scrolling pane: point it at the scroller -->
-<div ref="pane" style="height: 320px; overflow: auto">
-  <EcoMasthead :scroller="pane" eyebrow="Academic year 2026–27 · term 2" title="Ridgeview Public School" />
-  …
-</div>
-```
-
-React:
-
-```tsx
-{/* At the top of a page that scrolls the document: the stylesheet's scroll timeline does it all */}
-<EcoMasthead eyebrow="Academic year 2026–27 · term 2" title="Ridgeview Public School" />
-
-{/* Inside a scrolling pane: point it at the scroller, kept in state so the masthead sees it */}
-const [pane, setPane] = useState<HTMLDivElement | null>(null);
-
-<div ref={setPane} style={{ height: 320, overflow: "auto" }}>
-  <EcoMasthead scroller={pane} eyebrow="Academic year 2026–27 · term 2" title="Ridgeview Public School" />
-  …
-</div>
-```
-
-### States
-
-At rest; the same header after 96px; a name longer than the header.
-
-Vue:
-
-```vue
-<!-- rest and tight pin a state, so a static preview does not follow the page scroll -->
-<EcoMasthead rest eyebrow="Academic year 2026–27 · term 2" title="Ridgeview Public School" />
-<EcoMasthead tight title="Ridgeview Public School" />
-<EcoMasthead rest eyebrow="Academic year 2026–27 · term 2" title="Sri Ramakrishna Vidyamandir Senior Secondary" />
-```
-
-React:
-
-```tsx
-{/* rest and tight pin a state, so a static preview does not follow the page scroll */}
-<EcoMasthead rest eyebrow="Academic year 2026–27 · term 2" title="Ridgeview Public School" />
-<EcoMasthead tight title="Ridgeview Public School" />
-<EcoMasthead rest eyebrow="Academic year 2026–27 · term 2" title="Sri Ramakrishna Vidyamandir Senior Secondary" />
-```
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/layout/masthead
 
 ## EcoMasthead
 
@@ -99,15 +45,3 @@ Masthead — the institution's name where a topbar would be: tall at rest, tight
 | `children` | `ReactNode` | — | Content beside the name, inside `mast__in`. |
 
 `className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
-
-## Markup and usage notes
-
-From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
-
-The institution's name where a topbar would be, tall at rest and tightening into a navbar as the page scrolls.
-
-An ERP belongs to one school, and the school's name is the piece of context that never changes — so it takes the place of the topbar rather than sitting beside it. At rest the masthead carries an eyebrow (year and term) over the name at 26px. Scrolling collapses the eyebrow, closes the padding and drops the name to 16px.
-
-The tightening is a scroll timeline, not a scroll listener: four `@keyframes` driven by `animation-timeline:scroll(root)` over the first 96px. It costs no JavaScript and cannot desync from the scroll position the way a class toggle can. A browser without scroll-driven animation keeps the masthead open, which is the right fallback — a tall header wastes space, it does not break.
-
-Put the year and term in `mast__eyebrow` and nothing else: it is the first thing to disappear, so anything you need at all times belongs elsewhere. The name truncates with an ellipsis rather than wrapping, because a two-line school name would fight the tightening. Page-level titles and actions belong in `PageHeader`, below the masthead and inside the scroll.

@@ -4,35 +4,7 @@ Group: Data display · Docs: https://ecosphere.dev/docs/data/tags · Components:
 
 Tag cloud, e.g. “what you have in common”.
 
-## Examples
-
-### From an array
-
-Pass the labels as items; each renders as a tag.
-
-Vue:
-
-```vue
-<EcoTags :items="['State University', 'Support Guild', 'Consulting Guild']" />
-```
-
-React:
-
-```tsx
-<EcoTags items={["State University", "Support Guild", "Consulting Guild"]} />
-```
-
-### With EcoTag children
-
-Or write the tags yourself when they need their own markup.
-
-```vue
-<EcoTags>
-  <EcoTag>State University</EcoTag>
-  <EcoTag>Support Guild</EcoTag>
-  <EcoTag>Consulting Guild</EcoTag>
-</EcoTags>
-```
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/data/tags
 
 ## EcoTags
 

@@ -4,40 +4,7 @@ Group: Actions · Docs: https://ecosphere.dev/docs/actions/split-button · Compo
 
 A primary action with a caret for its alternatives — Send, or Schedule send.
 
-## Examples
-
-### Send / Schedule send
-
-From the composer: the main half sends now, the caret opens the schedule choices. Pair the caret with a menu and bind v-model:open to it.
-
-Vue:
-
-```vue
-<EcoSplitButton
-  v-model:open="scheduleOpen"
-  icon="send-plane-line"
-  label="Send"
-  menu-label="Schedule send"
-  @click="send"
-  @menu="toggleScheduleMenu"
-/>
-```
-
-React:
-
-```tsx
-const [scheduleOpen, setScheduleOpen] = useState(false);
-
-<EcoSplitButton
-  open={scheduleOpen}
-  onOpenChange={setScheduleOpen}
-  icon="send-plane-line"
-  label="Send"
-  menuLabel="Schedule send"
-  onClick={send}
-  onMenu={toggleScheduleMenu}
-/>
-```
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/actions/split-button
 
 ## EcoSplitButton
 

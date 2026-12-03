@@ -4,70 +4,7 @@ Group: Feedback & overlays · Docs: https://ecosphere.dev/docs/feedback/notifica
 
 The popover under the bell, with a tab per category and a row per notification.
 
-## Examples
-
-### Notifications
-
-Open the bell. Switch categories, click a row to mark it read, or mark them all.
-
-Vue:
-
-```vue
-<script setup lang="ts">
-import type { EcoNotification } from "vue-ecosphere";
-import { ref } from "vue";
-
-const open = ref(false);
-const tab = ref("all");
-const items = ref<EcoNotification[]>([
-	{ id: 1, kind: "reply", category: "rep", title: "Grace Kim", text: "Replied to your request", date: "Aug 8", unread: true },
-	{ id: 2, kind: "reply", category: "rep", title: "Daniel Okafor", text: "Replied to your request", date: "Aug 7", unread: true },
-	{ id: 3, kind: "fup", category: "alr", section: "Needs a follow-up", title: "Adam Woods", text: "Idle for 8 days — needs an owner", date: "Aug 8", unread: true },
-	{ id: 4, kind: "fup", category: "alr", section: "Needs a follow-up", title: "Elena Petrova", text: "Idle for 9 days — no owner assigned", date: "Aug 7" },
-	{ id: 5, kind: "err", category: "alr", section: "Errors", title: "Message could not be delivered", text: "h.cole@example.com bounced. Try another address.", date: "Aug 5", unread: true },
-	{ id: 6, kind: "sys", category: "sys", title: "Sync complete", text: "118 new messages synced from sync@example.com", date: "Aug 8" },
-	{ id: 7, kind: "sys", category: "sys", title: "Chrome extension updated", text: "Saving records from the directory is faster now.", date: "Aug 2" },
-]);
-function markAll() {
-	items.value = items.value.map((n) => ({ ...n, unread: false }));
-}
-</script>
-
-<template>
-<EcoNotifications v-model:open="open" v-model:tab="tab" :items="items" :tabs="[
-  { key: 'all', label: 'All' },
-  { key: 'rep', label: 'Replies', count: 2 },
-  { key: 'alr', label: 'Alerts', count: 3 },
-  { key: 'sys', label: 'System', count: 2 },
-]" @mark-all="markAll" @select="openRow" />
-
-// items
-{ id: 1, kind: "reply", category: "rep", title: "Grace Kim", text: "Replied to your request", date: "Aug 8", unread: true }
-{ id: 3, kind: "fup", category: "alr", section: "Needs a follow-up", title: "Adam Woods", text: "Idle for 8 days — needs an owner", date: "Aug 8", unread: true }
-{ id: 5, kind: "err", category: "alr", section: "Errors", title: "Message could not be delivered", … }
-{ id: 6, kind: "sys", category: "sys", title: "Sync complete", … }
-</template>
-```
-
-React:
-
-```tsx
-const [open, setOpen] = useState(false);
-const [tab, setTab] = useState("all");
-
-<EcoNotifications open={open} onOpenChange={setOpen} tab={tab} onTabChange={setTab} items={items} tabs={[
-  { key: "all", label: "All" },
-  { key: "rep", label: "Replies", count: 2 },
-  { key: "alr", label: "Alerts", count: 3 },
-  { key: "sys", label: "System", count: 2 },
-]} onMarkAll={markAll} onSelect={openRow} />
-
-// items
-{ id: 1, kind: "reply", category: "rep", title: "Grace Kim", text: "Replied to your request", date: "Aug 8", unread: true }
-{ id: 3, kind: "fup", category: "alr", section: "Needs a follow-up", title: "Adam Woods", text: "Idle for 8 days — needs an owner", date: "Aug 8", unread: true }
-{ id: 5, kind: "err", category: "alr", section: "Errors", title: "Message could not be delivered", … }
-{ id: 6, kind: "sys", category: "sys", title: "Sync complete", … }
-```
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/feedback/notifications
 
 ## EcoNotifications
 

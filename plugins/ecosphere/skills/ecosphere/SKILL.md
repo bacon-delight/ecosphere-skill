@@ -36,7 +36,7 @@ Components that wrap a native control (buttons, links, text fields) forward `ref
 ## How to use this skill
 
 1. Open [references/components.md](references/components.md), the index of every export, and pick the component.
-2. Open its file under `references/components/`. Each file has the docs examples, the full API (Vue props, events, slots and `v-model`s, then the React props) and the markup notes. Read the API for your framework before you write a prop: never guess a prop name.
+2. Open its file under `references/components/`. Each file has the full API (Vue props, events, slots and `v-model`s, then the React props) and a link to its docs page on ecosphere.dev, which has live Vue and React examples and the plain-HTML markup: open that page when you need a worked example. Read the API for your framework before you write a prop: never guess a prop name.
 3. For colours, spacing, radius, type and motion, use [references/tokens.md](references/tokens.md). For tone, copy and layout rules, use [references/design-guide.md](references/design-guide.md). For types (`EcoTableColumn`, `EcoOption`…), use [references/types.md](references/types.md). For `useToast`, `useConfirm` and `useEcoId` (Vue composables and React hooks), use [references/composables.md](references/composables.md).
 
 If the project is moving to Ecosphere from another UI kit, use the `ecosphere-migrate` skill.
@@ -115,7 +115,7 @@ Every component renders on the server, and the bundle is marked `"use client"`, 
 
 Keep the look as shipped unless the product owner asks for a theme. Ecosphere has no dark theme.
 
-**Plain HTML (no framework):** load the stylesheet and write the classes the components render (see each reference's markup notes):
+**Plain HTML (no framework):** load the stylesheet and write the classes the components render (each component's docs page on ecosphere.dev shows its markup):
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vue-ecosphere@1/dist/ecosphere.css">
@@ -274,7 +274,7 @@ Show exactly one state at a time, in this order: loading, then error, then empty
 - Error: `<EcoNotice title="Invoices could not load." :text="err" action="Retry" @action="load" />`.
 - Empty: `<EcoEmptyState title="No invoices yet" text="Invoices appear once the first bill is issued." action-label="Create invoice" @action="create" />`.
 
-See [loading-state](references/components/loading-state.md) for inline and one-line variants.
+See [loading-state](references/components/loading-state.md) for the API, and its docs page for inline and one-line variants.
 
 ### Figures and charts
 

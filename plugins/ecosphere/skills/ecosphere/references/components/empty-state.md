@@ -4,69 +4,7 @@ Group: Data display · Docs: https://ecosphere.dev/docs/data/empty-state · Comp
 
 Icon, display headline, one line of help, one primary.
 
-## Examples
-
-### First run
-
-Empty because nothing exists yet. Never “No data available”, which tells the user nothing they cannot already see.
-
-Vue:
-
-```vue
-<EcoEmptyState
-  icon="inbox-line"
-  text="This list fills in as records arrive. You can also add the first one by hand."
-  action-label="Add a record"
-  action-icon="add-line"
-  @action="addRecord"
->
-  <template #title>Nothing here <em>yet</em>.</template>
-</EcoEmptyState>
-```
-
-React:
-
-```tsx
-<EcoEmptyState
-  icon="inbox-line"
-  title={<>Nothing here <em>yet</em>.</>}
-  text="This list fills in as records arrive. You can also add the first one by hand."
-  actionLabel="Add a record"
-  actionIcon="add-line"
-  onAction={addRecord}
-/>
-```
-
-### No results
-
-Empty because a filter emptied it: different copy, and a different button.
-
-Vue:
-
-```vue
-<EcoEmptyState
-  icon="search-line"
-  text="Three filters are active. Clearing the narrowest one usually brings results back."
-  action-label="Clear filters"
-  action-icon="refresh-line"
-  @action="clearFilters"
->
-  <template #title>No matches for <em>that filter</em>.</template>
-</EcoEmptyState>
-```
-
-React:
-
-```tsx
-<EcoEmptyState
-  icon="search-line"
-  title={<>No matches for <em>that filter</em>.</>}
-  text="Three filters are active. Clearing the narrowest one usually brings results back."
-  actionLabel="Clear filters"
-  actionIcon="refresh-line"
-  onAction={clearFilters}
-/>
-```
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/data/empty-state
 
 ## EcoEmptyState
 

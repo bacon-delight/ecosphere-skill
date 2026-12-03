@@ -4,55 +4,7 @@ Group: Actions · Docs: https://ecosphere.dev/docs/actions/link · Components: `
 
 Inline text links: plain, underlined, and with a trailing arrow.
 
-## Examples
-
-### With arrow
-
-For “see more” exits at the end of a card or section.
-
-```vue
-<EcoLink href="#" arrow>View all</EcoLink>
-```
-
-### Button link
-
-An action that changes the page, not the location, is a button styled as a link.
-
-Vue:
-
-```vue
-<EcoLink @click="markAllRead">Mark all as read</EcoLink>
-```
-
-React:
-
-```tsx
-<EcoLink onClick={markAllRead}>Mark all as read</EcoLink>
-```
-
-### Underlined
-
-Inside running text, where colour alone should not carry the link.
-
-```vue
-<EcoLink underline>See plans</EcoLink>
-```
-
-### Through the router
-
-With vue-router installed, `to` renders an anchor with the resolved href and navigates without a page load.
-
-Vue:
-
-```vue
-<EcoLink to="/docs/actions/button" arrow>See buttons</EcoLink>
-```
-
-React:
-
-```tsx
-<EcoLink as={Link} to="/docs/actions/button" arrow>See buttons</EcoLink>
-```
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/actions/link
 
 ## EcoLink
 

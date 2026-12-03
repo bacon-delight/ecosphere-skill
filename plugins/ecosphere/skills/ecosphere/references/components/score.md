@@ -4,33 +4,7 @@ Group: Data display · Docs: https://ecosphere.dev/docs/data/score · Components
 
 Match score pill on the six-step scale, sc1 (best) to sc6.
 
-## Examples
-
-### Scale
-
-The step is yours to choose from the figure; the colour never travels without it.
-
-Vue:
-
-```vue
-<EcoScore :level="1" :value="95" />
-<EcoScore :level="2" :value="92" />
-<EcoScore :level="3" :value="89" />
-<EcoScore :level="4" :value="72" />
-<EcoScore :level="5" :value="61" />
-<EcoScore :level="6" :value="48" />
-```
-
-React:
-
-```tsx
-<EcoScore level={1} value={95} />
-<EcoScore level={2} value={92} />
-<EcoScore level={3} value={89} />
-<EcoScore level={4} value={72} />
-<EcoScore level={5} value={61} />
-<EcoScore level={6} value={48} />
-```
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/data/score
 
 ## EcoScore
 

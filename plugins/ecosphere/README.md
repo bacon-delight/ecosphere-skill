@@ -20,7 +20,7 @@ Cursor, VS Code and other MCP agents: load it from [Agensi](https://www.agensi.i
 
 ## Skills
 
-- **`ecosphere`**: rules, setup, a component-for-each-need table and recipes, plus generated references for every component: docs examples in Vue and React, the Vue API (props, events, slots, `v-model`) and the React props, markup notes, types, design tokens and the design guide.
+- **`ecosphere`**: rules, setup, a component-for-each-need table and recipes, plus generated references for every component: the Vue API (props, events, slots, `v-model`), the React props and a link to each component's docs page (live examples and markup), types, design tokens and the design guide.
 - **`ecosphere-migrate`**: a playbook for moving a Vue or React app from Ant Design, MUI, another kit or hand-rolled components onto Ecosphere: inventory, component and icon mapping, theme removal, CSS clean-up and a verification checklist.
 
 ## What it runs, sends and fetches

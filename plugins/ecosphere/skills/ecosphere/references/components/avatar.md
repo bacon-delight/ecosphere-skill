@@ -4,36 +4,7 @@ Group: Data display · Docs: https://ecosphere.dev/docs/data/avatar · Component
 
 Initials avatars in four sizes.
 
-## Examples
-
-### Sizes
-
-Extra small, small, default and large.
-
-```vue
-<EcoAvatar name="Kim Chen" size="xs" />
-<EcoAvatar name="Kim Chen" size="sm" />
-<EcoAvatar name="Felipe Alfaro" />
-<EcoAvatar name="Felipe Alfaro" size="lg" />
-```
-
-### Initials
-
-Word initials, not the first two letters: Alex Jordan is AJ, Analytics warehouse AW. A decorative avatar beside a name already on screen is aria-hidden; one that is itself a control needs a label.
-
-Vue:
-
-```vue
-<EcoAvatar name="Alex Jordan" />          <!-- AJ -->
-<EcoAvatar name="Analytics warehouse" />  <!-- AW -->
-```
-
-React:
-
-```tsx
-<EcoAvatar name="Alex Jordan" />          {/* AJ */}
-<EcoAvatar name="Analytics warehouse" />  {/* AW */}
-```
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/data/avatar
 
 ## EcoAvatar
 

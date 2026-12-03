@@ -4,41 +4,7 @@ Group: Data display · Docs: https://ecosphere.dev/docs/data/badge · Components
 
 Status badges with a dot — success, warning, danger, accent, neutral — plus a notification count, which is a quantity rather than a state.
 
-## Examples
-
-### Status
-
-Status colour travels only through badge and score, and never alone: every badge carries its own text label, so the state survives for anyone who cannot separate the hues.
-
-```vue
-<EcoBadge tone="success">Resolved</EcoBadge>
-<EcoBadge tone="warning">Awaiting review</EcoBadge>
-<EcoBadge tone="danger">Failed</EcoBadge>
-<EcoBadge tone="accent">Scheduled</EcoBadge>
-<EcoBadge tone="neutral">Archived</EcoBadge>
-```
-
-### Notification count
-
-Filled rather than tinted, no dot, tabular figures. Under two digits it is a 19px circle; past that it grows into a pill. Danger by default; accent or neutral when the count is informational.
-
-Vue:
-
-```vue
-<EcoBadge :count="3" />
-<EcoBadge :count="12" />
-<EcoBadge :count="128" />
-<EcoBadge :count="9" tone="accent" />
-```
-
-React:
-
-```tsx
-<EcoBadge count={3} />
-<EcoBadge count={12} />
-<EcoBadge count={128} />
-<EcoBadge count={9} tone="accent" />
-```
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/data/badge
 
 ## EcoBadge
 

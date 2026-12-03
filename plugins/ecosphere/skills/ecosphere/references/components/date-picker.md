@@ -4,91 +4,7 @@ Group: Forms · Docs: https://ecosphere.dev/docs/forms/date-picker · Components
 
 A date field and the month grid that opens from it.
 
-## Examples
-
-### Date field
-
-Click the field or press ArrowDown to open the calendar; pick a day and Apply. Typing a date works too.
-
-Vue:
-
-```vue
-<script setup lang="ts">
-import { ref } from "vue";
-
-const start = ref("2026-08-08");
-</script>
-
-<template>
-<EcoDatePicker v-model="start" label="Start date" hint="DD/MM/YYYY" first />
-</template>
-```
-
-React:
-
-```tsx
-const [start, setStart] = useState("2026-08-08");
-
-<EcoDatePicker value={start} onChange={setStart} label="Start date" hint="DD/MM/YYYY" first />
-```
-
-### Empty
-
-Vue:
-
-```vue
-<script setup lang="ts">
-import { ref } from "vue";
-
-const due = ref("");
-</script>
-
-<template>
-<EcoDatePicker v-model="due" label="Due date" placeholder="DD/MM/YYYY" first />
-</template>
-```
-
-React:
-
-```tsx
-const [due, setDue] = useState("");
-
-<EcoDatePicker value={due} onChange={setDue} label="Due date" placeholder="DD/MM/YYYY" first />
-```
-
-### Range
-
-Each end bounds the other with min and max.
-
-Vue:
-
-```vue
-<script setup lang="ts">
-import { ref } from "vue";
-
-const from = ref("2026-08-01");
-const to = ref("2026-08-31");
-</script>
-
-<template>
-<EcoFieldGrid first>
-  <EcoDatePicker v-model="from" label="From" :max="to" />
-  <EcoDatePicker v-model="to" label="To" :min="from" />
-</EcoFieldGrid>
-</template>
-```
-
-React:
-
-```tsx
-const [from, setFrom] = useState("2026-08-01");
-const [to, setTo] = useState("2026-08-31");
-
-<EcoFieldGrid first>
-  <EcoDatePicker value={from} onChange={setFrom} label="From" max={to} />
-  <EcoDatePicker value={to} onChange={setTo} label="To" min={from} />
-</EcoFieldGrid>
-```
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/forms/date-picker
 
 ## EcoDatePicker
 
@@ -160,13 +76,3 @@ DatePicker — a date field with a calendar glyph, and the `cal` month grid that
 | `onOpenChange` | `(open: boolean) => void` | — | Whether the calendar is open. |
 
 `className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
-
-## Markup and usage notes
-
-From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
-
-A date field with a calendar glyph, and the `cal` month grid that opens from it in the popover layer.
-
-You provide the value, the format hint and the month to show; the system provides the field, the panel surface (`menu`) and the day states. Keep the typed field editable — a calendar is faster for "a Tuesday near the end of the month" and typing is faster for a date already known.
-
-Write the format as a `field__hint` (`DD/MM/YYYY`) rather than as placeholder text that vanishes on focus. Mark today with `is-today`, which draws a ring, and the chosen day with `is-sel`, which is the one filled shape in the grid — never both on the same day for different reasons. Days outside the month take `is-out` and stay clickable; a date the person may not pick is `disabled`, and the reason belongs in a `notice` beside the field, not in a tooltip.

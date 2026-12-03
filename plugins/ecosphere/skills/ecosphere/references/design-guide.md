@@ -8,7 +8,7 @@ It ships as two npm packages with the same components and markup: `vue-ecosphere
 
 Show and hide overlays with a state class: `menu.is-open`, `toast.is-in`, `cmodal.is-open`, `dlg.is-open`, `drawer.is-open`, `notif.is-open`. The conversation pane `detail` fades in only inside `split.is-open`.
 
-Frame a full screen with the AppShell: `<aside class="sidebar">` + `<div class="main"><header class="topbar">…</header><div class="work">…</div></div>` — the markup is in `components/app-shell.md`. Collapse the sidebar by putting `data-rail` on `body`: that scope re-points `--sidebar-w` at `--sidebar-w-min`, hides `sidebar__word` and the `nav-item__label`s, shows `sidebar__glyph`, and turns each item's `data-label` into a hover tooltip. It is a layout state, not a colour theme — no colour changes with it.
+Frame a full screen with the AppShell: `<aside class="sidebar">` + `<div class="main"><header class="topbar">…</header><div class="work">…</div></div>` — the markup is on its docs page, https://ecosphere.dev/docs/layout/app-shell. Collapse the sidebar by putting `data-rail` on `body`: that scope re-points `--sidebar-w` at `--sidebar-w-min`, hides `sidebar__word` and the `nav-item__label`s, shows `sidebar__glyph`, and turns each item's `data-label` into a hover tooltip. It is a layout state, not a colour theme — no colour changes with it.
 
 Set the brand lockup in type, not an asset: `sidebar__word` holds the wordmark and `sidebar__glyph` the collapsed-rail monogram in `--brand-violet`. Ecosphere ships no logo file — put your own product name in that text.
 

@@ -4,59 +4,7 @@ Group: Forms · Docs: https://ecosphere.dev/docs/forms/time-picker · Components
 
 A time field and the list of times that opens from it.
 
-## Examples
-
-### Time field
-
-Times are banded Morning and Afternoon. Type any time the list does not hold.
-
-Vue:
-
-```vue
-<script setup lang="ts">
-import { ref } from "vue";
-
-const sendAt = ref("09:30");
-</script>
-
-<template>
-<EcoTimePicker v-model="sendAt" label="Send at" hint="Your timezone, GMT+5:30."
-  start="08:00" end="14:00" :step="30" first />
-</template>
-```
-
-React:
-
-```tsx
-const [sendAt, setSendAt] = useState("09:30");
-
-<EcoTimePicker value={sendAt} onChange={setSendAt} label="Send at" hint="Your timezone, GMT+5:30."
-  start="08:00" end="14:00" step={30} first />
-```
-
-### Empty
-
-Vue:
-
-```vue
-<script setup lang="ts">
-import { ref } from "vue";
-
-const reminder = ref("");
-</script>
-
-<template>
-<EcoTimePicker v-model="reminder" label="Reminder" placeholder="HH:MM AM" first />
-</template>
-```
-
-React:
-
-```tsx
-const [reminder, setReminder] = useState("");
-
-<EcoTimePicker value={reminder} onChange={setReminder} label="Reminder" placeholder="HH:MM AM" first />
-```
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/forms/time-picker
 
 ## EcoTimePicker
 
@@ -124,13 +72,3 @@ TimePicker — a time field with a clock glyph, and the `timelist` of times that
 | `onOpenChange` | `(open: boolean) => void` | — | Whether the list is open. |
 
 `className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
-
-## Markup and usage notes
-
-From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
-
-A time field with a clock glyph, and the `timelist` column of times that opens from it in the popover layer.
-
-You provide the value, the step between options and the timezone note; the system provides the field, the panel and the selected state. Offer the times people actually pick — half-hours inside working hours, banded by `timelist__sec` — rather than every minute of the day, and let the field stay typed for anything the list does not hold.
-
-Say which timezone the time is in as a `field__hint` whenever the reader might not be in it; a bare "09:30" is only unambiguous on a screen nobody shares. Keep the figures in `--font-num`, as the list does, so a column of times reads straight down.

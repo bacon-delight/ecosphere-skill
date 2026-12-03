@@ -12,7 +12,7 @@
  *   - src/lib/components/<group>/index.ts   the public component list
  *   - the .vue files themselves              props, events, slots (vue-component-meta)
  *   - src/docs/pages/<group>/<Name>.vue      summaries, examples, prop descriptions
- *   - design-source/artifact/                markup notes and the design guide
+ *   - design-source/artifact/                the design guide (markup notes stay on the docs site)
  *   - src/lib/tokens.json                    every token, as shipped
  *   - src/lib/types.ts, components/*\/types.ts, composables
  *   - react-ecosphere dist/index.d.ts         React props, refs and hooks (with --react)
@@ -644,54 +644,22 @@ function docRowsFor(name, page, single) {
 	return rows;
 }
 
-function renderExample(ex) {
-	const out = [`### ${ex.title || "Example"}`, ""];
-	if (ex.description) out.push(ex.description, "");
-	const react = ex.react && ex.react.trim() !== (ex.code ?? "").trim() ? ex.react : "";
-	if (ex.code) {
-		const lang = snippetLang(ex.code);
-		const text = ex.preface ? `<script setup lang="ts">\n${ex.preface}\n</script>\n\n<template>\n${ex.code.trim()}\n</template>` : ex.code;
-		if (react) out.push("Vue:", "");
-		out.push(fence(text, lang), "");
-	}
-	if (react) {
-		const lang = snippetLang(react);
-		out.push("React:", "", fence(react, lang === "ts" || lang === "vue" || lang === "html" ? "tsx" : lang), "");
-	}
-	if (ex.table?.length) {
-		const keys = [...new Set(ex.table.flatMap(Object.keys))];
-		out.push(`| ${keys.join(" | ")} |`, `| ${keys.map(() => "---").join(" | ")} |`);
-		for (const r of ex.table) out.push(`| ${keys.map((k) => cell(r[k] ?? "")).join(" | ")} |`);
-		out.push("");
-	}
-	return out.join("\n");
-}
-
 function renderPage(page, api, notes, version) {
 	const out = [`# ${page.title}`, ""];
 	const meta = [`Group: ${GROUP_LABELS[page.group] ?? page.group}`, `Docs: ${page.url}`];
 	if (page.components.length) meta.push(`Components: ${page.components.map((c) => `\`${c}\``).join(", ")}`);
 	out.push(meta.join(" · "), "");
 	if (page.summary) out.push(page.summary, "");
-	if (page.examples.length) {
-		out.push("## Examples", "");
-		for (const ex of page.examples) out.push(renderExample(ex));
-	}
+	// Examples and markup notes stay on the docs site: the plugin directory caps a plugin at 500 KiB of text.
+	out.push(`Live examples (Vue and React) and the plain-HTML markup: ${page.url}`, "");
 	const known = page.components.filter((c) => api.has(c));
 	for (const name of known) out.push(renderApi(name, api.get(name), docRowsFor(name, page, known.length === 1)));
-	const noteNames = [...new Set([page.base, ...known.map(bare)])].filter((n) => notes.has(n));
-	for (const n of noteNames) {
-		out.push(`## Markup and usage notes${noteNames.length > 1 ? `: ${n}` : ""}`, "");
-		out.push(`From the design source at v${version}. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.`, "");
-		out.push(notes.get(n), "");
-	}
 	return `${out.join("\n").replace(/\n{3,}/g, "\n\n").trim()}\n`;
 }
 
 function renderComponentOnly(c, api, notes, version) {
 	const out = [`# ${bare(c.name)}`, "", `Group: ${GROUP_LABELS[c.group] ?? c.group} · No docs page; API from the source at v${version}.`, ""];
 	out.push(renderApi(c.name, api.get(c.name), new Map()));
-	if (notes.has(bare(c.name))) out.push("## Markup and usage notes", "", notes.get(bare(c.name)), "");
 	return `${out.join("\n").replace(/\n{3,}/g, "\n\n").trim()}\n`;
 }
 
@@ -835,7 +803,7 @@ function renderDesignGuide(lib, version) {
 		.replace(/`project\/components\/bundle\.css`/g, "`vue-ecosphere/styles.css`")
 		.replace(/`bundle\.css`/g, "the stylesheet")
 		.replace(/\bbundle\.css\b/g, "the stylesheet")
-		.replace(/copy the markup from the AppShell preview/g, "the markup is in `components/app-shell.md`");
+		.replace(/copy the markup from the AppShell preview/g, "the markup is on its docs page, https://ecosphere.dev/docs/layout/app-shell");
 	return `${`${intro}\n${body}`.replace(/\n{3,}/g, "\n\n").trim()}\n`;
 }
 
@@ -843,7 +811,7 @@ function renderIndex(components, pages, componentFile, notesOnly, helpers, versi
 	const out = [
 		"# Component index",
 		"",
-		`Every public export of vue-ecosphere ${version}, by group. Each line links to the reference file with its examples, full API (props, events, slots, v-model) and markup notes. Register all components with \`app.use(Ecosphere)\` or import each by name.`,
+		`Every public export of vue-ecosphere ${version}, by group. Each line links to the reference file with its full API (props, events, slots, v-model) and the link to its docs page, which has live examples and the plain-HTML markup. Register all components with \`app.use(Ecosphere)\` or import each by name.`,
 		"",
 	];
 	if (REACT) {

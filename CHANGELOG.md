@@ -2,6 +2,13 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## 1.3.6
+
+Slimmed down to fit the Claude plugin directory's 500 KiB text limit (about 810 KiB down to about 460 KiB). References still match vue-ecosphere 1.2.2 and react-ecosphere 1.2.2.
+
+- Component references keep the full API (Vue props, events, slots and `v-model`s, and the React props) but no longer carry the docs examples or the plain-HTML markup notes. Each file links to its docs page on ecosphere.dev, which has both.
+- The generator no longer writes those sections, so later syncs stay under the limit.
+
 ## 1.3.5
 
 Prepared for the Claude and OpenAI plugin directories. References unchanged (vue-ecosphere 1.2.2, react-ecosphere 1.2.2).

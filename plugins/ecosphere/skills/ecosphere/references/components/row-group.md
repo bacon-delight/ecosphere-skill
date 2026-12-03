@@ -4,73 +4,7 @@ Group: Data display · Docs: https://ecosphere.dev/docs/data/row-group · Compon
 
 A titled band with its rows underneath: the unit you repeat when a list is ranked or bucketed rather than flat.
 
-## Examples
-
-### Group and rows
-
-The band dot takes the same ramp as the score pill, so the group’s colour and its rows’ scores agree. Two or three groups per view.
-
-Vue:
-
-```vue
-<script setup lang="ts">
-import type { EcoRowItemData } from "vue-ecosphere";
-import { reactive } from "vue";
-
-const items = reactive<EcoRowItemData[]>([
-	{ id: "pg", initials: "PG", name: "payments-gateway", score: "95%", hint: "Service · owned by Platform", status: { label: "Healthy", tone: "success" }, saved: false },
-	{ id: "iq", initials: "IQ", name: "ingest-queue", score: "88%", hint: "Service · owned by Data", status: { label: "Degraded", tone: "warning" }, saved: false },
-]);
-</script>
-
-<template>
-<EcoRowGroup
-  title="Closest matches"
-  :tone="1"
-  :items="items"
-  @open="(item) => go(item)"
-  @save="(item) => (item.saved = !item.saved)"
-  @action="(item) => go(item)"
-/>
-</template>
-```
-
-React:
-
-```tsx
-const [items, setItems] = useState(initialItems);
-
-<EcoRowGroup
-  title="Closest matches"
-  tone={1}
-  items={items}
-  onOpen={(item) => go(item)}
-  onSave={(item) => setItems((list) => list.map((i) => (i.id === item.id ? { ...i, saved: !i.saved } : i)))}
-  onAction={(item) => go(item)}
-/>
-```
-
-### Rows in the slot
-
-Compose rows yourself with EcoRowItem.
-
-Vue:
-
-```vue
-<EcoRowGroup title="Closest matches">
-  <EcoRowItem name="payments-gateway" initials="PG" score="95%" hint="Service · owned by Platform"
-    :status="{ label: 'Healthy', tone: 'success' }" @open="go" />
-</EcoRowGroup>
-```
-
-React:
-
-```tsx
-<EcoRowGroup title="Closest matches">
-  <EcoRowItem name="payments-gateway" initials="PG" score="95%" hint="Service · owned by Platform"
-    status={{ label: "Healthy", tone: "success" }} onOpen={go} />
-</EcoRowGroup>
-```
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/data/row-group
 
 ## EcoRowGroup
 

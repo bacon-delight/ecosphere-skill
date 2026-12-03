@@ -4,49 +4,7 @@ Group: Feedback & overlays · Docs: https://ecosphere.dev/docs/feedback/tooltip 
 
 A short label beside a control with no visible text: the [data-tip] bubble as a component, wired to its trigger with aria-describedby.
 
-## Examples
-
-### Tooltip
-
-Hover for 400ms or tab to the button. The icon button keeps its own aria-label: the tooltip describes, it never names. Escape hides it.
-
-```vue
-<EcoTooltip text="Copy link">
-  <EcoIconButton label="Copy link" icon="link" />
-</EcoTooltip>
-```
-
-### Placement
-
-The bubble sits against the trigger, not in a layer above the page: choose the side that clears the edge of a scrolling or clipped container.
-
-```vue
-<EcoTooltip text="Above" placement="top"><EcoIconButton label="Top" icon="arrow-up-line" outlined /></EcoTooltip>
-<EcoTooltip text="Below" placement="bottom"><EcoIconButton label="Bottom" icon="arrow-down-line" outlined /></EcoTooltip>
-<EcoTooltip text="Before" placement="start"><EcoIconButton label="Start" icon="arrow-left-line" outlined /></EcoTooltip>
-<EcoTooltip text="After" placement="end"><EcoIconButton label="End" icon="arrow-right-line" outlined /></EcoTooltip>
-```
-
-### Rich content
-
-The content slot takes a little markup, such as the shortcut. Do not set the icon button's own tip as well.
-
-Vue:
-
-```vue
-<EcoTooltip placement="bottom">
-  <EcoIconButton label="Save draft" icon="save-3-line" />
-  <template #content>Save draft <span class="note">⌘S</span></template>
-</EcoTooltip>
-```
-
-React:
-
-```tsx
-<EcoTooltip placement="bottom" content={<>Save draft <span className="note">⌘S</span></>}>
-  <EcoIconButton label="Save draft" icon="save-3-line" />
-</EcoTooltip>
-```
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/feedback/tooltip
 
 ## EcoTooltip
 

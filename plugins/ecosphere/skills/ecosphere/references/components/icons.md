@@ -4,35 +4,7 @@ Group: Foundations · Docs: https://ecosphere.dev/docs/foundations/icons · Comp
 
 RemixIcon 4.5.0, one set, drawn as a font and shipped with the system. Swapping one ri- name for another is the whole of adding an icon.
 
-## Examples
-
-### Using EcoIcon
-
-The glyph inherits colour and size from its parent, so an icon never carries its own colour rule: 16px in a btn, 14px in a btn--sm, 18px in an iconbtn, 38px in an empty__ico. Give an icon-only control an aria-label. Never inline an SVG for an icon.
-
-Vue:
-
-```vue
-<EcoIcon name="add-line" />                    <!-- decorative: aria-hidden -->
-<EcoIcon name="error-warning-line" label="Warning" />  <!-- meaningful: role="img" -->
-
-<!-- or the raw markup -->
-<i class="ri-add-line" aria-hidden="true"></i>
-```
-
-React:
-
-```tsx
-<EcoIcon name="add-line" />                           {/* decorative: aria-hidden */}
-<EcoIcon name="error-warning-line" label="Warning" /> {/* meaningful: role="img" */}
-
-{/* or the raw markup */}
-<i className="ri-add-line" aria-hidden="true"></i>
-```
-
-### Common names
-
-A starting set. All 3,036 RemixIcon glyphs are available — select a tile to copy its name.
+Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/foundations/icons
 
 ## EcoIcon
 
