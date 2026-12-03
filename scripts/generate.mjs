@@ -91,7 +91,8 @@ function fence(text, lang) {
 }
 function snippetLang(snippet) {
 	const t = snippet.trim();
-	if (/^(npm|npx|pnpm|yarn) /.test(t)) return "bash";
+	if (/^(npm|npx|pnpm|yarn|git|codex|claude) /.test(t)) return "bash";
+	if (/^\/[a-z]/.test(t)) return "text"; // agent slash commands, e.g. /plugin install
 	if (t.startsWith("<")) return /<Eco|<eco-|\sv-|\s:[\w-]+=|\s@[\w-]+=|<script|<template/.test(t) ? "vue" : "html";
 	return "ts";
 }
