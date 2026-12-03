@@ -42,7 +42,7 @@ Download `ecosphere-skill.zip` (and `ecosphere-migrate-skill.zip`) from the [lat
 The references are generated from the vue-ecosphere source at each release tag. The generator reads the component metadata (via `vue-component-meta`), the docs pages, the design-source notes and `tokens.json`. Nothing is written by hand.
 
 1. A library release is published to npm.
-2. [`sync.yml`](.github/workflows/sync.yml) runs daily (or on dispatch). If npm has a newer version, it checks out `v<version>`, regenerates the references, and bumps the plugin by the same kind of step (major, minor or patch). It then adds a CHANGELOG entry, commits, tags and publishes a release with the zips.
+2. [`sync.yml`](.github/workflows/sync.yml) runs when vue-ecosphere's release workflow sends it a `vue-ecosphere-released` dispatch (or by hand, from **Run workflow**). Nothing runs on a schedule. If the version is newer than the references, it checks out `v<version>`, regenerates the references, and bumps the plugin by the same kind of step (major, minor or patch). It then adds a CHANGELOG entry, commits, tags and publishes a release with the zips.
 3. Installed plugins pick up the new version on their next update.
 
 The plugin's version is its own. [`references/library.json`](plugins/ecosphere/skills/ecosphere/references/library.json) records which library release the references match.

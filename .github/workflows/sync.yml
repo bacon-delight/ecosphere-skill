@@ -1,11 +1,11 @@
 name: Sync with vue-ecosphere
 
-# Regenerates the references when a new vue-ecosphere version is on npm, bumps the plugin,
-# and releases it. Commit, tag and release happen in this one job: pushes made with
-# GITHUB_TOKEN do not trigger other workflows, so release.yml would not run for them.
+# Regenerates the references for a new vue-ecosphere release, bumps the plugin, and releases
+# it. There is no schedule: vue-ecosphere's release workflow sends the `vue-ecosphere-released`
+# dispatch once the package is on npm, and "Run workflow" covers anything else.
+# Commit, tag and release happen in this one job: pushes made with GITHUB_TOKEN do not
+# trigger other workflows, so release.yml would not run for them.
 on:
-  schedule:
-    - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       version:

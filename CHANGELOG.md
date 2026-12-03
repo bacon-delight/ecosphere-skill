@@ -2,6 +2,10 @@
 
 The plugin version follows vue-ecosphere: each library release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## Unreleased
+
+- The sync no longer runs on a daily schedule. A vue-ecosphere release triggers it, through a `vue-ecosphere-released` dispatch from the library's release workflow.
+
 ## 1.1.0
 
 References regenerated from [vue-ecosphere 1.1.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.1.0) (was 1.0.1).
