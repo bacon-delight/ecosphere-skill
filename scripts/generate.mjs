@@ -237,11 +237,12 @@ function reactApi(dir, vueVersion) {
 			continue;
 		}
 		const sig = checker.getTypeOfSymbolAtLocation(sym, sf).getCallSignatures()[0];
-		if (/^Eco[A-Z]/.test(name) && sig?.parameters[0]) {
-			const propsType = checker.getTypeOfSymbolAtLocation(sig.parameters[0], sf);
+		if (/^Eco[A-Z]/.test(name) && sig) {
+			// A component without props (EcoConfirmHost) has a call signature with no parameter.
+			const propsType = sig.parameters[0] ? checker.getTypeOfSymbolAtLocation(sig.parameters[0], sf) : null;
 			let ref = "";
 			const props = [];
-			for (const p of checker.getPropertiesOfType(propsType)) {
+			for (const p of propsType ? checker.getPropertiesOfType(propsType) : []) {
 				if (p.getName() === "ref") {
 					ref = checker.typeToString(checker.getTypeOfSymbolAtLocation(p, sf), undefined, ts.TypeFormatFlags.NoTruncation).match(/\bRef<(.+?)>(?:\s*\||$)/)?.[1] ?? "";
 					continue;
