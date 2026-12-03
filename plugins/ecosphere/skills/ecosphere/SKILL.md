@@ -8,7 +8,7 @@ description: Build, extend and review UI with the Ecosphere design system (the v
 Ecosphere is a Vue 3 design system shipped on npm as **`vue-ecosphere`**: `Eco*` components that render a BEM class vocabulary on design tokens, one stylesheet that also works without Vue, and the fonts (Google Sans, Fraunces) and RemixIcon bundled in. Its look is blue on cool slate: one accent family, quiet surfaces, and figures that never shift. Docs: https://ecosphere.dev.
 
 <!-- library:start -->
-References generated from **vue-ecosphere 1.0.1** (92 components, tag [v1.0.1](https://github.com/bacon-delight/vue-ecosphere/tree/v1.0.1)). Check the app's installed version with `npm ls vue-ecosphere`. If it is older, a component or prop listed here may be missing: confirm in `node_modules/vue-ecosphere/dist/index.d.ts` before using it.
+References generated from **vue-ecosphere 1.1.0** (97 components, tag [v1.1.0](https://github.com/bacon-delight/vue-ecosphere/tree/v1.1.0)). Check the app's installed version with `npm ls vue-ecosphere`. If it is older, a component or prop listed here may be missing: confirm in `node_modules/vue-ecosphere/dist/index.d.ts` before using it.
 <!-- library:end -->
 
 ## How to use this skill

@@ -37,9 +37,32 @@ const open = ref(false);
 </template>
 ```
 
+### Width
+
+A form has a natural width: set width (px or a CSS length) instead of leaving it at the default. Narrow the window below 1024px and the drawer spans the screen again.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const narrow = ref(false);
+const guardian = ref("Hannah Cole");
+const phone = ref("+44 20 7946 0958");
+</script>
+
+<template>
+<EcoDrawer v-model:open="narrow" title="Edit guardian" :width="520">
+  <div style="padding: 8px 10px">
+    <EcoTextField v-model="guardian" label="Name" first />
+    <EcoTextField v-model="phone" label="Phone" type="tel" />
+  </div>
+</EcoDrawer>
+</template>
+```
+
 ## EcoDrawer
 
-Drawer — a right-side panel for a record or a queue you read beside the list rather than instead of it ("Reminders due"). Modal: Escape and the scrim close it, focus stays inside while it is open and returns to the control that opened it.
+Drawer — a right-side panel for a record or a queue you read beside the list rather than instead of it ("Reminders due"). Modal: Escape and the scrim close it, focus stays inside while it is open and returns to the control that opened it. Leave `width` unset unless the content has a natural width (a short form is narrower, a record with a wide table wider); below 1024px the drawer spans the screen whatever `width` says.
 
 `import { EcoDrawer } from "vue-ecosphere";`
 
@@ -53,6 +76,7 @@ Drawer — a right-side panel for a record or a queue you read beside the list r
 | `note` | `string` | — | Short figure beside the title (`note`), e.g. "6 people". |
 | `dismissible` | `boolean` | `true` | Close on a scrim click (default true). |
 | `closeLabel` | `string` | `"Close"` |  |
+| `width` | `string \| number` | `min(64vw, 900px)` | Panel width: a number of px or any CSS length (`"40rem"`). Set through `--drawer-w`, so it never exceeds the viewport and screens below 1024px still get the full-width drawer. Default `min(64vw, 900px)`. |
 | `open` | `boolean` | `false` |  |
 
 **Events**

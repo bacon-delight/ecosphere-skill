@@ -76,7 +76,7 @@ DonutChart — a pie with its middle given back: the same part-to-whole reading 
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 A pie with its middle given back: the same part-to-whole reading, plus room for the total the slices add up to.
 

@@ -76,7 +76,7 @@ PieChart — part-to-whole at a glance: up to six slices, each a categorical slo
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 Part-to-whole at a glance: up to six slices, each a categorical slot, separated by a 2px gap in the surface rather than a border.
 

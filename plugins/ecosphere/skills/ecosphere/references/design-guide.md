@@ -1,6 +1,6 @@
 # Ecosphere design guide
 
-The design rules behind vue-ecosphere 1.0.1, from the design source at that release. Ecosphere is blue on cool slate: one accent family, quiet surfaces, and figures that never shift.
+The design rules behind vue-ecosphere 1.1.0, from the design source at that release. Ecosphere is blue on cool slate: one accent family, quiet surfaces, and figures that never shift.
 
 It ships as the `vue-ecosphere` npm package: Vue 3 components that render a BEM class vocabulary on design tokens, plus one stylesheet, `vue-ecosphere/styles.css` (`dist/ecosphere.css`), that also works without Vue. The fonts (Google Sans, Fraunces) and RemixIcon ship inside it. In Vue, use the `Eco*` components; the class names below are what they render, and what you write by hand only in plain HTML or for layout glue.
 

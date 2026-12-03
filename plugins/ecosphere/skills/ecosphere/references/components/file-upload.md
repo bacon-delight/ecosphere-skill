@@ -132,7 +132,7 @@ FileUpload — the `upload` panel opens a hidden file input from a real button, 
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 A file picker for one or more files: the `upload` panel opens a hidden file input from a real button, and the `uplist` queue under it shows each picked file with its size, status, any error and a remove control.
 

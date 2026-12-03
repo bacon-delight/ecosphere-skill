@@ -114,7 +114,7 @@ OtpField — a one-time code, one box per digit, so a person sees how long the c
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 A one-time code, one box per digit, in four, five or six digits.
 

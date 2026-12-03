@@ -99,7 +99,7 @@ DivergingBarChart — two opposed amounts per period, growing up and down from o
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 Two opposed amounts per period, drawn as bars growing up and down from one strong zero line: what went over above the line, what came in under below it.
 

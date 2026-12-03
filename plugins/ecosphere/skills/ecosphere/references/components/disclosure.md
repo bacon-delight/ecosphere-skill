@@ -108,7 +108,7 @@ DisclosureGroup — the bordered `discs` accordion: one frame, hairline dividers
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 A section that shows its summary line and hides its detail until opened, built on the native `<details>` and `<summary>`: `disc` on its own, or several stacked in a bordered `discs` accordion.
 

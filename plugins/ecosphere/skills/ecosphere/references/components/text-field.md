@@ -75,6 +75,23 @@ const handle = ref("h.cole@example");
 </template>
 ```
 
+### Password with reveal
+
+The eye button swaps the input between password and text; the end of the box is its, so iconEnd is ignored.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const password = ref("correct horse battery");
+</script>
+
+<template>
+<EcoTextField v-model="password" label="Password" type="password" reveal
+  autocomplete="current-password" first />
+</template>
+```
+
 ### Your own control in a field
 
 EcoField wraps any control with the label and help line.
@@ -95,7 +112,7 @@ const own = ref("Northwind");
 
 ## EcoTextField
 
-TextField — a labelled `input` with an optional required mark and one line of help. Put a glyph inside the box with `icon` (or `iconEnd`); the glyph is inert and never a button. Extra attributes (name, autocomplete, inputmode, listeners) go to the `<input>`.
+TextField — a labelled `input` with an optional required mark and one line of help. Put a glyph inside the box with `icon` (or `iconEnd`); the glyph is inert and never a button. For a password, add `reveal`: an eye button at the end of the box shows and hides what was typed (it takes the end of the box over `iconEnd`). Extra attributes (name, autocomplete, inputmode, listeners) go to the `<input>`.
 
 `import { EcoTextField } from "vue-ecosphere";`
 
@@ -117,7 +134,10 @@ TextField — a labelled `input` with an optional required mark and one line of 
 | `type` | `"number" \| "search" \| "text" \| "email" \| "password" \| "tel" \| "url"` | `"text"` | Native input type. |
 | `placeholder` | `string` | — | An example value, never the label. |
 | `icon` | `string` | — | Leading glyph inside the box (`ifield` + `ifield__ico`). |
-| `iconEnd` | `string` | — | Trailing glyph inside the box (`ifield--end`). |
+| `iconEnd` | `string` | — | Trailing glyph inside the box (`ifield--end`). Ignored while `reveal` shows its button. |
+| `reveal` | `boolean` | `false` | With `type="password"`: a show/hide button at the end of the box (`aria-pressed` while shown). |
+| `showLabel` | `string` | `"Show password"` | Accessible name of the reveal button while the password is hidden. |
+| `hideLabel` | `string` | `"Hide password"` | Accessible name of the reveal button while the password is shown. |
 | `modelValue` | `string` | `""` |  |
 
 **Events**

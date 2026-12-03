@@ -312,11 +312,11 @@ const columns: EcoTableColumn[] = [
 
 ## EcoTable
 
-Table — the base table: a header, hairline-separated rows, figure columns and an optional compact density. Data-driven: pass `columns` and `rows`, and override any cell with a `#cell-<key>` slot or header with `#head-<key>`. Figures go in `numeric` columns (`col-num`, right-aligned, tabular). Never striped. Selection is the violet tint with an accent rule; sortable headers carry `aria-sort` and a `sortbtn`. Pin the identifying first column and the action column of a wide table with `pinFirst` / `pinLast`.
+Table — the base table: a header, hairline-separated rows, figure columns and an optional compact density. Data-driven: pass `columns` and `rows`, and override any cell with a `#cell-<key>` slot or header with `#head-<key>`. Figures go in `numeric` columns (`col-num`, right-aligned, tabular). Never striped. Selection is the violet tint with an accent rule; sortable headers carry `aria-sort` and a `sortbtn`. Pin the identifying first column and the action column of a wide table with `pinFirst` / `pinLast`. An `expandable` row gets a chevron toggle in a leading column and opens its `#expanded` content in a full-width row directly under it — for a row's secondary detail, not for a hierarchy (use EcoTreeTable).
 
 `import { EcoTable } from "vue-ecosphere";`
 
-**v-model:** `v-model:selected` (`EcoRowKey[]`), `v-model:sort` (`EcoTableSort \| null`)
+**v-model:** `v-model:selected` (`EcoRowKey[]`), `v-model:sort` (`EcoTableSort \| null`), `v-model:expanded` (`EcoRowKey[]`)
 
 **Props**
 
@@ -340,25 +340,34 @@ Table — the base table: a header, hairline-separated rows, figure columns and 
 | `wrapClass` | `string` | `"tablewrap"` | Class of the scroll wrapper (default `tablewrap`; `EcoDataTable` passes `dtable__scroll`). |
 | `rowLabel` | `((row: EcoTableRow) => string)` | — | Accessible name of a row's checkbox target; defaults to the first column's text. |
 | `selectAllLabel` | `string` | `"Select all rows on this page"` |  |
+| `expandable` | `EcoRowExpandable` | — | Rows that open a detail row (`#expanded`) under them: `true` for every row, or a function picking them. Adds a toggle column after the selection column; bind `v-model:expanded`. |
+| `expandLabel` | `EcoRowToggleLabel` | `"Show details for"` | Name of a closed row's toggle: a prefix before `rowLabel(row)`, or a function of the row. |
+| `collapseLabel` | `EcoRowToggleLabel` | `"Hide details for"` | Name of an open row's toggle: a prefix before `rowLabel(row)`, or a function of the row. |
+| `expandColumnLabel` | `string` | `"Details"` | Visually hidden header of the toggle column. |
 | `selected` | `EcoRowKey[]` | `[]` |  |
 | `sort` | `EcoTableSort \| null` | `null` |  |
+| `expanded` | `EcoRowKey[]` | `[]` | Keys of the rows whose detail row is open. |
 
 **Events**
 
 | Event | Payload | Description |
 | --- | --- | --- |
+| `update:expanded` | `value: EcoRowKey[]` |  |
 | `update:selected` | `value: EcoRowKey[]` |  |
 | `update:sort` | `value: EcoTableSort \| null` |  |
+| `expand` | `row: EcoTableRow` |  |
+| `collapse` | `row: EcoTableRow` |  |
 
 **Slots**
 
 | Slot | Slot props | Description |
 | --- | --- | --- |
 | `empty` | `any` |  |
+| `expanded` | `{ row: EcoTableRow; index: number; }` | Content of an open row's full-width detail row. |
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 The base table: a header, hairline-separated rows, a figure column and an optional compact density.
 

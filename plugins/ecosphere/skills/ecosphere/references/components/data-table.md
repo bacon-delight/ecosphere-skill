@@ -104,6 +104,88 @@ const shown = computed(() => {
 </template>
 ```
 
+### Expandable rows
+
+Open a row with its chevron to see the rest of its record. Rows still select, sort and pin as usual; the detail row stays under its row.
+
+```vue
+<script setup lang="ts">
+import type { EcoRowKey, EcoTableColumn } from "vue-ecosphere";
+import { ref } from "vue";
+
+type Tone = "warning" | "danger" | "accent";
+interface Row {
+	id: string;
+	request: string;
+	sub: string;
+	initials: string;
+	owner: string;
+	status: string;
+	tone: Tone;
+	destination: string;
+	region: string;
+	created: string;
+	createdAt: number;
+	age: number;
+	seats: number;
+	cost: number;
+}
+const all: Row[] = [
+	{ id: "1", request: "Access review", sub: "Contractor group", initials: "GK", owner: "Grace Kim", status: "Pending", tone: "warning", destination: "Primary cluster", region: "eu-west-1", created: "12 Nov 2026", createdAt: 20261112, age: 12, seats: 14, cost: 1240 },
+	{ id: "2", request: "Cluster failover drill", sub: "Quarterly test", initials: "AW", owner: "Adam Woods", status: "Blocked", tone: "danger", destination: "Primary cluster", region: "us-east-2", created: "3 Nov 2026", createdAt: 20261103, age: 21, seats: 32, cost: 4980 },
+	{ id: "3", request: "Deploy request", sub: "Release 4.12", initials: "DO", owner: "Daniel Okafor", status: "Pending", tone: "warning", destination: "Primary cluster", region: "eu-west-1", created: "21 Nov 2026", createdAt: 20261121, age: 3, seats: 12, cost: 860 },
+	{ id: "4", request: "Key rotation", sub: "Primary cluster", initials: "FA", owner: "Felipe Alfaro", status: "Pending", tone: "warning", destination: "Primary cluster", region: "ap-south-1", created: "18 Nov 2026", createdAt: 20261118, age: 6, seats: 31, cost: 2115.5 },
+	{ id: "5", request: "Replica resize", sub: "Analytics cluster", initials: "EP", owner: "Elena Petrova", status: "Pending", tone: "warning", destination: "Analytics warehouse", region: "eu-central-1", created: "20 Nov 2026", createdAt: 20261120, age: 4, seats: 18, cost: 1602 },
+	{ id: "6", request: "Seat increase", sub: "40 → 55 seats", initials: "KC", owner: "Kiara Casmer", status: "Blocked", tone: "danger", destination: "Edge cache", region: "us-west-1", created: "15 Nov 2026", createdAt: 20261115, age: 9, seats: 55, cost: 6050 },
+	{ id: "7", request: "Usage export", sub: "Monthly report", initials: "HS", owner: "Hana Sato", status: "In review", tone: "accent", destination: "Analytics warehouse", region: "ap-northeast-1", created: "22 Nov 2026", createdAt: 20261122, age: 2, seats: 9, cost: 420 },
+];
+const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const columns: EcoTableColumn[] = [
+	{ key: "request", label: "Request", sortable: true },
+	{ key: "owner", label: "Owner", sortable: true },
+	{ key: "status", label: "Status" },
+	{ key: "destination", label: "Destination" },
+	{ key: "region", label: "Region" },
+	{ key: "created", label: "Created", sortable: true, sortValue: (r) => r.createdAt },
+	{ key: "age", label: "Age", numeric: true, sortable: true, format: (v) => `${v}d` },
+	{ key: "seats", label: "Seats", numeric: true, sortable: true },
+	{ key: "cost", label: "Monthly cost", numeric: true, format: (v) => money.format(v as number) },
+	{ key: "actions", label: "Actions", action: true },
+];
+const rows = ref<Row[]>([...all]);
+const selected = ref<EcoRowKey[]>([]);
+const expanded = ref<EcoRowKey[]>(["4"]);
+</script>
+
+<template>
+<EcoDataTable
+  title="Open requests"
+  :columns="columns"
+  :rows="rows"
+  selectable
+  expandable
+  compact
+  v-model:selected="selected"
+  v-model:expanded="expanded"
+  :row-label="(r) => r.request"
+>
+  <template #cell-request="{ row }">
+    <span class="table__t">{{ row.request }}</span><span class="table__s">{{ row.sub }}</span>
+  </template>
+  <template #expanded="{ row }">
+    <EcoKeyValue grid :items="[
+      { term: 'Destination', value: row.destination },
+      { term: 'Region', value: row.region, num: true },
+      { term: 'Created', value: row.created },
+      { term: 'Seats', value: row.seats, num: true },
+      { term: 'Monthly cost', value: money.format(row.cost), num: true },
+    ]" />
+  </template>
+</EcoDataTable>
+<!-- Only some rows: :expandable="(row) => row.status !== 'Blocked'" -->
+</template>
+```
+
 ### Loading and error
 
 Keep the header while a page loads. Never show an empty table for an error: say what happened and offer Retry.
@@ -142,11 +224,11 @@ const sort = ref<EcoTableSort | null>({ key: "request", dir: "asc" });
 
 ## EcoDataTable
 
-DataTable — the table with its working parts in one frame: a title and count with tools, a bar for search and filter chips, the scrolling table, and a footer for the pager. When rows are checked, the same top bar switches to `is-sel`: it says how many are selected, shows the bulk actions (`#actions`) and "Clear selection" — one row of controls in two states, never a second bar. Keep one filled button there; a destructive action names the count ("Delete 2 requests"). Loading keeps the header with skeleton rows; no rows shows the `#empty` slot inside the frame; a failed load shows a notice with Retry, never an empty table. Put any other table (e.g. `EcoTreeTable`) in the default slot to frame it instead.
+DataTable — the table with its working parts in one frame: a title and count with tools, a bar for search and filter chips, the scrolling table, and a footer for the pager. When rows are checked, the same top bar switches to `is-sel`: it says how many are selected, shows the bulk actions (`#actions`) and "Clear selection" — one row of controls in two states, never a second bar. Keep one filled button there; a destructive action names the count ("Delete 2 requests"). Loading keeps the header with skeleton rows; no rows shows the `#empty` slot inside the frame; a failed load shows a notice with Retry, never an empty table. An `expandable` row opens its `#expanded` detail in a full-width row under it; keep that for a row's secondary facts, and nest rows with `EcoTreeTable` instead. Put any other table (e.g. `EcoTreeTable`) in the default slot to frame it instead.
 
 `import { EcoDataTable } from "vue-ecosphere";`
 
-**v-model:** `v-model:selected` (`EcoRowKey[]`), `v-model:sort` (`EcoTableSort \| null`)
+**v-model:** `v-model:selected` (`EcoRowKey[]`), `v-model:sort` (`EcoTableSort \| null`), `v-model:expanded` (`EcoRowKey[]`)
 
 **Props**
 
@@ -173,16 +255,24 @@ DataTable — the table with its working parts in one frame: a title and count w
 | `error` | `string` | — | Message for a failed load; shows a notice with Retry instead of the table. |
 | `errorTitle` | `string` | `"Rows did not load."` |  |
 | `clearLabel` | `string` | `"Clear selection"` |  |
+| `expandable` | `EcoRowExpandable` | — | Rows that open a detail row (`#expanded="{ row, index }"`) under them: `true` for every row, or a function picking them. Adds a toggle column after the selection column; bind `v-model:expanded`. |
+| `expandLabel` | `EcoRowToggleLabel` | `"Show details for"` | Name of a closed row's toggle: a prefix before `rowLabel(row)` ("Show details for"), or a function of the row. |
+| `collapseLabel` | `EcoRowToggleLabel` | `"Hide details for"` | Name of an open row's toggle: a prefix before `rowLabel(row)` ("Hide details for"), or a function of the row. |
+| `expandColumnLabel` | `string` | `"Details"` | Visually hidden header of the toggle column (default "Details"). |
 | `selected` | `EcoRowKey[]` | `[]` |  |
 | `sort` | `EcoTableSort \| null` | `null` |  |
+| `expanded` | `EcoRowKey[]` | `[]` | Keys of the rows whose detail row is open. |
 
 **Events**
 
 | Event | Payload | Description |
 | --- | --- | --- |
+| `update:expanded` | `value: EcoRowKey[]` |  |
 | `update:selected` | `value: EcoRowKey[]` |  |
 | `update:sort` | `value: EcoTableSort \| null` |  |
 | `retry` | — |  |
+| `expand` | `row: EcoTableRow` |  |
+| `collapse` | `row: EcoTableRow` |  |
 
 **Slots**
 
@@ -198,7 +288,7 @@ DataTable — the table with its working parts in one frame: a title and count w
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 The table with its working parts in one frame: a title and count, tools, search and filter chips, sortable headers, row selection with a bulk bar, frozen columns, row actions, loading, empty and error states, and a pager with rows-per-page.
 

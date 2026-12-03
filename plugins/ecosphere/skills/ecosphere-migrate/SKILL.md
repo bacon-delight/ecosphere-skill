@@ -8,7 +8,7 @@ description: Playbook for moving a Vue 3 app onto the Ecosphere design system (v
 The goal is that the app uses **vue-ecosphere as its only component system**, in Ecosphere's own look. That means no other UI kit, no theme provider and no hand-rolled generic components. Screens keep their behaviour; only their building blocks change. Use the `ecosphere` skill for the API of every component: open its `references/components.md` before writing a prop.
 
 <!-- library:start -->
-References generated from **vue-ecosphere 1.0.1** (92 components, tag [v1.0.1](https://github.com/bacon-delight/vue-ecosphere/tree/v1.0.1)). Check the app's installed version with `npm ls vue-ecosphere`. If it is older, a component or prop listed here may be missing: confirm in `node_modules/vue-ecosphere/dist/index.d.ts` before using it.
+References generated from **vue-ecosphere 1.1.0** (97 components, tag [v1.1.0](https://github.com/bacon-delight/vue-ecosphere/tree/v1.1.0)). Check the app's installed version with `npm ls vue-ecosphere`. If it is older, a component or prop listed here may be missing: confirm in `node_modules/vue-ecosphere/dist/index.d.ts` before using it.
 <!-- library:end -->
 
 ## 1. Inventory

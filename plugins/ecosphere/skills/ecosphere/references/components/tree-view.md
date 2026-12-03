@@ -99,7 +99,7 @@ TreeView — a hierarchy: the path of ancestors down to the current node, then t
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 A hierarchy of links: the path of ancestors down to the current node, then that node's children in branches that open with a disclosure button and load the first time they open, each tied to its parent by connector lines.
 

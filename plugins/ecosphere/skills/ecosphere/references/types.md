@@ -297,6 +297,12 @@ export interface EcoTableSort {
 
 export type EcoRowKey = string | number;
 
+/** Which rows of a Table or DataTable can open a detail row: all of them, or those the function accepts. */
+export type EcoRowExpandable<R = EcoTableRow> = boolean | ((row: R) => boolean);
+
+/** Accessible name of a row's expand toggle: a prefix put before the row's label ("Show details for"), or the whole name from the row. */
+export type EcoRowToggleLabel<R = EcoTableRow> = string | ((row: R) => string);
+
 // ---------------------------------------------------------------- Trees
 
 /** Async state of a node's branch (TreeView) or level (TreeTable). */
@@ -402,6 +408,12 @@ export interface EcoMenuItem {
 
 export type EcoToastTone = ToastTone;
 
+/** `EcoNotice` status colour. `warning` (the default) is the original look; `info` uses the accent. */
+export type EcoNoticeTone = "warning" | "info" | "success" | "danger";
+
+/** Side of the trigger an `EcoTooltip` opens on; `start` / `end` follow the writing direction. */
+export type EcoTooltipPlacement = "top" | "bottom" | "start" | "end";
+
 export interface EcoToastOptions {
 	/** A fact, not a sentence: "Rotation failed". */
 	title: string;
@@ -456,6 +468,29 @@ export interface EcoNotificationTab {
 /** Formatting commands emitted by `EcoComposeModal`'s toolbar. */
 export type EcoComposeFormat =
 	"b" | "i" | "u" | "ul" | "ol" | "quote" | "link" | "clear";
+
+/** What `useConfirm()` asks; `<EcoConfirmHost />` renders it as an `EcoDialog`. */
+export interface EcoConfirmOptions {
+	/** The question, as the dialog title: "Delete this report?". */
+	title: string;
+	/** The dialog subtitle: what happens, and for a destructive action what is lost. */
+	text?: string;
+	/** The commit button. Required: name the consequence ("Delete report"), never "OK". */
+	confirmLabel: string;
+	/** The button that backs out. Default "Cancel"; "Keep it" reads better beside a deletion. */
+	cancelLabel?: string;
+	/** The commit becomes `btn--danger`. */
+	danger?: boolean;
+	/**
+	 * Runs on commit. The commit button shows its spinner and the dialog cannot be dismissed
+	 * meanwhile. When it settles the dialog closes and the promise resolves `true`; when it throws
+	 * the dialog stays open for a retry or a cancel, and reporting the error is up to you.
+	 */
+	onConfirm?: () => unknown;
+}
+
+/** The function `useConfirm()` returns: resolves `true` once confirmed, `false` otherwise. */
+export type EcoConfirm = (options: EcoConfirmOptions) => Promise<boolean>;
 ```
 
 ## src/lib/components/forms/types.ts
@@ -481,6 +516,15 @@ export interface EcoFieldProps {
 	/** Id for the control; generated when omitted. */
 	id?: string;
 }
+
+/**
+ * EcoSelect's `filter` as a function: whether an option stays listed for the typed query.
+ * The query arrives trimmed and is never empty (an empty query lists every option).
+ */
+export type EcoSelectFilter<V = string | number> = (
+	option: EcoOption<V>,
+	query: string,
+) => boolean;
 
 /** Option for EcoSegmented: `mark` colours the selected option in a register (`on--p` `on--a` `on--l`). */
 export interface EcoSegmentedOption<V = string | number> extends EcoOption<V> {

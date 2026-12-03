@@ -96,7 +96,7 @@ ProgressSteps — the ordered steps of a long-running job, each with a state mar
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 The ordered steps of a long-running job, each with a state marker and a state badge, where only the current step carries its description and live counts; `steps--h` lays the same list out as a compact numbered row for a multi-step form.
 

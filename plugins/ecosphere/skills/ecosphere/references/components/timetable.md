@@ -156,7 +156,7 @@ Timetable — a week as a fixed time gutter plus one absolutely-positioned colum
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 A week as a fixed time gutter plus one absolutely-positioned column per day.
 

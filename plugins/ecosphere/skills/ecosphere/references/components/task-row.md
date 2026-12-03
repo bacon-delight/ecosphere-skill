@@ -61,8 +61,8 @@ TaskRow — a row that owes you an action: media, a two-line body with a due dat
 | Event | Payload | Description |
 | --- | --- | --- |
 | `action` | — |  |
-| `snooze` | — |  |
 | `dismiss` | — |  |
+| `snooze` | — |  |
 
 **Slots**
 

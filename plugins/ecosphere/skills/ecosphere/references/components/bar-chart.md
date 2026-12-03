@@ -227,7 +227,7 @@ BarChart — magnitude compared across periods or categories: flat columns or ba
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 Magnitude compared across periods or categories, drawn as flat blue columns or bars on a quiet frame: solid fills, a small radius at the data end only, a light baseline, and the value or the scale only where it helps the reader.
 

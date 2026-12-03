@@ -67,6 +67,81 @@ const site = ref<string | null>("lis");
 </template>
 ```
 
+### Searchable and clearable
+
+For a long list: type to filter by name or team, ↑ ↓ to move, Enter to choose. The × clears the choice; so do Delete and Backspace on the trigger.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const people = [
+	{ label: "Adam Woods", value: "adam", hint: "Platform" },
+	{ label: "Alex Jordan", value: "alex", hint: "Support" },
+	{ label: "Daniel Okafor", value: "daniel", hint: "Platform" },
+	{ label: "Elena Petrova", value: "elena", hint: "Analytics" },
+	{ label: "Felipe Alfaro", value: "felipe", hint: "Security" },
+	{ label: "Grace Kim", value: "grace", hint: "Security" },
+	{ label: "Hana Sato", value: "hana", hint: "Analytics" },
+	{ label: "Kiara Casmer", value: "kiara", hint: "Operations" },
+	{ label: "Leo Brandt", value: "leo", hint: "Finance" },
+	{ label: "Maya Lindqvist", value: "maya", hint: "Support" },
+	{ label: "Noah Mensah", value: "noah", hint: "Operations" },
+	{ label: "Priya Nair", value: "priya", hint: "Finance" },
+	{ label: "Ravi Menon", value: "ravi", hint: "Platform" },
+	{ label: "Sofia Romero", value: "sofia", hint: "Support" },
+];
+const assignee = ref<string | null>("grace");
+</script>
+
+<template>
+<EcoSelect v-model="assignee" label="Assignee" :options="people"
+  searchable search-placeholder="Search people or teams" clearable clear-label="Clear assignee"
+  placeholder="Choose an assignee" first />
+</template>
+```
+
+### Server-side search
+
+With filter set to false the list shows the options as given: answer @search by loading and replacing them. The trigger keeps the chosen label while the results leave it out.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const airports = [
+	"Amsterdam Schiphol · AMS", "Athens · ATH", "Barcelona El Prat · BCN", "Berlin Brandenburg · BER",
+	"Brussels · BRU", "Copenhagen · CPH", "Dublin · DUB", "Frankfurt · FRA", "Geneva · GVA",
+	"Helsinki · HEL", "Lisbon · LIS", "London Heathrow · LHR", "Madrid Barajas · MAD", "Milan Malpensa · MXP",
+	"Munich · MUC", "Oslo · OSL", "Paris Charles de Gaulle · CDG", "Prague · PRG", "Rome Fiumicino · FCO",
+	"Stockholm Arlanda · ARN", "Vienna · VIE", "Warsaw Chopin · WAW", "Zurich · ZRH",
+].map((label) => ({ label, value: label.slice(-3) }));
+const hub = ref<string | null>(null);
+const hubOptions = ref(airports.slice(0, 6));
+const hubLoading = ref(false);
+let hubTimer: ReturnType<typeof setTimeout> | undefined;
+function searchHubs(q: string) {
+	clearTimeout(hubTimer);
+	hubLoading.value = true;
+	hubTimer = setTimeout(() => {
+		const n = q.trim().toLowerCase();
+		hubOptions.value = n ? airports.filter((a) => a.label.toLowerCase().includes(n)) : airports.slice(0, 6);
+		hubLoading.value = false;
+	}, 450);
+}
+</script>
+
+<template>
+<EcoSelect v-model="hub" label="Hub airport" :options="hubOptions"
+  searchable :filter="false" :loading="hubLoading" @search="searchHubs"
+  search-placeholder="Search airports" empty-text="No airport by that name" clearable
+  placeholder="Choose an airport" first />
+
+// searchHubs(query): set hubLoading, fetch, then replace hubOptions and clear hubLoading.
+// An empty query (the list closed) asks for the default list again.
+</template>
+```
+
 ### Small, in a toolbar
 
 ```vue
@@ -120,6 +195,7 @@ const term = ref<string | null>(null);
 ## EcoSelect
 
 Select — a single choice from a short list: the `selbtn` combobox opens a `menu--select` listbox under it. Arrow keys move the highlight, Enter chooses, Escape closes, typing jumps. A disabled option stays in the list with a `hint` saying why. While nothing is chosen the placeholder says what to choose ("Choose a region"), not "Select…".
+ Past about twenty options, or when they come from a server, make it `searchable`: the open list gets a `menu__find` box that takes focus and filters as you type. For server-side search set `:filter="false"`, answer `search` by replacing `options`, and show `loading` meanwhile. `clearable` adds a × while a value is chosen; use it only where "nothing" is a valid answer.
 
 `import { EcoSelect } from "vue-ecosphere";`
 
@@ -141,6 +217,14 @@ Select — a single choice from a short list: the `selbtn` combobox opens a `men
 | `size` | `"md" \| "sm"` | `"md"` | `sm` (32px) for toolbars and table headers; keep `md` inside forms. |
 | `labelledby` | `string` | — | Id of an external label, when there is no `label` (e.g. a caption in a toolbar). |
 | `id` | `string` | — |  |
+| `searchable` | `boolean` | `false` | A search box (`menu__find`) at the top of the open list. It takes focus when the list opens and filters as you type; the query resets when the list closes. |
+| `searchPlaceholder` | `string` | `"Search"` | Placeholder of the search box. |
+| `filter` | `boolean \| EcoSelectFilter<V>` | `true` | How a `searchable` list filters: `true` keeps options whose `label` or `hint` contains the query (case-insensitive), `false` keeps `options` as given (the parent filters on `search`, for server-side search), or a function `(option, query) => boolean`. |
+| `clearable` | `boolean` | — | A × inside the trigger while a value is chosen. It, and Delete or Backspace on the closed trigger, set the model to `null` and emit `clear`. Leave it off a required choice. |
+| `clearLabel` | `string` | `"Clear"` | Accessible name of the × button. |
+| `loading` | `boolean` | — | The open list shows `loadingText` in a status row instead of the options, and the listbox is `aria-busy`. |
+| `loadingText` | `string` | `"Loading options…"` | Text of the status row while `loading`. |
+| `emptyText` | `string` | `"No matches" / "No options"` | Shown in the open list when there is nothing to choose. Defaults to "No matches" while a query is typed, "No options" otherwise. |
 | `modelValue` | `V \| null` | `null` |  |
 | `open` | `boolean` | `false` |  |
 
@@ -148,6 +232,8 @@ Select — a single choice from a short list: the `selbtn` combobox opens a `men
 
 | Event | Payload | Description |
 | --- | --- | --- |
+| `search` | `query: string` |  |
+| `clear` | — |  |
 | `update:open` | `value: boolean` |  |
 | `update:modelValue` | `value: V \| null` |  |
 
@@ -156,12 +242,12 @@ Select — a single choice from a short list: the `selbtn` combobox opens a `men
 | Slot | Slot props | Description |
 | --- | --- | --- |
 | `label` | — |  |
-| `value` | `{ option: EcoOption<V>; }` |  |
+| `value` | `{ option: EcoOption<V> \| undefined; }` |  |
 | `option` | `{ option: EcoOption<V>; selected: boolean; }` |  |
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 A single choice from a list: the `selbtn` trigger opens a `menu--select` listbox under it, and the chosen value shows in the trigger.
 

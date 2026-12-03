@@ -1,6 +1,6 @@
 {
 	"name": "ecosphere",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"description": "Build and migrate Vue UIs with the Ecosphere design system (vue-ecosphere): the full component API, examples, design tokens and rules, plus a migration playbook from Ant Design Vue.",
 	"author": {
 		"name": "bacon-delight",
@@ -9,5 +9,13 @@
 	"homepage": "https://ecosphere.dev",
 	"repository": "https://github.com/bacon-delight/ecosphere-skill",
 	"license": "MIT",
-	"keywords": ["ecosphere", "vue-ecosphere", "vue", "design-system", "ui", "components", "design-tokens"]
+	"keywords": [
+		"ecosphere",
+		"vue-ecosphere",
+		"vue",
+		"design-system",
+		"ui",
+		"components",
+		"design-tokens"
+	]
 }

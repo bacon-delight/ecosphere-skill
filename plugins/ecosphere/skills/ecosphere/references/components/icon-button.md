@@ -39,9 +39,30 @@ const starred = ref(true);
 </template>
 ```
 
+### Loading
+
+The glyph becomes the spinner while the action runs; the button keeps its label and focus and ignores clicks.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const refreshing = ref(false);
+function refresh() {
+	refreshing.value = true;
+	setTimeout(() => (refreshing.value = false), 2000);
+}
+</script>
+
+<template>
+<EcoIconButton label="Refresh requests" icon="refresh-line" tip="Refresh" :loading="refreshing" @click="refresh" />
+<EcoIconButton label="Sync calendar" icon="loop-right-line" size="sm" outlined loading />
+</template>
+```
+
 ## EcoIconButton
 
-IconButton — an icon-only button: default, small, outlined, with an unread dot, or a star toggle. Every icon-only button needs an `aria-label` (the required `label`); `tip` adds the hover tooltip, which is not a substitute for it. A toggled-on icon takes the filled glyph (`ri-star-fill`), and `is-on` carries the colour change only.
+IconButton — an icon-only button: default, small, outlined, with an unread dot, or a star toggle. Every icon-only button needs an `aria-label` (the required `label`); `tip` adds the hover tooltip, which is not a substitute for it. A toggled-on icon takes the filled glyph (`ri-star-fill`), and `is-on` carries the colour change only. While its action runs, set `loading`: the glyph becomes a spinner and clicks are ignored; the `label` still names the action.
 
 `import { EcoIconButton } from "vue-ecosphere";`
 
@@ -62,6 +83,7 @@ IconButton — an icon-only button: default, small, outlined, with an unread dot
 | `tip` | `string` | — | Hover tooltip text (`data-tip`). |
 | `type` | `"button" \| "submit" \| "reset"` | `"button"` |  |
 | `disabled` | `boolean` | `false` | Native disabled. |
+| `loading` | `boolean` | `false` | The action is running: the glyph becomes a spinner, `aria-busy` and `aria-disabled` are set, and clicks (including a toggle) are ignored. The button keeps its focus. |
 | `pressed` | `boolean` | `undefined` | Pressed state. Leave unbound for a plain action button; bind it to make a toggle. |
 
 **Events**

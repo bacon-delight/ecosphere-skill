@@ -60,7 +60,7 @@ Masthead — the institution's name where a topbar would be: tall at rest, tight
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 The institution's name where a topbar would be, tall at rest and tightening into a navbar as the page scrolls.
 

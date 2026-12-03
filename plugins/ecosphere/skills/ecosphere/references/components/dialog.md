@@ -46,6 +46,29 @@ No body: a confirmation only has to say what is lost and name the action.
   confirm-label="Delete destination" @confirm="remove" />
 ```
 
+### Loading
+
+confirm-loading while the commit runs: the button shows its spinner and the dialog holds until you close it. For a plain yes-or-no question, useConfirm does this for you.
+
+```vue
+<EcoDialog v-model:open="open" title="Rotate the API key?"
+  subtitle="Services using the current key keep working for 24 hours, then need the new one."
+  confirm-label="Rotate key" :confirm-loading="rotating" @confirm="rotate" />
+
+<script setup lang="ts">
+const rotating = ref(false);
+async function rotate() {
+  rotating.value = true;
+  try {
+    await api.rotateKey();
+    open.value = false;
+  } finally {
+    rotating.value = false;
+  }
+}
+</script>
+```
+
 ### Wide, with a list of sub-records
 
 dlg--wide for a two-column form; dlgrow for the sub-records.
@@ -66,7 +89,7 @@ dlg--wide for a two-column form; dlgrow for the sub-records.
 
 ## EcoDialog
 
-Dialog — the centred modal: a title with one line of what it is for, a scrolling body, and a footer whose last button commits. Name the consequence on the commit button ("Add destination", "Delete destination"), never "OK". A destructive dialog puts `btn--danger` in that position and its subtitle says what is lost.
+Dialog — the centred modal: a title with one line of what it is for, a scrolling body, and a footer whose last button commits. Name the consequence on the commit button ("Add destination", "Delete destination"), never "OK". A destructive dialog puts `btn--danger` in that position and its subtitle says what is lost. While the commit runs, set `confirmLoading`: the commit button shows its spinner and the dialog stays put (Cancel, ×, Escape and the scrim do nothing) until you close it or clear the flag.
 
 `import { EcoDialog } from "vue-ecosphere";`
 
@@ -83,6 +106,7 @@ Dialog — the centred modal: a title with one line of what it is for, a scrolli
 | `confirmLabel` | `string` | — | Commit button label. Omit to render no default footer buttons. |
 | `cancelLabel` | `string` | `"Cancel"` | Tertiary button before the commit. |
 | `confirmDisabled` | `boolean` | `false` | Disable the commit until the dialog is complete. |
+| `confirmLoading` | `boolean` | `false` | The commit is running: the commit button shows `loading` (spinner, `aria-busy`, clicks ignored), Cancel and × are disabled, and Escape and the scrim do nothing. Set `open` to false yourself when it succeeds; clear the flag on failure so the user can retry or cancel. |
 | `note` | `string` | — | Left-hand footer note (`dlg__n`), e.g. "* Required". Without it the footer uses `dlg__f--end`. |
 | `dismissible` | `boolean` | `true` | Close on a scrim click (default true). |
 | `closeLabel` | `string` | `"Close"` |  |
@@ -109,7 +133,7 @@ Dialog — the centred modal: a title with one line of what it is for, a scrolli
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 The centred modal: a title with one line of what it is for, a scrolling body, and a footer whose last button commits.
 

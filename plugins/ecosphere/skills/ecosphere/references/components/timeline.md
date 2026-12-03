@@ -70,7 +70,7 @@ Timeline — a dated group with a tile, a heading pair, and nested entries under
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 The Timeline showcase page from the standalone version (`components/Data/Timeline/Timeline.html`): plain HTML with the system’s classes — copy the markup.
 

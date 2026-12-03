@@ -61,7 +61,7 @@ const open = ref(false);
 
 ## EcoComposeModal
 
-ComposeModal — the centred new-message window for long-form composition: To (with Cc and Bcc on demand), Subject, the message, a formatting bar, and a footer with Send (and an optional schedule split), attach and discard. Put record context in the `rail` slot. Use Dialog for short decisions and Drawer for a record read beside the list.
+ComposeModal — the centred new-message window for long-form composition: To (with Cc and Bcc on demand), Subject, the message, a formatting bar, and a footer with Send (and an optional schedule split), attach and discard. Put record context in the `rail` slot. Use Dialog for short decisions and Drawer for a record read beside the list. While the message goes out, set `sendLoading`: Send shows its spinner and the window stays open (×, Discard and Escape do nothing) until you close it or clear the flag.
 
 `import { EcoComposeModal } from "vue-ecosphere";`
 
@@ -79,6 +79,7 @@ ComposeModal — the centred new-message window for long-form composition: To (w
 | `schedulable` | `boolean` | `true` | Show the schedule-send chevron beside Send (emits `schedule`). |
 | `when` | `string` | — | Scheduled time shown in the footer (`cwhen`), e.g. "Tomorrow, 09:00". |
 | `sendEnabled` | `boolean` | `false` | Allow sending even when To or the message is empty. |
+| `sendLoading` | `boolean` | `false` | The send is running: Send shows a spinner (`aria-busy`, clicks ignored), the schedule chevron is held, and ×, Discard and Escape do nothing. Close the window yourself when it succeeds; clear the flag on failure so the draft stays and the user can retry. |
 | `dismissible` | `boolean` | `false` | Close on a scrim click (default false: a draft is not thrown away by a stray click). |
 | `open` | `boolean` | `false` |  |
 | `to` | `string` | `""` |  |

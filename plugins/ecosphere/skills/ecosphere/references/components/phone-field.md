@@ -127,7 +127,7 @@ PhoneField — a dial code and a number in one box: one border, one focus ring. 
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 A dial code and a number in one box: a `phonefield__cc` menu trigger, a hairline, and a `--font-num` input.
 

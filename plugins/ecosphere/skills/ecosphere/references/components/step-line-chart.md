@@ -94,7 +94,7 @@ StepLineChart — a value that holds until it changes (a price, a rate, a tier),
 
 ## Markup and usage notes
 
-From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+From the design source at v1.1.0. The class names are what the Vue component renders; write them by hand only in plain HTML.
 
 A value that holds until it changes — a price, a rate, a tier — drawn as a step-after line: flat while the value applies, a vertical step where it changed, and a hollow marker with its value at each change.
 

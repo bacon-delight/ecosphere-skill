@@ -1,6 +1,6 @@
 # Component index
 
-Every public export of vue-ecosphere 1.0.1, by group. Each line links to the reference file with its examples, full API (props, events, slots, v-model) and markup notes. Register all components with `app.use(Ecosphere)` or import each by name.
+Every public export of vue-ecosphere 1.1.0, by group. Each line links to the reference file with its examples, full API (props, events, slots, v-model) and markup notes. Register all components with `app.use(Ecosphere)` or import each by name.
 
 ## Actions
 
@@ -27,6 +27,7 @@ Every public export of vue-ecosphere 1.0.1, by group. Each line links to the ref
 
 - `EcoAppShell` — The frame every screen sits in: a fixed sidebar, a topbar, and the work area between them. → [components/app-shell.md](components/app-shell.md)
 - `EcoCard` — The resting surface: `--el-rest` and nothing more, and it does not lift on hover. → [components/card.md](components/card.md)
+- `EcoDivider` — A hairline between two runs of content that belong to the same surface. → [components/divider.md](components/divider.md)
 - `EcoHero` — The dashboard moment: the one gradient wash per screen (with noise), a big count, a line with its key words in white (`hi`), on-fill CTAs and an optional glass panel of follow-ups beside it. → [components/hero.md](components/hero.md)
 - `EcoHeroPanelRow` — One follow-up in the hero's glass panel (`prow`): initials, a name, a muted hint line, and a chevron. → [components/hero.md](components/hero.md)
 - `EcoMasthead` — The institution's name where a topbar would be: tall at rest, tightening into a navbar as the page scrolls (the eyebrow collapses, the padding closes, the name drops to 16px over the first 96px). → [components/masthead.md](components/masthead.md)
@@ -106,6 +107,7 @@ Every public export of vue-ecosphere 1.0.1, by group. Each line links to the ref
 - `EcoSegmented` — One choice over a few exclusive options (up to about six), all visible at once. → [components/segmented.md](components/segmented.md)
 - `EcoSelect` — A single choice from a short list: the `selbtn` combobox opens a `menu--select` listbox under it. → [components/select.md](components/select.md)
 - `EcoSelectButton` — A disclosure button opening a `Menu`, for a choice a native select cannot show: "Block A · 9 rooms, 4 unassigned" is the decision, "Block A" a guess at it. → [components/select-button.md](components/select-button.md)
+- `EcoSwitch` — An on/off setting that takes effect the moment it flips ("Email me when a request is assigned"). → [components/switch.md](components/switch.md)
 - `EcoTextField` — A labelled `input` with an optional required mark and one line of help. → [components/text-field.md](components/text-field.md)
 - `EcoTextarea` — The multi-line field in three heights: `sm` for a sentence, `md` for a paragraph, `lg` for a handover note. → [components/textarea.md](components/textarea.md)
 - `EcoTimePicker` — A time field with a clock glyph, and the `timelist` of times that opens from it, banded by `timelist__sec` (Morning, Afternoon, Evening). → [components/time-picker.md](components/time-picker.md)
@@ -113,21 +115,26 @@ Every public export of vue-ecosphere 1.0.1, by group. Each line links to the ref
 ## Feedback & overlays
 
 - `EcoComposeModal` — The centred new-message window for long-form composition: To (with Cc and Bcc on demand), Subject, the message, a formatting bar, and a footer with Send (and an optional schedule split), attach and discard. → [components/compose-modal.md](components/compose-modal.md)
+- `EcoConfirmHost` — Shows what `useConfirm()` asks, one question at a time, as an `EcoDialog` with no body: the title asks, the subtitle says what happens (for a deletion, what is lost), and the commit button names the consequence. → [components/confirm.md](components/confirm.md)
 - `EcoDialog` — The centred modal: a title with one line of what it is for, a scrolling body, and a footer whose last button commits. → [components/dialog.md](components/dialog.md)
 - `EcoDrawer` — A right-side panel for a record or a queue you read beside the list rather than instead of it ("Reminders due"). → [components/drawer.md](components/drawer.md)
 - `EcoMenu` — A popup list anchored to the control that opened it: actions, a checklist, a single choice with a tick, or a long checklist that scrolls under a fixed footer. → [components/menu.md](components/menu.md)
 - `EcoNotice` — An inline plan or limit notice: an icon, a bold fact then what it means, and at most one action link. → [components/notice.md](components/notice.md)
 - `EcoNotifications` — The popover under the bell: a heading with "Mark all as read", a tab per category, rows (`nrow`) grouped under section labels, and a footer link to the full list. → [components/notifications.md](components/notifications.md)
+- `EcoSpinner` — A ring that says work is in flight: a save, a refresh, a region being recomputed. → [components/spinner.md](components/spinner.md)
 - `EcoToast` — A title you can read in half a second, plus an optional line that says what it means. → [components/toast.md](components/toast.md)
 - `EcoToaster` — The fixed bottom-left `toasts` stack that shows what `useToast()` pushes, newest at the bottom. → [components/toast.md](components/toast.md)
+- `EcoTooltip` — A short label for a control that has no visible text: what the icon does, or the shortcut. → [components/tooltip.md](components/tooltip.md)
 
 ## Composables and helpers
 
+- `useConfirm` (feedback) → [composables.md](composables.md)
 - `useEcoId` (composables) → [composables.md](composables.md)
 - `useToast` (feedback) → [composables.md](composables.md)
 
 ## Guides and foundations
 
+- Build with AI agents — The Ecosphere skill teaches coding agents the system: which component fits each need, the real props of the release you run, the tokens and the rules. → [components/ai-agents.md](components/ai-agents.md)
 - Getting started — Ecosphere is blue on cool slate: one accent family, quiet surfaces, and figures that never shift. → [components/getting-started.md](components/getting-started.md)
 - Migrating from 0.x — Version 1.0 is a clean break. → [components/migration.md](components/migration.md)
 - Colors — Blue on cool slate. → [components/colors.md](components/colors.md)

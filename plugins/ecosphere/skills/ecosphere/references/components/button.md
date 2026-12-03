@@ -34,6 +34,28 @@ Always pair a disabled control with text that says why.
 <EcoButton variant="primary" icon="add-line" disabled>New request</EcoButton>
 ```
 
+### Loading
+
+While the action runs, the spinner takes the leading icon's place and the label stays, so the button barely moves. It keeps its colour and focus, and ignores clicks.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const saving = ref(false);
+function save() {
+	saving.value = true;
+	setTimeout(() => (saving.value = false), 2000);
+}
+</script>
+
+<template>
+<EcoButton variant="primary" icon="save-line" :loading="saving" @click="save">Save changes</EcoButton>
+<EcoButton variant="danger" size="sm" loading>Revoke access</EcoButton>
+<EcoButton loading>Export</EcoButton>
+</template>
+```
+
 ### On fill
 
 Only on the hero wash: a white button and a glass ghost.
@@ -47,7 +69,7 @@ Only on the hero wash: a white button and a glass ghost.
 
 ## EcoButton
 
-Button — one `primary` (or `danger`) per region; everything else secondary, tertiary or an icon button. `onfill` / `ghostfill` sit on the hero wash only. Name the consequence on a destructive button: "Delete request", never "OK".
+Button — one `primary` (or `danger`) per region; everything else secondary, tertiary or an icon button. `onfill` / `ghostfill` sit on the hero wash only. Name the consequence on a destructive button: "Delete request", never "OK". While its action runs, set `loading`: the leading icon becomes a spinner, the label stays (so the width barely moves), the variant keeps its colour and clicks are ignored.
 
 `import { EcoButton } from "vue-ecosphere";`
 
@@ -63,6 +85,7 @@ Button — one `primary` (or `danger`) per region; everything else secondary, te
 | `label` | `string` | — | Text label; the default slot overrides it. |
 | `type` | `"button" \| "submit" \| "reset"` | `"button"` | Native button type. |
 | `disabled` | `boolean` | `false` | Pair with text that explains why. |
+| `loading` | `boolean` | `false` | The action is running: a spinner replaces the leading icon, `aria-busy` and `aria-disabled` are set, and clicks (and form submits) are ignored. The button keeps its variant colour (`is-loading`) and its focus. An `href` button renders as a button meanwhile. |
 | `href` | `string` | — | Render as a link. |
 
 **Slots**
