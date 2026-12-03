@@ -2,6 +2,10 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## 1.3.8
+
+- Upstream reports follow the libraries' new pull request and issue templates, and end with the line `Reported by an AI agent`, so vue-ecosphere and react-ecosphere label them `agent-reported` for triage. Reports still need the user's agreement before anything is posted.
+
 ## 1.3.7
 
 - Fixed: the `ecosphere` skill's front matter was not valid YAML (an unquoted `: ` in its description), so strict parsers skipped the skill: the skills CLI listed only `ecosphere-migrate`, and the plugin directories would have rejected it. The description is now quoted.

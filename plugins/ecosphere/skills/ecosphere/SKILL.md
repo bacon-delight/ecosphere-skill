@@ -334,15 +334,10 @@ The steps below use `<repo>` for the one that applies. Wrong includes:
    - Add a test that fails before the fix. Accessibility fixes assert the ARIA and keyboard behaviour.
    - Add a line under `## Unreleased` in `CHANGELOG.md`, creating the heading if needed. Don't bump the version.
 4. **Check:** `npm run type-check && npm test && npm run build`.
-5. **Open the pull request:** `gh pr create -R bacon-delight/<repo> --base main --title "fix(<Component>): <what changes>"`. In the body, say:
-   - what is wrong, citing the WCAG success criterion for an accessibility issue;
-   - how to reproduce it;
-   - what the fix does and which tests cover it;
-   - the kind of usage that hit it, in general terms (no private names or code unless the user says so);
-   - whether the other package needs the same fix (then open that PR too, or say so).
+5. **Open the pull request** with the body written to a file: `gh pr create -R bacon-delight/<repo> --base main --title "fix(<Component>): <what changes>" --body-file <file>`. Follow the repository's template (`.github/pull_request_template.md`): **What is wrong** (cite the WCAG success criterion for an accessibility issue), **How to reproduce**, **The fix**, **Tests**, and the **Checklist** (checks pass, a CHANGELOG line, whether the other package needs the same fix: then open that PR too, or say so). Describe the usage that hit it only in general terms: no private names or code unless the user says so. End the body with a line that reads exactly `Reported by an AI agent`; a workflow then labels it `agent-reported` for triage (you can't set labels from a fork).
 6. **Keep the app moving.** Use the closest correct Eco composition, or the smallest local workaround with a comment that links the PR, and remove the workaround once a release contains the fix.
 
-Give the user the PR link. If a PR can't be opened (no GitHub CLI or access), offer to open an issue with the same content (`gh issue create -R bacon-delight/<repo>`). If the user declines either, hand them the patch and the PR text to use as they choose.
+Give the user the PR link. If a PR can't be opened (no GitHub CLI or access), offer to open an issue instead: `gh issue create -R bacon-delight/<repo> --title "fix(<Component>): <what is wrong>" --body-file <file>`, following `.github/ISSUE_TEMPLATE/bug-or-accessibility-gap.md` (**Component and version**, **What is wrong**, **How to reproduce**, **What should happen**, whether the other package has the same problem) and ending with the same `Reported by an AI agent` line. If the user declines either, hand them the patch and the PR text to use as they choose.
 
 ## Review checklist
 
