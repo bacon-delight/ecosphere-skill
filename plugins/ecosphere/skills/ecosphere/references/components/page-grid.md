@@ -10,6 +10,8 @@ The four column shapes an ERP screen needs, and the section header that separate
 
 Auto-fit grids reflow on their own and need no breakpoint.
 
+Vue:
+
 ```vue
 <EcoPageGrid layout="2">
   <EcoCard><p class="eyebrow">Enrolment</p><p>916 students across 34 sections.</p></EcoCard>
@@ -17,7 +19,18 @@ Auto-fit grids reflow on their own and need no breakpoint.
 </EcoPageGrid>
 ```
 
+React:
+
+```tsx
+<EcoPageGrid layout="2">
+  <EcoCard><p className="eyebrow">Enrolment</p><p>916 students across 34 sections.</p></EcoCard>
+  <EcoCard><p className="eyebrow">Staff</p><p>68 teaching, 22 support.</p></EcoCard>
+</EcoPageGrid>
+```
+
 ### Three-up
+
+Vue:
 
 ```vue
 <EcoPageGrid layout="3">
@@ -27,9 +40,21 @@ Auto-fit grids reflow on their own and need no breakpoint.
 </EcoPageGrid>
 ```
 
+React:
+
+```tsx
+<EcoPageGrid layout="3">
+  <EcoCard><p className="eyebrow">Classes</p><p>12</p></EcoCard>
+  <EcoCard><p className="eyebrow">Sections</p><p>34</p></EcoCard>
+  <EcoCard><p className="eyebrow">Rooms</p><p>34</p></EcoCard>
+</EcoPageGrid>
+```
+
 ### Body and a fixed rail
 
 Something edited on the left and summarised on the right. A rail that narrows into a thin column is worse than one that becomes a row underneath, so it stacks.
+
+Vue:
 
 ```vue
 <EcoPageGrid layout="rail">
@@ -38,9 +63,20 @@ Something edited on the left and summarised on the right. A rail that narrows in
 </EcoPageGrid>
 ```
 
+React:
+
+```tsx
+<EcoPageGrid layout="rail">
+  <EcoCard><p className="eyebrow">Body</p><p>The working column: a table, a register, a timetable.</p></EcoCard>
+  <EcoCard><p className="eyebrow">Rail</p><p>Summary, activity, whatever is read but not edited.</p></EcoCard>
+</EcoPageGrid>
+```
+
 ### Studio
 
 A fixed source list, a fluid middle, a fixed inspector.
+
+Vue:
 
 ```vue
 <EcoPageGrid layout="studio">
@@ -50,9 +86,21 @@ A fixed source list, a fluid middle, a fixed inspector.
 </EcoPageGrid>
 ```
 
+React:
+
+```tsx
+<EcoPageGrid layout="studio">
+  <EcoCard><p className="eyebrow">Sources</p>…</EcoCard>
+  <EcoCard><p className="eyebrow">Paper</p>…</EcoCard>
+  <EcoCard><p className="eyebrow">Inspector</p>…</EcoCard>
+</EcoPageGrid>
+```
+
 ### Section
 
 The section below the fold: a heading with one link or control opposite it.
+
+Vue:
 
 ```vue
 <EcoSection title="Rooms and capacity">
@@ -65,6 +113,24 @@ The section below the fold: a heading with one link or control opposite it.
     <span class="cline" style="flex: 1; max-width: 260px">
       <span class="bar"><span style="width: 82%"></span></span>
       <span class="num">82%</span>
+    </span>
+  </div>
+</EcoSection>
+```
+
+React:
+
+```tsx
+<EcoSection
+  title="Rooms and capacity"
+  action={<button className="link" type="button">All 34 rooms <i className="ri-arrow-right-line" aria-hidden="true"></i></button>}
+>
+  <div className="crow">
+    <span className="badge badge--success"><span className="badge__dot"></span>28 mapped</span>
+    <span className="badge badge--warning"><span className="badge__dot"></span>6 unassigned</span>
+    <span className="cline" style={{ flex: 1, maxWidth: 260 }}>
+      <span className="bar"><span style={{ width: "82%" }}></span></span>
+      <span className="num">82%</span>
     </span>
   </div>
 </EcoSection>
@@ -134,7 +200,7 @@ Section — the section below the fold: a display-face heading with one link or 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The four column shapes an ERP screen needs, and the section header that separates them.
 

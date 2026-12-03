@@ -10,6 +10,8 @@ The range and total, an optional rows-per-page or go-to-page control, and the pa
 
 Say the range and the total, not just the page number. At most seven page buttons; the rest elide with a gap.
 
+Vue:
+
 ```vue
 <div class="dtable">
   …table…
@@ -20,37 +22,82 @@ Say the range and the total, not just the page number. At most seven page button
 </div>
 ```
 
+React:
+
+```tsx
+<div className="dtable">
+  …table…
+  <div className="dtable__foot">
+    <EcoPagination page={page} onPageChange={setPage} pageSize={size} onPageSizeChange={setSize} total={187}
+      pageSizes={[10, 25, 50, 100]} form="bar" prefix="Showing" />
+  </div>
+</div>
+```
+
 ### Full row
 
 Change the rows per page: the reader stays on the rows they were reading.
+
+Vue:
 
 ```vue
 <EcoPagination v-model:page="page" v-model:page-size="size" :total="187"
   :page-sizes="[10, 25, 50, 100]" form="bar" />
 ```
 
+React:
+
+```tsx
+<EcoPagination page={page} onPageChange={setPage} pageSize={size} onPageSizeChange={setSize} total={187}
+  pageSizes={[10, 25, 50, 100]} form="bar" />
+```
+
 ### Under a list
 
 Prev and next disable at the ends rather than disappearing, so the row keeps its width.
 
+Vue:
+
 ```vue
 <EcoPagination v-model:page="page" :page-size="12" :total="44" />
+```
+
+React:
+
+```tsx
+<EcoPagination page={page} onPageChange={setPage} pageSize={12} total={44} />
 ```
 
 ### Compact
 
 For a list with no numbers worth showing.
 
+Vue:
+
 ```vue
 <EcoPagination v-model:page="page" :page-size="25" :total="187" form="compact" />
+```
+
+React:
+
+```tsx
+<EcoPagination page={page} onPageChange={setPage} pageSize={25} total={187} form="compact" />
 ```
 
 ### With go-to-page
 
 Type a page and press Enter.
 
+Vue:
+
 ```vue
 <EcoPagination v-model:page="page" :page-size="25" :total="187" form="bar" jump />
+```
+
+React:
+
+```tsx
+<EcoPagination page={page} onPageChange={setPage} pageSize={25} total={187} form="bar" jump />
 ```
 
 ## EcoPagination
@@ -111,7 +158,7 @@ Pagination — paging for a table or a list: the range and total ("51–75 of 18
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Paging for a table or a list: the count, an optional rows-per-page or go-to-page control, and the page row — in a full bar, a plain row, or prev / position / next.
 

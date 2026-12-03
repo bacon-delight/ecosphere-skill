@@ -10,6 +10,8 @@ The resting surface: one border, --el-rest, and no lift on hover.
 
 An eyebrow and a figure on the left of the head, period controls on the right.
 
+Vue:
+
 ```vue
 <EcoCard eyebrow="Requests closed" body-style="padding-top: 6px">
   <template #head>
@@ -25,9 +27,29 @@ An eyebrow and a figure on the left of the head, period controls on the right.
 </EcoCard>
 ```
 
+React:
+
+```tsx
+<EcoCard
+  eyebrow="Requests closed"
+  bodyStyle={{ paddingTop: 6 }}
+  head={
+    <div className="stat__value">
+      <span className="stat__n">18</span>
+      <span className="stat__delta"><i className="ri-arrow-up-line" aria-hidden="true"></i>32%</span>
+    </div>
+  }
+  actions={<div className="wknav">…</div>}
+>
+  <svg className="plot" viewBox="0 0 554 172" role="img" aria-label="Requests closed, This week">…</svg>
+</EcoCard>
+```
+
 ### Upcoming
 
 A card title with one link opposite it, and rows in the body.
+
+Vue:
 
 ```vue
 <EcoCard title="Upcoming" class="upcoming">
@@ -38,6 +60,25 @@ A card title with one link opposite it, and rows in the body.
     <span class="urow__l"><span class="urow__time">9:00 AM</span><span class="urow__day">Today</span></span>
     <span class="urow__b"><span class="urow__n">Deploy window</span><span class="urow__h">Release 4.12 · Northwind</span></span>
     <i class="urow__go ri-arrow-right-s-line" aria-hidden="true"></i>
+  </button>
+  …
+</EcoCard>
+```
+
+React:
+
+```tsx
+<EcoCard
+  title="Upcoming"
+  className="upcoming"
+  actions={
+    <button className="link" type="button">Calendar<i className="arr ri-arrow-right-line" aria-hidden="true"></i></button>
+  }
+>
+  <button className="urow" type="button">
+    <span className="urow__l"><span className="urow__time">9:00 AM</span><span className="urow__day">Today</span></span>
+    <span className="urow__b"><span className="urow__n">Deploy window</span><span className="urow__h">Release 4.12 · Northwind</span></span>
+    <i className="urow__go ri-arrow-right-s-line" aria-hidden="true"></i>
   </button>
   …
 </EcoCard>

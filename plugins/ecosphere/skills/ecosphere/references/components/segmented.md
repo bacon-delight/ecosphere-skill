@@ -8,6 +8,8 @@ A filter over one dimension where the options are few, exclusive, and worth seei
 
 ### Stages, with the count inside each option
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -24,7 +26,21 @@ const stage = ref<string | null>("all");
 </template>
 ```
 
+React:
+
+```tsx
+const [stage, setStage] = useState<string | null>("all");
+
+<EcoSegmented value={stage} onChange={setStage} label="Stage" options={[
+  { label: "All", value: "all", count: 268 },
+  { label: "Received", value: "received", count: 78 },
+  …
+]} />
+```
+
 ### seg--tight, with the three register marks
+
+Vue:
 
 ```vue
 <EcoSegmented v-model="mark" label="Mark" tight :options="[
@@ -32,6 +48,18 @@ const stage = ref<string | null>("all");
   { label: 'Absent', value: 'absent', mark: 'a' },
   { label: 'Late', value: 'late', mark: 'l' },
 ]" />
+```
+
+React:
+
+```tsx
+const [mark, setMark] = useState<string | null>("present");
+
+<EcoSegmented value={mark} onChange={setMark} label="Mark" tight options={[
+  { label: "Present", value: "present", mark: "p" },
+  { label: "Absent", value: "absent", mark: "a" },
+  { label: "Late", value: "late", mark: "l" },
+]} />
 ```
 
 ## EcoSegmented
@@ -74,7 +102,7 @@ Segmented — one choice over a few exclusive options (up to about six), all vis
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A filter over one dimension where the options are few, exclusive, and worth seeing all at once.
 

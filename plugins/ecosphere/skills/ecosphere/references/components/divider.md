@@ -10,15 +10,27 @@ A hairline between two runs of content on one surface, optionally naming the run
 
 An hr in the border colour, a card gap above and below.
 
+Vue:
+
 ```vue
 <p class="body-sm">Fees are billed per term.</p>
 <EcoDivider />
 <p class="body-sm">Late fees apply after the 10th.</p>
 ```
 
+React:
+
+```tsx
+<p className="body-sm">Fees are billed per term.</p>
+<EcoDivider />
+<p className="body-sm">Late fees apply after the 10th.</p>
+```
+
 ### Labelled
 
 The label names the fields that follow, so the rule sits a section gap below what came before and a card gap above what it heads.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -42,6 +54,21 @@ const phone = ref("");
   <EcoTextField v-model="phone" label="Phone" type="tel" />
 </EcoFieldGrid>
 </template>
+```
+
+React:
+
+```tsx
+<EcoDivider label="Student" first />
+<EcoFieldGrid first>
+  <EcoTextField value={student} onChange={setStudent} label="Name" />
+  <EcoTextField value={grade} onChange={setGrade} label="Grade" />
+</EcoFieldGrid>
+<EcoDivider label="Guardian details" />
+<EcoFieldGrid first>
+  <EcoTextField value={guardian} onChange={setGuardian} label="Name" />
+  <EcoTextField value={phone} onChange={setPhone} label="Phone" type="tel" />
+</EcoFieldGrid>
 ```
 
 ### Centred

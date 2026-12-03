@@ -10,6 +10,8 @@ A row that owes you an action: media, a two-line body with a due date, one prima
 
 Wrap the rows in EcoTaskRows: it owns the surface and the dividers. Three ranked choices per row.
 
+Vue:
+
 ```vue
 <EcoTaskRows>
   <EcoTaskRow
@@ -30,6 +32,32 @@ Wrap the rows in EcoTaskRows: it owns the surface and the dividers. Three ranked
     description="Items sitting unassigned for more than a week stop appearing in weekly summaries."
     due="Jul 22"
     action-label="Assign"
+  />
+</EcoTaskRows>
+```
+
+React:
+
+```tsx
+<EcoTaskRows>
+  <EcoTaskRow
+    media="01"
+    title="Certificate renewal"
+    subtitle="api.internal expires in 6 days"
+    description="Auto-renewal is off for this domain, so it needs a manual rotation before the expiry date."
+    due="Jul 24"
+    actionLabel="Renew now"
+    onAction={renew}
+    onSnooze={snooze}
+    onDismiss={dismiss}
+  />
+  <EcoTaskRow
+    media="02"
+    title="Unassigned reports"
+    subtitle="14 items with no owner"
+    description="Items sitting unassigned for more than a week stop appearing in weekly summaries."
+    due="Jul 22"
+    actionLabel="Assign"
   />
 </EcoTaskRows>
 ```

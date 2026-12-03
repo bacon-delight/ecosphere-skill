@@ -10,6 +10,8 @@ A time field and the list of times that opens from it.
 
 Times are banded Morning and Afternoon. Type any time the list does not hold.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -23,7 +25,18 @@ const sendAt = ref("09:30");
 </template>
 ```
 
+React:
+
+```tsx
+const [sendAt, setSendAt] = useState("09:30");
+
+<EcoTimePicker value={sendAt} onChange={setSendAt} label="Send at" hint="Your timezone, GMT+5:30."
+  start="08:00" end="14:00" step={30} first />
+```
+
 ### Empty
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -35,6 +48,14 @@ const reminder = ref("");
 <template>
 <EcoTimePicker v-model="reminder" label="Reminder" placeholder="HH:MM AM" first />
 </template>
+```
+
+React:
+
+```tsx
+const [reminder, setReminder] = useState("");
+
+<EcoTimePicker value={reminder} onChange={setReminder} label="Reminder" placeholder="HH:MM AM" first />
 ```
 
 ## EcoTimePicker
@@ -106,7 +127,7 @@ TimePicker — a time field with a clock glyph, and the `timelist` of times that
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A time field with a clock glyph, and the `timelist` column of times that opens from it in the popover layer.
 

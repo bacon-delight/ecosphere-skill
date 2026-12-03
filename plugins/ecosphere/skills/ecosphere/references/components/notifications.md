@@ -10,6 +10,8 @@ The popover under the bell, with a tab per category and a row per notification.
 
 Open the bell. Switch categories, click a row to mark it read, or mark them all.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import type { EcoNotification } from "vue-ecosphere";
@@ -45,6 +47,26 @@ function markAll() {
 { id: 5, kind: "err", category: "alr", section: "Errors", title: "Message could not be delivered", … }
 { id: 6, kind: "sys", category: "sys", title: "Sync complete", … }
 </template>
+```
+
+React:
+
+```tsx
+const [open, setOpen] = useState(false);
+const [tab, setTab] = useState("all");
+
+<EcoNotifications open={open} onOpenChange={setOpen} tab={tab} onTabChange={setTab} items={items} tabs={[
+  { key: "all", label: "All" },
+  { key: "rep", label: "Replies", count: 2 },
+  { key: "alr", label: "Alerts", count: 3 },
+  { key: "sys", label: "System", count: 2 },
+]} onMarkAll={markAll} onSelect={openRow} />
+
+// items
+{ id: 1, kind: "reply", category: "rep", title: "Grace Kim", text: "Replied to your request", date: "Aug 8", unread: true }
+{ id: 3, kind: "fup", category: "alr", section: "Needs a follow-up", title: "Adam Woods", text: "Idle for 8 days — needs an owner", date: "Aug 8", unread: true }
+{ id: 5, kind: "err", category: "alr", section: "Errors", title: "Message could not be delivered", … }
+{ id: 6, kind: "sys", category: "sys", title: "Sync complete", … }
 ```
 
 ## EcoNotifications

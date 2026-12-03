@@ -10,6 +10,8 @@ Change over time: a 2px line per series, a dot on the last point and the value b
 
 Label the end of each line rather than every point; the axis carries the rest. Focus a month for every series' value.
 
+Vue:
+
 ```vue
 <EcoLineChart
   :labels="['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct']"
@@ -23,9 +25,26 @@ Label the end of each line rather than every point; the axis carries the rest. F
 />
 ```
 
+React:
+
+```tsx
+<EcoLineChart
+  labels={["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"]}
+  series={[
+    { name: "Replied", values: [42, 48, 45, 58, 62, 71, 69, 78] },
+    { name: "Awaiting review", values: [30, 28, 33, 31, 36, 34, 38, 41] },
+    { name: "Blocked", values: [18, 22, 16, 19, 14, 12, 15, 11] },
+  ]}
+  title="Requests by outcome"
+  subtitle="March – October"
+/>
+```
+
 ### Emphasis
 
 One line in its slot colour, the rest in --text-disabled: almost always clearer than several colours competing.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -47,6 +66,19 @@ const series = [
   caption="Eleven in October, down from twenty-two in April."
 />
 </template>
+```
+
+React:
+
+```tsx
+<EcoLineChart
+  labels={months}
+  series={series}
+  emphasis="Blocked"
+  title="Blocked requests"
+  subtitle="The one series the story is about; the rest are context"
+  caption="Eleven in October, down from twenty-two in April."
+/>
 ```
 
 ## EcoLineChart
@@ -121,7 +153,7 @@ LineChart — change over time: a 2px line per series in its slot, a dot on the 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Change over time: a 2px line per series, a dot on the last point, and the value beside it.
 

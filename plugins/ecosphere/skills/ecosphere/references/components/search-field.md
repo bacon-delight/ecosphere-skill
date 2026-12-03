@@ -10,6 +10,8 @@ The page search bar and the compact finder with its filter.
 
 Type and press Enter; Escape or the clear button empties it.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -24,9 +26,21 @@ const searched = ref("");
 </template>
 ```
 
+React:
+
+```tsx
+const [q, setQ] = useState("");
+const [searched, setSearched] = useState("");
+
+<EcoSearchField value={q} onChange={setQ} placeholder="Search requests, owners, or destinations"
+  label="Search requests" onSearch={setSearched} />
+```
+
 ### Finder
 
 Sits inside a toolbar and carries its own filter button.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -43,9 +57,20 @@ const filterOn = ref(false);
 </template>
 ```
 
+React:
+
+```tsx
+const [f, setF] = useState("");
+const [filterOn, setFilterOn] = useState(false);
+
+<EcoSearchField value={f} onChange={setF} variant="finder" placeholder="Filter requests"
+  label="Filter requests" filterLabel="Filter requests" filterActive={filterOn}
+  onFilter={() => setFilterOn((on) => !on)} />
+```
+
 ## EcoSearchField
 
-SearchField — `search` is the full-width page bar; `finder` is the compact one that sits in a toolbar and carries its own filter button. The clear button shows only while there is a value. Enter emits `search`; Escape clears.
+SearchField — `search` is the full-width page bar; `finder` is the compact one that sits in a toolbar and carries its own filter button. The clear button shows only while there is a value. Enter emits `search`; Escape clears. Extra attributes (id, role, aria-*, listeners) go to the `<input>`, so the field can be the input of a combobox; `class` and `style` stay on the wrapper. A key handler you pass runs first: call `preventDefault()` to keep Enter or Escape for yourself.
 
 **Vue** · `import { EcoSearchField } from "vue-ecosphere";`
 
@@ -72,8 +97,8 @@ SearchField — `search` is the full-width page bar; `finder` is the compact one
 | --- | --- | --- |
 | `filter` | — | Finder only: show the filter button (filb). |
 | `search` | `value: string` |  |
-| `update:modelValue` | `value: string` |  |
 | `clear` | — |  |
+| `update:modelValue` | `value: string` |  |
 
 **Slots**
 

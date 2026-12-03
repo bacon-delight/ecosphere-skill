@@ -8,6 +8,8 @@ A single choice from a short list: a combobox trigger opening a listbox under it
 
 ### Closed, with a label
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -26,7 +28,17 @@ const region = ref<string | null>("na");
 </template>
 ```
 
+React:
+
+```tsx
+const [region, setRegion] = useState<string | null>("na");
+
+<EcoSelect value={region} onChange={setRegion} label="Region" options={regions} first />
+```
+
 ### Nothing chosen yet
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -46,9 +58,20 @@ const owner = ref<string | null>(null);
 </template>
 ```
 
+React:
+
+```tsx
+const [owner, setOwner] = useState<string | null>(null);
+
+<EcoSelect value={owner} onChange={setOwner} label="Owner" required options={owners}
+  placeholder="Choose an owner" hint="The owner gets every reply on this request." first />
+```
+
 ### Chosen, highlighted, disabled
 
 Open it and use the arrow keys: the highlight skips Lyon, which stays listed with its reason.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -67,9 +90,24 @@ const site = ref<string | null>("lis");
 </template>
 ```
 
+React:
+
+```tsx
+const [site, setSite] = useState<string | null>("lis");
+
+<EcoSelect value={site} onChange={setSite} label="Site" options={[
+  { label: "Amsterdam · 6 bays", value: "ams" },
+  …
+  { label: "Lyon", value: "lyo", disabled: true, hint: "Closed for refit" },
+  { label: "Rotterdam · 8 bays", value: "rtm" },
+]} first />
+```
+
 ### Searchable and clearable
 
 For a long list: type to filter by name or team, ↑ ↓ to move, Enter to choose. The × clears the choice; so do Delete and Backspace on the trigger.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -101,9 +139,21 @@ const assignee = ref<string | null>("grace");
 </template>
 ```
 
+React:
+
+```tsx
+const [assignee, setAssignee] = useState<string | null>("grace");
+
+<EcoSelect value={assignee} onChange={setAssignee} label="Assignee" options={people}
+  searchable searchPlaceholder="Search people or teams" clearable clearLabel="Clear assignee"
+  placeholder="Choose an assignee" first />
+```
+
 ### Server-side search
 
 With filter set to false the list shows the options as given: answer @search by loading and replacing them. The trigger keeps the chosen label while the results leave it out.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -142,7 +192,23 @@ function searchHubs(q: string) {
 </template>
 ```
 
+React:
+
+```tsx
+const [hub, setHub] = useState<string | null>(null);
+
+<EcoSelect value={hub} onChange={setHub} label="Hub airport" options={hubOptions}
+  searchable filter={false} loading={hubLoading} onSearch={searchHubs}
+  searchPlaceholder="Search airports" emptyText="No airport by that name" clearable
+  placeholder="Choose an airport" first />
+
+// searchHubs(query): set hubLoading, fetch, then replace hubOptions and clear hubLoading.
+// An empty query (the list closed) asks for the default list again.
+```
+
 ### Small, in a toolbar
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -163,7 +229,18 @@ const period = ref<string | null>("90d");
 </template>
 ```
 
+React:
+
+```tsx
+const [period, setPeriod] = useState<string | null>("90d");
+
+<span id="periodL" className="caption">Period</span>
+<EcoSelect value={period} onChange={setPeriod} size="sm" labelledby="periodL" options={periods} style={{ width: 168 }} />
+```
+
 ### Disabled, with the reason
+
+Vue:
 
 ```vue
 <EcoSelect :model-value="'team'" label="Plan" disabled
@@ -171,9 +248,19 @@ const period = ref<string | null>("90d");
   hint="Only an account owner can change the plan." first />
 ```
 
+React:
+
+```tsx
+<EcoSelect value="team" label="Plan" disabled
+  options={[{ label: "Team · 25 seats", value: "team" }]}
+  hint="Only an account owner can change the plan." first />
+```
+
 ### Invalid
 
 Choose a term to clear the error.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -190,6 +277,15 @@ const term = ref<string | null>(null);
 <EcoSelect v-model="term" label="Billing term" required :options="terms"
   placeholder="Choose a term" :error="term ? undefined : 'Choose a billing term to continue.'" first />
 </template>
+```
+
+React:
+
+```tsx
+const [term, setTerm] = useState<string | null>(null);
+
+<EcoSelect value={term} onChange={setTerm} label="Billing term" required options={terms}
+  placeholder="Choose a term" error={term ? undefined : "Choose a billing term to continue."} first />
 ```
 
 ## EcoSelect
@@ -284,7 +380,7 @@ Select — a single choice from a short list: the `selbtn` combobox opens a `men
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A single choice from a list: the `selbtn` trigger opens a `menu--select` listbox under it, and the chosen value shows in the trigger.
 

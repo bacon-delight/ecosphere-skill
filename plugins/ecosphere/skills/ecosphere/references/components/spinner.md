@@ -28,6 +28,8 @@ Say what is happening, not just that something is.
 
 Wrap a region that is being refreshed. It stays in place, dimmed and inert, so nothing jumps; keep the control that started the work outside the wrapper. Replaces a-spin :spinning.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -56,6 +58,20 @@ const facts = [
   </EcoCard>
 </EcoSpinner>
 </template>
+```
+
+React:
+
+```tsx
+const [refreshing, setRefreshing] = useState(false);
+
+<EcoButton size="sm" icon="refresh-line" loading={refreshing} onClick={refresh}>Refresh</EcoButton>
+
+<EcoSpinner spinning={refreshing} label="Refreshing the invoice">
+  <EcoCard title="INV-2041">
+    <EcoKeyValue items={facts} />
+  </EcoCard>
+</EcoSpinner>
 ```
 
 ### Reduced motion

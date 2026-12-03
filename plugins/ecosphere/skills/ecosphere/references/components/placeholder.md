@@ -10,11 +10,23 @@ A hatch for space that is empty, and the captioned viewport a scanned page sits 
 
 A hatch reads as “nothing is here”; a grey box reads as “something is loading”. Use Skeleton for the second.
 
+Vue:
+
 ```vue
 <div class="crow">
   <EcoPlaceholder width="30px" height="38px" radius="4px" />
   <EcoPlaceholder width="120px" height="80px" radius="var(--r-md)" />
   <EcoPlaceholder height="80px" radius="var(--r-md)" style="flex:1" />
+</div>
+```
+
+React:
+
+```tsx
+<div className="crow">
+  <EcoPlaceholder width="30px" height="38px" radius="4px" />
+  <EcoPlaceholder width="120px" height="80px" radius="var(--r-md)" />
+  <EcoPlaceholder height="80px" radius="var(--r-md)" style={{ flex: 1 }} />
 </div>
 ```
 
@@ -61,7 +73,7 @@ Placeholder — the `ph` hatch for space that is empty (a book spine, an image s
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A hatch for space that is empty, and the captioned viewport a scanned page sits in.
 

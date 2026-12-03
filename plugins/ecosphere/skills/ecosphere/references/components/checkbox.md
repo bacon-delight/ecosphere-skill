@@ -10,6 +10,8 @@ A labelled on/off choice, with an optional hint, and checkgroup for a set of rel
 
 The indeterminate box follows the group below.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { computed, ref } from "vue";
@@ -33,7 +35,26 @@ const some = computed(() => columns.value.length > 0 && columns.value.length < 3
 </template>
 ```
 
+React:
+
+```tsx
+const [a, setA] = useState(false);
+const [b, setB] = useState(true);
+const [columns, setColumns] = useState(["request", "owner"]);
+const all = columns.length === 3;
+const some = columns.length > 0 && !all;
+
+<EcoCheckbox checked={a} onChange={setA} label="Unchecked" />
+<EcoCheckbox checked={b} onChange={setB} label="Checked" />
+<EcoCheckbox checked={all} onChange={(v) => setColumns(v ? ["request", "owner", "history"] : [])}
+  indeterminate={some} label="Indeterminate: some rows chosen" />
+<EcoCheckbox label="Disabled" disabled />
+<EcoCheckbox checked label="Checked and disabled" disabled />
+```
+
 ### With a hint
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -50,7 +71,20 @@ const assigned = ref(true);
 </template>
 ```
 
+React:
+
+```tsx
+const [assigned, setAssigned] = useState(true);
+
+<EcoCheckbox checked={assigned} onChange={setAssigned} label="Email me when a request is assigned"
+  hint="Sent once per request, never as a digest." />
+<EcoCheckbox label="Send a weekly summary to the team" disabled
+  hint="Only workspace admins can turn this on." />
+```
+
 ### Group
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -68,9 +102,23 @@ const columns = ref<string[]>(["request", "owner"]);
 </template>
 ```
 
+React:
+
+```tsx
+const [columns, setColumns] = useState(["request", "owner"]);
+
+<EcoCheckboxGroup value={columns} onChange={setColumns} label="Columns to export" options={[
+  { label: "Request", value: "request" },
+  { label: "Owner", value: "owner" },
+  { label: "Status history", value: "history" },
+]} />
+```
+
 ### Group in a row, invalid
 
 One message for the group, not one per box. Check any option to clear it.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -89,6 +137,16 @@ const notifyOptions = [
   :options="notifyOptions"
   :error="notify.length ? undefined : 'Choose at least one way to be notified.'" />
 </template>
+```
+
+React:
+
+```tsx
+const [notify, setNotify] = useState<string[]>([]);
+
+<EcoCheckboxGroup value={notify} onChange={setNotify} label="Notify by" required row
+  options={notifyOptions}
+  error={notify.length ? undefined : "Choose at least one way to be notified."} />
 ```
 
 ## EcoCheckbox
@@ -199,7 +257,7 @@ CheckboxGroup — related checkboxes under one legend (`fieldset.checkgroup`). `
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A labelled on/off choice: the `cbox` box inside a `checkbox` label, with an optional hint, plus `checkgroup` for a set of related choices under one legend.
 

@@ -10,6 +10,8 @@ A card that opens beside the column or point under the pointer or keyboard focus
 
 Hover or focus any column: the others dim to 45% and the card lists every family, top segment first. It is aria-hidden; the hit area's label says everything. Escape closes it without moving focus.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 const year = ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"];
@@ -34,9 +36,25 @@ const revenue = [
 </template>
 ```
 
+React:
+
+```tsx
+// Every chart opens its own card on hover and focus; Escape closes it.
+<EcoBarChart
+  labels={year}
+  titles={yearTitles}
+  series={revenue}
+  valueFormat={(v) => "$" + v.toLocaleString("en-US")}
+  height={270}
+  title="Revenue by product family"
+/>
+```
+
 ### The card on its own
 
 Keys use the chart's own marks: swatches for bars and areas, line keys for lines. No total when the figures do not add up to one amount.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -67,6 +85,25 @@ const signedRows = [
 <!-- In your own chart: inside chart__fig, after the svg -->
 <EcoChartTooltip :open="active !== null" :anchor="{ x, y, half }" v-bind="card" @close="active = null" />
 </template>
+```
+
+React:
+
+```tsx
+<EcoChartTooltip inline title="October 2026" total="$74,900" unit="total" rows={[
+  { label: "Support", value: "$11,600", slot: 3 },
+  { label: "Services", value: "$22,100", slot: 2 },
+  { label: "Hardware", value: "$41,200", slot: 1 },
+]} />
+<EcoChartTooltip inline title="Week of 12 October" total="1,284" unit="requests" rows={lineRows /* key: "key" */} />
+<EcoChartTooltip inline title="December 2025" rows={signedRows} />
+<EcoChartTooltip inline title="From 1 November 2023" total="$11.60" unit="per unit"
+  rows={[{ label: "Change", value: "−$0.50 (−4.1%)" }]} note="Held until 1 July 2024" />
+<EcoChartTooltip inline title="September 2026" total="—"
+  note="Nothing recorded for this month. Figures post after the month closes." />
+
+// In your own chart: inside chart__fig, after the svg
+<EcoChartTooltip open={active !== null} anchor={{ x, y, half }} {...card} onClose={() => setActive(null)} />
 ```
 
 ## EcoChartTooltip
@@ -119,7 +156,7 @@ ChartTooltip — the `ctip` card that opens beside the column or point under the
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A card that opens beside the column or point under the pointer or keyboard focus and lists everything at that position: the period as a title, a total, and one row per series with its key and value.
 

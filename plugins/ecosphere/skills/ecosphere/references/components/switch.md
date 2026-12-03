@@ -10,6 +10,8 @@ An on/off setting that takes effect at once: a native checkbox with role=switch,
 
 Use a switch when flipping it applies the change; use a checkbox when the choice waits for Save. The label names what is on; no On/Off word beside it.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -26,7 +28,21 @@ const digest = ref(false);
 </template>
 ```
 
+React:
+
+```tsx
+const [assigned, setAssigned] = useState(true);
+const [digest, setDigest] = useState(false);
+
+<EcoSwitch checked={assigned} onChange={setAssigned} label="Email me when a request is assigned" />
+<EcoSwitch checked={digest} onChange={setDigest} label="Send me a weekly digest" />
+<EcoSwitch label="Share usage data" disabled />
+<EcoSwitch checked label="Single sign-on" disabled />
+```
+
 ### With a hint
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -43,9 +59,20 @@ const assigned = ref(true);
 </template>
 ```
 
+React:
+
+```tsx
+<EcoSwitch checked={assigned} onChange={setAssigned} label="Email me when a request is assigned"
+  hint="Sent once per request, never as a digest." />
+<EcoSwitch label="Require two-step sign-in" disabled
+  hint="Only workspace admins can change this." />
+```
+
 ### Sizes
 
 The small switch fits dense rows and table cells.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -60,9 +87,20 @@ const compact = ref(true);
 </template>
 ```
 
+React:
+
+```tsx
+const [compact, setCompact] = useState(true);
+
+<EcoSwitch checked={compact} onChange={setCompact} label="Compact rows" />
+<EcoSwitch checked={compact} onChange={setCompact} label="Compact rows" size="sm" />
+```
+
 ### Saving
 
 Set loading while the change saves: the switch shows the new state, marks itself busy and ignores input until the save settles.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -81,6 +119,22 @@ function save(v: boolean) {
 <EcoSwitch :model-value="renew" :loading="saving" label="Renew the plan automatically"
   @update:model-value="save" />
 </template>
+```
+
+React:
+
+```tsx
+const [renew, setRenew] = useState(false);
+const [saving, setSaving] = useState(false);
+
+function save(v: boolean) {
+  setRenew(v);
+  setSaving(true);
+  persist(v).finally(() => setSaving(false));
+}
+
+<EcoSwitch checked={renew} loading={saving} label="Renew the plan automatically"
+  onChange={save} />
 ```
 
 ## EcoSwitch

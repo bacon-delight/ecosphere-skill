@@ -10,6 +10,8 @@ The centred new-message window for long-form composition: To with Cc and Bcc, Su
 
 Fill in To and a message to enable Send. The font button shows the formatting bar; the chevron schedules.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -39,9 +41,28 @@ function send() {
 </template>
 ```
 
+React:
+
+```tsx
+const [open, setOpen] = useState(false);
+const [to, setTo] = useState("");
+const [subject, setSubject] = useState("");
+const [body, setBody] = useState("");
+
+<EcoButton variant="primary" icon="edit-line" onClick={() => setOpen(true)}>New message</EcoButton>
+
+<EcoComposeModal
+  open={open} onOpenChange={setOpen} to={to} onToChange={setTo}
+  subject={subject} onSubjectChange={setSubject} body={body} onBodyChange={setBody}
+  when={when} onSend={send} onSchedule={() => setWhen("Tomorrow, 09:00")} onFormat={(k) => …} onDiscard={…}
+/>
+```
+
 ### With a record rail
 
 Context about the recipient beside the draft.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -57,6 +78,16 @@ const open = ref(false);
   </template>
 </EcoComposeModal>
 </template>
+```
+
+React:
+
+```tsx
+<EcoComposeModal open={open} onOpenChange={setOpen} defaultTo="grace.kim@example.com"
+  rail={
+    <dl className="kv">…</dl>
+  }
+/>
 ```
 
 ## EcoComposeModal

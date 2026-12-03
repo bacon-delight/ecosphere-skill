@@ -10,6 +10,8 @@ A one-time code, one box per digit, in four, five or six digits.
 
 Typing advances, Backspace goes back, and pasting a code fills every box.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -23,7 +25,19 @@ const completed = ref("");
 </template>
 ```
 
+React:
+
+```tsx
+const [code, setCode] = useState("");
+const [completed, setCompleted] = useState("");
+
+<EcoOtpField value={code} onChange={setCode} label="Verification code"
+  hint="We sent it to +91 98••• •••21." onComplete={setCompleted} first />
+```
+
 ### Four digits
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -37,7 +51,17 @@ const pin = ref("4289");
 </template>
 ```
 
+React:
+
+```tsx
+const [pin, setPin] = useState("4289");
+
+<EcoOtpField value={pin} onChange={setPin} label="PIN" length={4} first />
+```
+
 ### Five, grouped
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -51,9 +75,19 @@ const access = ref("42891");
 </template>
 ```
 
+React:
+
+```tsx
+const [access, setAccess] = useState("42891");
+
+<EcoOtpField value={access} onChange={setAccess} label="Access code" length={5} size="sm" groupAfter={2} first />
+```
+
 ### Wrong code
 
 Always offer a way to send another.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -66,6 +100,15 @@ const wrong = ref("428913");
 <EcoOtpField v-model="wrong" label="Verification code"
   error="That code has expired. Send a new one." first />
 </template>
+```
+
+React:
+
+```tsx
+const [wrong, setWrong] = useState("428913");
+
+<EcoOtpField value={wrong} onChange={setWrong} label="Verification code"
+  error="That code has expired. Send a new one." first />
 ```
 
 ## EcoOtpField
@@ -136,7 +179,7 @@ OtpField — a one-time code, one box per digit, so a person sees how long the c
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A one-time code, one box per digit, in four, five or six digits.
 

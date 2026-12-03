@@ -10,6 +10,8 @@ Bottom-left toasts: a title you can read in half a second, plus an optional line
 
 Each button pushes a toast to the bottom-left stack. Confirmations dismiss themselves; failures stay until dismissed.
 
+Vue:
+
 ```vue
 <!-- once, near the app root -->
 <EcoToaster />
@@ -27,6 +29,26 @@ toast.danger("Rotation failed", {
 });
 toast.accent("Rebuilding search index", { description: "About nine minutes…" });
 </script>
+```
+
+React:
+
+```tsx
+// once, near the app root
+<EcoToaster />
+
+// anywhere: a component, an event handler, a plain module
+import { useToast } from "react-ecosphere";
+const toast = useToast();
+
+toast.success("Destination added", {
+  description: "Primary cluster is receiving traffic. The first batch lands within a minute.",
+});
+toast.danger("Rotation failed", {
+  description: "The old connection pool still holds four sessions. Nothing changed — retry once they drain.",
+  action: "View log", onAction: openLog, duration: 0,   // 0 = stays until dismissed
+});
+toast.accent("Rebuilding search index", { description: "About nine minutes…" });
 ```
 
 ### Types
@@ -82,6 +104,7 @@ Toast — a title you can read in half a second, plus an optional line that says
 | `dismissible` | `boolean` | `true` |  |
 | `leaving` | `boolean` | `false` | Set while the toast plays its exit transition (drops `is-in`). |
 | `dismissLabel` | `string` | `"Dismiss"` |  |
+| `live` | `boolean` | `true` | Announce itself as a `role="status"` live region. `EcoToaster` turns this off: its list is the live region, because one inserted together with its text is often not read out. |
 
 **Events**
 
@@ -109,6 +132,7 @@ Toast — a title you can read in half a second, plus an optional line that says
 | `dismissible` | `boolean` | `true` |  |
 | `leaving` | `boolean` | `false` | Set while the toast plays its exit transition (drops `is-in`). |
 | `dismissLabel` | `string` | `"Dismiss"` |  |
+| `live` | `boolean` | `true` | Announce itself as a `role="status"` live region. `EcoToaster` turns this off: its list is the live region, because one inserted together with its text is often not read out. |
 | `onDismiss` | `() => void` | — | The × was pressed. |
 | `onAction` | `() => void` | — | The action link was pressed. |
 | `children` | `ReactNode` | — | Replaces `description` (the default slot). |

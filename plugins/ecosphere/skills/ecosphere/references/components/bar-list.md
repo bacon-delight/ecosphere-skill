@@ -10,6 +10,8 @@ A ranked list of named values: a two-line label, the value, its share of the tot
 
 The order is the ranking, so it is a real ol. The share column is of the whole month, including the rows not shown.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -41,9 +43,27 @@ const expanded = ref(false);
 </template>
 ```
 
+React:
+
+```tsx
+const [expanded, setExpanded] = useState(false);
+
+<section className="card" aria-labelledby="plT">
+  <div className="card__head"><div>
+    <h3 className="card-title" id="plT">Revenue by product line, May</h3>
+    <p className="caption">Before tax. Shares are of all revenue in the month.</p>
+  </div></div>
+  <div className="card__body">
+    <EcoBarList expanded={expanded} onExpandedChange={setExpanded} items={lines} limit={5} noun="product lines" />
+  </div>
+</section>
+```
+
 ### Each row a link
 
 Link the name only, not the value or the bar.
+
+Vue:
 
 ```vue
 <EcoBarList :items="[
@@ -52,9 +72,20 @@ Link the name only, not the value or the bar.
 ]" />
 ```
 
+React:
+
+```tsx
+<EcoBarList items={[
+  { name: "North", href: "#north", detail: "14 stores · 21,960 orders", value: 2.1, display: "$2.10M", share: "43.6%" },
+  …
+]} />
+```
+
 ### Two groups with a signed change, no share
 
 Sign every value with a true minus and scale both groups to the largest absolute change.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -72,15 +103,35 @@ const downs = [{ name: "Pour-over kettles", href: "#kettles", detail: "$634K to 
 </template>
 ```
 
+React:
+
+```tsx
+<EcoBarList title="Increases" items={ups} showShare={false} scaleMax={182} />
+<EcoBarList title="Decreases" items={downs} showShare={false} scaleMax={182} />
+```
+
 ### Empty
 
 Say what is missing and for when.
+
+Vue:
 
 ```vue
 <section class="card" aria-labelledby="chT">
   <div class="card__head"><div><h3 class="card-title" id="chT">Revenue by sales channel, May</h3></div></div>
   <div class="card__body">
     <EcoBarList :items="[]" empty-text="No sales recorded for this store in May." />
+  </div>
+</section>
+```
+
+React:
+
+```tsx
+<section className="card" aria-labelledby="chT">
+  <div className="card__head"><div><h3 className="card-title" id="chT">Revenue by sales channel, May</h3></div></div>
+  <div className="card__body">
+    <EcoBarList items={[]} emptyText="No sales recorded for this store in May." />
   </div>
 </section>
 ```
@@ -135,7 +186,7 @@ BarList — a ranked list of named values: a two-line label, the value, its shar
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A ranked list of named values, each row with a two-line label, its value, its share of the total and a bar scaled to the largest item.
 

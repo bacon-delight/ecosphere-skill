@@ -10,6 +10,8 @@ A profile across a handful of measures on one scale: a web of rings and spokes, 
 
 It answers “what is this profile” and “how has it shifted”, never “which measure is largest”.
 
+Vue:
+
 ```vue
 <EcoRadarChart
   :axes="['Speed', 'Accuracy', 'Coverage', 'Cost', 'Support', 'Uptime']"
@@ -22,9 +24,25 @@ It answers “what is this profile” and “how has it shifted”, never “whi
 />
 ```
 
+React:
+
+```tsx
+<EcoRadarChart
+  axes={["Speed", "Accuracy", "Coverage", "Cost", "Support", "Uptime"]}
+  series={[
+    { name: "This quarter", values: [82, 74, 64, 58, 88, 92] },
+    { name: "Last quarter", values: [66, 70, 52, 64, 72, 86] },
+  ]}
+  title="Service profile"
+  subtitle="Six measures, each scored out of 100"
+/>
+```
+
 ### One shape
 
 One shape is easier to read than two; a third turns it into a tangle.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -35,6 +53,12 @@ const thisQuarter = { name: "This quarter", values: [82, 74, 64, 58, 88, 92] };
 <template>
 <EcoRadarChart :axes="axes" :series="[thisQuarter]" :size="240" title="This quarter" />
 </template>
+```
+
+React:
+
+```tsx
+<EcoRadarChart axes={axes} series={[thisQuarter]} size={240} title="This quarter" />
 ```
 
 ## EcoRadarChart
@@ -96,7 +120,7 @@ RadarChart — a profile across five to seven measures on one shared scale: a we
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A profile across a handful of measures on one scale: a web of rings and spokes, with each series a 2px outline over a 14% wash.
 

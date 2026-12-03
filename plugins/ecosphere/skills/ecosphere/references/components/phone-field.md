@@ -10,6 +10,8 @@ A dial code and a number in one box: one border, one focus ring.
 
 Open the dial code with a click or ArrowDown; Escape closes it.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -31,7 +33,19 @@ const mobileCode = ref("+91");
 </template>
 ```
 
+React:
+
+```tsx
+const [mobile, setMobile] = useState("98765 43210");
+const [mobileCode, setMobileCode] = useState("+91");
+
+<EcoPhoneField value={mobile} onChange={setMobile} code={mobileCode} onCodeChange={setMobileCode}
+  codes={codes} label="Mobile" hint="We only use it for delivery alerts." first />
+```
+
 ### Empty
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -54,9 +68,21 @@ const workCode = ref("+1");
 </template>
 ```
 
+React:
+
+```tsx
+const [work, setWork] = useState("");
+const [workCode, setWorkCode] = useState("+1");
+
+<EcoPhoneField value={work} onChange={setWork} code={workCode} onCodeChange={setWorkCode}
+  codes={codes} label="Work phone" placeholder="(555) 000-0000" first />
+```
+
 ### Not a number
 
 Type the missing digits to clear the error.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -79,16 +105,58 @@ const ukCode = ref("+44");
 </template>
 ```
 
+React:
+
+```tsx
+<EcoPhoneField value={uk} onChange={setUk} code={ukCode} onCodeChange={setUkCode} codes={codes} label="Mobile"
+  error={uk.replace(/\D/g, "").length === 10 ? undefined : "A UK mobile has ten digits after the dial code."} first />
+```
+
+### Fixed dial code
+
+Without codes the dial code is text: nothing to tab to or click, and it is read with the number.
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const local = ref("");
+</script>
+
+<template>
+<EcoPhoneField v-model="local" code="+91" label="Mobile"
+  hint="Numbers in India only." first />
+</template>
+```
+
+React:
+
+```tsx
+<EcoPhoneField value={local} onChange={setLocal} code="+91" label="Mobile"
+  hint="Numbers in India only." first />
+```
+
 ### Disabled
+
+Vue:
 
 ```vue
 <EcoPhoneField model-value="98765 43210" code="+91" label="Mobile" disabled
   hint="Verified numbers are changed from account settings." first />
 ```
 
+React:
+
+```tsx
+<EcoPhoneField value="98765 43210" code="+91" label="Mobile" disabled
+  hint="Verified numbers are changed from account settings." first />
+```
+
 ## EcoPhoneField
 
-PhoneField — a dial code and a number in one box: one border, one focus ring. The number keeps its formatting as typed. On an invalid number the whole `phonefield` turns, and the error says what a valid number looks like in that country. `v-model` is the number, `v-model:code` the dial code; `codes` fills the dial-code menu.
+PhoneField — a dial code and a number in one box: one border, one focus ring. The number keeps its formatting as typed. On an invalid number the whole `phonefield` turns, and the error says what a valid number looks like in that country. `v-model` is the number, `v-model:code` the dial code; `codes` fills the dial-code menu. Without `codes` the dial code is plain text (not a button, not in the tab order) and the number is described by it, so a fixed code is read out but never offered as a control that does nothing.
 
 **Vue** · `import { EcoPhoneField } from "vue-ecosphere";`
 
@@ -151,7 +219,7 @@ PhoneField — a dial code and a number in one box: one border, one focus ring. 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A dial code and a number in one box: a `phonefield__cc` menu trigger, a hairline, and a `--font-num` input.
 

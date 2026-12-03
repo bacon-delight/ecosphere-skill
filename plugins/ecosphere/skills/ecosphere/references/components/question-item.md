@@ -8,6 +8,8 @@ A question as it appears in a paper or a marked script: number, question, marks,
 
 ### In a paper, with its provenance
 
+Vue:
+
 ```vue
 <EcoQuestionItem
   :number="3"
@@ -18,7 +20,21 @@ A question as it appears in a paper or a marked script: number, question, marks,
 />
 ```
 
+React:
+
+```tsx
+<EcoQuestionItem
+  number={3}
+  marks={5}
+  question="A solid cylinder of mass 4 kg and radius 0.2 m rolls without slipping down a 30° incline. Find its linear acceleration and the frictional force acting on it."
+  sources={["NCERT Physics 11 · ch 7.4", "Board 2023 · Q14"]}
+  tag="Apply"
+/>
+```
+
 ### In a marked script, with its mark scheme
+
+Vue:
 
 ```vue
 <EcoQuestionItem
@@ -30,6 +46,21 @@ A question as it appears in a paper or a marked script: number, question, marks,
     { label: 'Point of contact identified as instantaneously at rest', score: '1 / 1' },
     { label: 'No displacement at the point of application', met: false, score: '0 / 1' },
   ]"
+/>
+```
+
+React:
+
+```tsx
+<EcoQuestionItem
+  number={4}
+  marks={3}
+  question="State the condition for rolling without slipping and explain why static friction does no work in this case."
+  steps={[
+    { label: "Rolling condition stated · v = Rω", score: "1 / 1" },
+    { label: "Point of contact identified as instantaneously at rest", score: "1 / 1" },
+    { label: "No displacement at the point of application", met: false, score: "0 / 1" },
+  ]}
 />
 ```
 
@@ -74,7 +105,7 @@ QuestionItem — a question as it appears in a paper or a marked script: number,
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A question as it appears in a paper or in a marked script: number, question, marks, and what hangs off it.
 

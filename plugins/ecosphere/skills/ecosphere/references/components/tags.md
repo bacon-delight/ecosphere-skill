@@ -10,8 +10,16 @@ Tag cloud, e.g. “what you have in common”.
 
 Pass the labels as items; each renders as a tag.
 
+Vue:
+
 ```vue
 <EcoTags :items="['State University', 'Support Guild', 'Consulting Guild']" />
+```
+
+React:
+
+```tsx
+<EcoTags items={["State University", "Support Guild", "Consulting Guild"]} />
 ```
 
 ### With EcoTag children

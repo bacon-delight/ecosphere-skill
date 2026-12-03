@@ -22,11 +22,22 @@ Status colour travels only through badge and score, and never alone: every badge
 
 Filled rather than tinted, no dot, tabular figures. Under two digits it is a 19px circle; past that it grows into a pill. Danger by default; accent or neutral when the count is informational.
 
+Vue:
+
 ```vue
 <EcoBadge :count="3" />
 <EcoBadge :count="12" />
 <EcoBadge :count="128" />
 <EcoBadge :count="9" tone="accent" />
+```
+
+React:
+
+```tsx
+<EcoBadge count={3} />
+<EcoBadge count={12} />
+<EcoBadge count={128} />
+<EcoBadge count={9} tone="accent" />
 ```
 
 ## EcoBadge

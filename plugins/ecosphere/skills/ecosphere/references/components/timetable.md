@@ -10,6 +10,8 @@ A week as a fixed time gutter plus one absolutely-positioned column per day.
 
 Colour is the subject, not the state. A clash is a glyph in the corner — warning for a soft clash, danger for one that cannot ship.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import type { TimetableEvent, TimetableRow, TimetableSubject } from "vue-ecosphere";
@@ -95,9 +97,43 @@ const events: TimetableEvent[] = week.flatMap((cells, day) =>
 </template>
 ```
 
+React:
+
+```tsx
+<EcoTimetable
+  card
+  days={days}
+  rows={rows}
+  events={events}
+  slots={[{ day: 1, start: "11:40", end: "12:30" }]}
+  now={{ day: 0, time: "9:52" }}
+  subjects={["Mathematics", "Physics", "English", "Biology", "Social science", "Chemistry"]}
+  onSelect={open}
+  onSlot={assign}
+/>
+
+// rows: one 56px row per period; a break is a band across every day
+[
+  { label: "P1 · 8:00", start: "8:00", end: "8:50" },
+  …
+  { label: "10:30", start: "10:30", end: "10:50", break: true },
+  …
+]
+// events: placed by start and end, coloured by subject
+[
+  { day: 0, start: "8:00", end: "8:50", title: "Mathematics", hint: "R. Menon · 9B-Home", subject: 1 },
+  { day: 0, start: "9:40", end: "10:30", title: "Physics", hint: "S. Gupta · Lab 201", subject: 2, now: true },
+  { day: 0, start: "10:50", end: "11:40", title: "Chemistry", hint: "K. Iyer · Lab 204", subject: 6, crit: true },
+  { day: 2, start: "12:30", end: "13:20", title: "Mathematics", hint: "R. Menon · 9B-Home", subject: 1, warn: true },
+  …
+]
+```
+
 ### Double periods and mid-period starts
 
 An event spans as many rows as its times cover, and one that starts mid-period lands where it actually starts.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -126,6 +162,20 @@ const rows: TimetableRow[] = [
   ]"
 />
 </template>
+```
+
+React:
+
+```tsx
+<EcoTimetable
+  card
+  days={[{ label: "Mon", date: 14 }, { label: "Tue", date: 15 }]}
+  rows={rows}
+  events={[
+    { day: 0, start: "8:00", end: "9:40", title: "Chemistry practical", hint: "K. Iyer · Lab 204", subject: 6 },
+    { day: 1, start: "9:15", end: "10:30", title: "Physics", hint: "S. Gupta · Lab 201", subject: 2 },
+  ]}
+/>
 ```
 
 ## EcoTimetable
@@ -172,7 +222,7 @@ Timetable — a week as a fixed time gutter plus one absolutely-positioned colum
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A week as a fixed time gutter plus one absolutely-positioned column per day.
 

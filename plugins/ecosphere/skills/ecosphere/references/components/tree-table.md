@@ -10,6 +10,8 @@ Nested rows inside a table: a row with children gets a toggle, and opening it sh
 
 Open York (it loads), Hull (it fails once; Retry) or South region. “Show 2 more” appends to North region, including a level that comes back empty.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import type { EcoTableColumn, EcoTreeTableRow } from "vue-ecosphere";
@@ -87,6 +89,35 @@ function more(row: EcoTreeTableRow) {
 // rows: { id, cells: { unit, kind, … }, href?, sub?, children?, hasChildren?,
 //         state?: "loading" | "error" | "empty", stateText?, more?: { message, label } }
 </template>
+```
+
+React:
+
+```tsx
+const [expanded, setExpanded] = useState(["north", "leeds"]);
+
+<EcoDataTable title="Organisation units" count="3 regions">
+  <EcoTreeTable
+    expanded={expanded}
+    onExpandedChange={setExpanded}
+    caption="Organisation units. A row with a toggle lists its child units directly below it."
+    columns={columns}
+    rows={rows}
+    onToggle={(row, open) => { if (open) loadLevel(row); }}
+    onRetry={loadLevel}
+    onMore={appendPage}
+    renderCell={{
+      parent: ({ value }) => <a className="link" href="#">{String(value)}</a>,
+      status: ({ value }) => (
+        <span className={value === "Open" ? "badge badge--accent" : "badge badge--neutral"}>
+          <span className="badge__dot" aria-hidden="true"></span>{String(value)}</span>
+      ),
+    }}
+  />
+</EcoDataTable>
+
+// rows: { id, cells: { unit, kind, … }, href?, sub?, children?, hasChildren?,
+//         state?: "loading" | "error" | "empty", stateText?, more?: { message, label } }
 ```
 
 ### A repeated unit
@@ -271,7 +302,7 @@ DataTable — the table with its working parts in one frame: a title and count w
 
 ## Markup and usage notes: TreeTable
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Nested rows inside a table: a row with children gets a toggle in its name cell, and opening it loads that level's rows directly beneath it, indented one step per level, with their own loading, failed, empty and paging rows.
 
@@ -310,7 +341,7 @@ Use it when parent and child rows share columns worth comparing (counts, vehicle
 
 ## Markup and usage notes: DataTable
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The table with its working parts in one frame: a title and count, tools, search and filter chips, sortable headers, row selection with a bulk bar, frozen columns, row actions, loading, empty and error states, and a pager with rows-per-page.
 

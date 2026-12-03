@@ -10,13 +10,25 @@ The compact row a rail is made of: position, avatar, a name with one line of why
 
 Only the leader’s numeral is coloured: a whole highlighted row in a list of ten says less.
 
+Vue:
+
 ```vue
 <EcoLeaderRow :rank="1" top initials="MR" name="Meera Raghavan" hint="Grade 9-B · 98.4% attendance" />
 <EcoLeaderRow :rank="2" initials="KS" name="Kabir Sharma" hint="Grade 9-A · 97.9%" />
 <EcoLeaderRow :rank="3" initials="AI" name="Ananya Iyer" hint="Grade 10-C · 97.1%" />
 ```
 
+React:
+
+```tsx
+<EcoLeaderRow rank={1} top initials="MR" name="Meera Raghavan" hint="Grade 9-B · 98.4% attendance" />
+<EcoLeaderRow rank={2} initials="KS" name="Kabir Sharma" hint="Grade 9-A · 97.9%" />
+<EcoLeaderRow rank={3} initials="AI" name="Ananya Iyer" hint="Grade 10-C · 97.1%" />
+```
+
 ### Unranked, with a state badge
+
+Vue:
 
 ```vue
 <EcoLeaderRow initials="NS" name="Nilesh Shah" hint="Aarav · absent · SMS + app" :status="{ label: 'Queued', tone: 'accent' }" />
@@ -24,9 +36,19 @@ Only the leader’s numeral is coloured: a whole highlighted row in a list of te
 <EcoLeaderRow initials="DM" name="Deepa Menon" hint="Rohan · absent · SMS" :status="{ label: 'No number', tone: 'warning' }" />
 ```
 
+React:
+
+```tsx
+<EcoLeaderRow initials="NS" name="Nilesh Shah" hint="Aarav · absent · SMS + app" status={{ label: "Queued", tone: "accent" }} />
+<EcoLeaderRow initials="FQ" name="Farah Qureshi" hint="Zoya · late · app only" status={{ label: "Delivered", tone: "success" }} />
+<EcoLeaderRow initials="DM" name="Deepa Menon" hint="Rohan · absent · SMS" status={{ label: "No number", tone: "warning" }} />
+```
+
 ### As a list of choices
 
 Click a row: the selected one takes --brand-violet-tint, the system’s selection fill.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -41,6 +63,17 @@ const section = ref("9B");
 <EcoLeaderRow selectable :selected="section === '9C'" initials="GR" name="Grade 9 · section C"
   hint="41 students · P. Nair" @click="section = '9C'" />
 </template>
+```
+
+React:
+
+```tsx
+const [section, setSection] = useState("9B");
+
+<EcoLeaderRow selectable selected={section === "9B"} initials="GR" name="Grade 9 · section B"
+  hint="42 students · R. Menon" onClick={() => setSection("9B")} />
+<EcoLeaderRow selectable selected={section === "9C"} initials="GR" name="Grade 9 · section C"
+  hint="41 students · P. Nair" onClick={() => setSection("9C")} />
 ```
 
 ## EcoLeaderRow
@@ -95,7 +128,7 @@ LeaderRow — the compact row a rail is made of: position, avatar, a name with o
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The compact row a rail is made of: position, avatar, a name with one line of why it is here, and its state.
 

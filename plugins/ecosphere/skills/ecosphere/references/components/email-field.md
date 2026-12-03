@@ -10,6 +10,8 @@ An email field with the mail glyph and its validation states.
 
 Type an address and leave the field: it validates on blur.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -24,7 +26,19 @@ const valid = ref<boolean | null>(null);
 </template>
 ```
 
+React:
+
+```tsx
+const [work, setWork] = useState("");
+const [valid, setValid] = useState<boolean | null>(null);
+
+<EcoEmailField value={work} onChange={setWork} label="Email" required placeholder="you@company.com"
+  onValidate={setValid} first />
+```
+
 ### Filled
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -38,9 +52,19 @@ const filled = ref("kiara.casmer@northwind.example");
 </template>
 ```
 
+React:
+
+```tsx
+const [filled, setFilled] = useState("kiara.casmer@northwind.example");
+
+<EcoEmailField value={filled} onChange={setFilled} label="Email" hint="The address every notification goes to." first />
+```
+
 ### Bounced
 
 Focus the field and leave it to see the error; fix the domain to clear it.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -55,12 +79,30 @@ const bounced = ref("h.cole@example");
 </template>
 ```
 
+React:
+
+```tsx
+const [bounced, setBounced] = useState("h.cole@example");
+
+<EcoEmailField value={bounced} onChange={setBounced} label="Email" first />
+{/* validates on blur: "That address is missing a domain, like .com." */}
+```
+
 ### Read-only
 
 A blocked control is always paired with the reason.
 
+Vue:
+
 ```vue
 <EcoEmailField model-value="kiara.casmer@northwind.example" label="Sign-in email"
+  disabled hint="Ask an owner to change the sign-in address." first />
+```
+
+React:
+
+```tsx
+<EcoEmailField value="kiara.casmer@northwind.example" label="Sign-in email"
   disabled hint="Ask an owner to change the sign-in address." first />
 ```
 
@@ -119,7 +161,7 @@ EmailField — the mail glyph inside the box (`ifield`) and `type="email"` for t
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 An email field: the `ifield` wrapper puts a mail glyph inside the box, and `type="email"` brings the right keyboard.
 

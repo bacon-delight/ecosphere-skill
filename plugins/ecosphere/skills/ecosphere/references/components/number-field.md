@@ -8,7 +8,9 @@ An editable figure in tabular figures, with optional steppers and a unit inside 
 
 ### Number
 
-A text input with inputmode=numeric, never type=number.
+A text input with inputmode=numeric (decimal for a fractional step), never type=number.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -22,7 +24,17 @@ const qty = ref<number | null>(12);
 </template>
 ```
 
+React:
+
+```tsx
+const [qty, setQty] = useState<number | null>(12);
+
+<EcoNumberField value={qty} onChange={setQty} label="Quantity" hint="Whole units only." first />
+```
+
 ### Stepper
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -36,9 +48,19 @@ const seats = ref<number | null>(8);
 </template>
 ```
 
+React:
+
+```tsx
+const [seats, setSeats] = useState<number | null>(8);
+
+<EcoNumberField value={seats} onChange={setSeats} label="Seats" stepper min={1} first />
+```
+
 ### With a unit
 
-Step down to 5 and the down button disables.
+Step down to 5 and the down button disables. Type 900 and leave the field: it becomes 300.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -53,9 +75,45 @@ const timeout = ref<number | null>(30);
 </template>
 ```
 
+React:
+
+```tsx
+const [timeout, setTimeout] = useState<number | null>(30);
+<EcoNumberField value={timeout} onChange={setTimeout} label="Timeout" stepper unit="sec"
+  min={5} max={300} step={5} hint="Between 5 and 300 seconds." first />
+```
+
+### Decimal
+
+A fractional step switches the touch keypad to inputmode=decimal, so the point can be typed.
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const mark = ref<number | null>(37.5);
+</script>
+
+<template>
+<EcoNumberField v-model="mark" label="Mark" unit="/ 50" :step="0.5"
+  :min="0" :max="50" hint="Half marks allowed." first />
+</template>
+```
+
+React:
+
+```tsx
+<EcoNumberField value={mark} onChange={setMark} label="Mark" unit="/ 50" step={0.5}
+  min={0} max={50} hint="Half marks allowed." first />
+```
+
 ### Out of range
 
 Step below 11 to clear the error.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -70,9 +128,18 @@ const retries = ref<number | null>(14);
 </template>
 ```
 
+React:
+
+```tsx
+const [retries, setRetries] = useState<number | null>(14);
+
+<EcoNumberField value={retries} onChange={setRetries} label="Retries" stepper min={0}
+  error={(retries ?? 0) > 10 ? "Ten retries is the most this plan allows." : undefined} first />
+```
+
 ## EcoNumberField
 
-NumberField — a figure you can edit (`input--num`, tabular figures), with optional steppers and a unit inside the box. A text input with `inputmode="numeric"`, never `type="number"`. Use the steppers only where a person nudges the value; they disable at the end of the range. Say the range in the hint so the limit is known before the field refuses it.
+NumberField — a figure you can edit (`input--num`, tabular figures), with optional steppers and a unit inside the box. A text input with `inputmode="numeric"` (`"decimal"` when `step` is fractional; pass `inputmode` to choose), never `type="number"`. While the box holds text that is not a number the model is `null` and the input is `aria-invalid`, so a form never saves a value the box does not show. Use the steppers only where a person nudges the value; they disable at the end of the range. A typed figure outside `min`/`max` is pulled back to the nearest bound when the field is left. Say the range in the hint so the limit is known before the field refuses it.
 
 **Vue** · `import { EcoNumberField } from "vue-ecosphere";`
 
@@ -93,7 +160,7 @@ NumberField — a figure you can edit (`input--num`, tabular figures), with opti
 | `placeholder` | `string` | — |  |
 | `min` | `number` | — |  |
 | `max` | `number` | — |  |
-| `step` | `number` | `1` | Stepper increment. |
+| `step` | `number` | `1` | Stepper increment. A fractional step brings up the decimal keypad (inputmode=decimal). |
 | `stepper` | `boolean` | `false` | Show the up/down `stepper__b` buttons. |
 | `unit` | `string` | — | Unit inside the box (`input__unit`), e.g. "sec". |
 | `increaseLabel` | `string` | `"Increase"` |  |
@@ -117,16 +184,16 @@ NumberField — a figure you can edit (`input--num`, tabular figures), with opti
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `placeholder` | `string` | — |  |
-| `min` | `number` | — | Bounds for stepping; a stepper disables at the end of its range. |
-| `max` | `number` | — | Bounds for stepping; a stepper disables at the end of its range. |
-| `step` | `number` | `1` | Stepper increment. |
+| `min` | `number` | — | Bounds. A stepper disables at the end of its range, and a typed figure outside them is pulled back to the nearest bound when the field is left. |
+| `max` | `number` | — | Bounds. A stepper disables at the end of its range, and a typed figure outside them is pulled back to the nearest bound when the field is left. |
+| `step` | `number` | `1` | Stepper increment. A fractional step brings up the decimal keypad (inputmode=decimal). |
 | `stepper` | `boolean` | `false` | Show the up/down `stepper__b` buttons. |
 | `unit` | `string` | — | Unit inside the box (`input__unit`), e.g. "sec". |
 | `increaseLabel` | `string` | `"Increase"` | Stepper button names. |
 | `decreaseLabel` | `string` | `"Decrease"` | Stepper button names. |
 | `value` | `number \| null` | `null` | The number, or `null` while empty (controlled; v-model). |
 | `defaultValue` | `number \| null` | — | Initial number when uncontrolled. |
-| `onChange` | `(value: number \| null) => void` | — | The number changed: `null` when the field is emptied; nothing while the text is not a number. |
+| `onChange` | `(value: number \| null) => void` | — | The number changed: `null` when the field is emptied or its text is not a number. |
 | `label` | `ReactNode` | — | Field label (`field__l`). Text, or a node (vue-ecosphere's `#label` slot). |
 | `required` | `boolean` | — | Adds the `req` mark after the label. |
 | `hint` | `string` | — | One line of help (`field__hint`): the format or the range. |
@@ -140,7 +207,7 @@ NumberField — a figure you can edit (`input--num`, tabular figures), with opti
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A figure you can edit: the `input--num` field, with optional steppers and a unit inside the box.
 

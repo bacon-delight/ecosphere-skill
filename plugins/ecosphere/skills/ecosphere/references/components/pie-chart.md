@@ -10,6 +10,8 @@ Part-to-whole at a glance: up to six slices, each a categorical slot, separated 
 
 Always ship the legend with values: a pie without numbers asks the reader to estimate angles.
 
+Vue:
+
 ```vue
 <EcoPieChart
   :data="[
@@ -25,9 +27,28 @@ Always ship the legend with values: a pie without numbers asks the reader to est
 />
 ```
 
+React:
+
+```tsx
+<EcoPieChart
+  data={[
+    { label: "Replied", value: 38 },
+    { label: "Awaiting review", value: 24 },
+    { label: "Closed", value: 19 },
+    { label: "Blocked", value: 12 },
+    { label: "Draft", value: 7 },
+  ]}
+  title="Requests by outcome"
+  subtitle="August, 100 requests"
+  ariaLabel="Share of requests by outcome"
+/>
+```
+
 ### Three slices
 
 Use it only when the question is “roughly how is this split” and the parts differ enough to see.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -41,6 +62,12 @@ const three = [
 <template>
 <EcoPieChart :data="three" :size="200" title="Three parts of a whole" />
 </template>
+```
+
+React:
+
+```tsx
+<EcoPieChart data={three} size={200} title="Three parts of a whole" />
 ```
 
 ## EcoPieChart
@@ -98,7 +125,7 @@ PieChart — part-to-whole at a glance: up to six slices, each a categorical slo
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Part-to-whole at a glance: up to six slices, each a categorical slot, separated by a 2px gap in the surface rather than a border.
 

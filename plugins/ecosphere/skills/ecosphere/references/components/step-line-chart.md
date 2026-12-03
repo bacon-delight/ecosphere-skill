@@ -10,6 +10,8 @@ A value that holds until it changes — a price, a rate, a tier — drawn step-a
 
 x is proportional to time, so a long gap between changes reads as a long flat. A fall puts its label below the marker.
 
+Vue:
+
 ```vue
 <EcoStepLineChart
   :points="[
@@ -29,9 +31,32 @@ x is proportional to time, so a long gap between changes reads as a long flat. A
 />
 ```
 
+React:
+
+```tsx
+<EcoStepLineChart
+  points={[
+    { date: "2021-03-01", value: 10.8 },
+    { date: "2022-01-01", value: 11.4 },
+    { date: "2023-04-01", value: 12.1 },
+    { date: "2023-11-01", value: 11.6 },
+    { date: "2024-07-01", value: 12.4 },
+    { date: "2025-02-01", value: 13.2 },
+    { date: "2026-01-01", value: 12.9 },
+  ]}
+  valueFormat={(v) => "$" + v.toFixed(2)}
+  unit="per unit"
+  axisLabel="USD per unit"
+  title="Price per unit"
+  subtitle="Every agreed change, placed by effective date"
+/>
+```
+
 ### By version
 
 When the dates cannot be trusted, space by version, title the axis “Version” and say so in the sub-title.
+
+Vue:
 
 ```vue
 <EcoStepLineChart
@@ -44,13 +69,35 @@ When the dates cannot be trusted, space by version, title the axis “Version”
 />
 ```
 
+React:
+
+```tsx
+<EcoStepLineChart
+  points={[8, 8.5, 8.25, 9.1, 9.6, 9.4].map((value) => ({ value }))}
+  valueFormat={(v) => "$" + v.toFixed(2)}
+  unit="per seat"
+  axisLabel="USD per seat"
+  title="Price per seat"
+  subtitle="By contract version, evenly spaced: the dates are not known"
+/>
+```
+
 ### One point, narrow and empty
 
 A single marker and its value with no line; at 360px the labels thin and the markers stay.
 
+Vue:
+
 ```vue
 <EcoStepLineChart :points="[{ date: '2026-01-01', value: 12.9 }]" … />
 <EcoStepLineChart :points="[]" empty-text="The line starts when the first price takes effect." />
+```
+
+React:
+
+```tsx
+<EcoStepLineChart points={[{ date: "2026-01-01", value: 12.9 }]} … />
+<EcoStepLineChart points={[]} emptyText="The line starts when the first price takes effect." />
 ```
 
 ## EcoStepLineChart
@@ -119,7 +166,7 @@ StepLineChart — a value that holds until it changes (a price, a rate, a tier),
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A value that holds until it changes — a price, a rate, a tier — drawn as a step-after line: flat while the value applies, a vertical step where it changed, and a hollow marker with its value at each change.
 

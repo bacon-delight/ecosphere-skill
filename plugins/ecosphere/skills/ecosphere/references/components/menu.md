@@ -10,6 +10,8 @@ A popup list anchored to the control that opened it: actions, a checklist, a sin
 
 Actions close the menu. Arrow keys, Home and End move between entries; Escape closes and returns focus.
 
+Vue:
+
 ```vue
 <EcoMenu v-model:open="open" :items="[
   { label: 'Profile', icon: 'user-3-line' },
@@ -32,9 +34,37 @@ Actions close the menu. Arrow keys, Home and End move between entries; Escape cl
 </EcoMenu>
 ```
 
+React:
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<EcoMenu open={open} onOpenChange={setOpen} items={[
+  { label: "Profile", icon: "user-3-line" },
+  { label: "Settings", icon: "settings-3-line" },
+  { label: "Members", icon: "team-line" },
+  { label: "Keyboard shortcuts", icon: "keyboard-line" },
+  { type: "separator" },
+  { label: "Sign out", icon: "logout-box-r-line" },
+]} align="right" onSelect={(item) => …}
+  renderTrigger={({ attrs }) => (
+    <button className="avatar avatar--sm" type="button" aria-label="Account, Alex Jordan" {...attrs}>AJ</button>
+  )}
+  head={<div className="menu__who">…Alex Jordan · alex.jordan@example.com…</div>}
+  renderFoot={() => (
+    <>
+      <span className="menu__who-h">Northwind workspace</span>
+      <button className="link link--ul" type="button">Switch</button>
+    </>
+  )}
+/>
+```
+
 ### Filter menu
 
 A checklist toggles without closing, so several entries change in one visit.
+
+Vue:
 
 ```vue
 <EcoMenu v-model:open="open" v-model:checked="checked" wide label="Filter requests" :items="[
@@ -46,9 +76,23 @@ A checklist toggles without closing, so several entries change in one visit.
 </EcoMenu>
 ```
 
+React:
+
+```tsx
+<EcoMenu open={open} onOpenChange={setOpen} checked={checked} onCheckedChange={setChecked} wide label="Filter requests" items={[
+  { type: "checkbox", label: "Starred", value: "starred" },
+  { type: "checkbox", label: "Awaiting review", value: "awaiting" },
+  …
+]}
+  renderTrigger={({ attrs }) => <EcoButton icon="filter-3-line" {...attrs}>Filter</EcoButton>}
+/>
+```
+
 ### Range menu
 
 A single choice marks the current value with a tick and closes on choosing.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -68,9 +112,23 @@ const range = ref<string | number | undefined>("week");
 </template>
 ```
 
+React:
+
+```tsx
+<EcoMenu open={open} onOpenChange={setOpen} selected={range} onSelectedChange={setRange} items={[
+  { type: "radio", label: "Week", value: "week" },
+  { type: "radio", label: "Month", value: "month" },
+  { type: "radio", label: "All time", value: "all" },
+]}
+  renderTrigger={({ attrs }) => <EcoButton size="sm" iconEnd="arrow-down-s-line" {...attrs}>Week</EcoButton>}
+/>
+```
+
 ### Long checklist, fixed footer
 
 A table's column chooser: the entries scroll, and Compact rows stays in reach underneath.
+
+Vue:
 
 ```vue
 <EcoMenu v-model:open="open" v-model:checked="columns" scroll head="Columns" :items="columnItems">
@@ -79,6 +137,17 @@ A table's column chooser: the entries scroll, and Compact rows stays in reach un
     <!-- a setting that stays in reach while the list scrolls -->
   </template>
 </EcoMenu>
+```
+
+React:
+
+```tsx
+<EcoMenu open={open} onOpenChange={setOpen} checked={columns} onCheckedChange={setColumns} scroll head="Columns" items={columnItems}
+  renderTrigger={({ attrs }) => …}
+  renderFoot={() => (
+    <>{/* a setting that stays in reach while the list scrolls */}</>
+  )}
+/>
 ```
 
 ## EcoMenu
@@ -157,7 +226,7 @@ Menu — a popup list anchored to the control that opened it: actions, a checkli
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A popup list anchored to the control that opened it: actions, a checklist, a single choice with a tick, or a long checklist that scrolls under a fixed footer.
 

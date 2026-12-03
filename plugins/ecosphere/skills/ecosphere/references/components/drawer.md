@@ -10,6 +10,8 @@ A right-side panel for a queue or a record you read beside the list rather than 
 
 Open the drawer, dismiss a few rows, close it with Escape.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -37,9 +39,34 @@ const open = ref(false);
 </template>
 ```
 
+React:
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<EcoButton variant="primary" onClick={() => setOpen(true)}>Reminders due</EcoButton>
+
+<EcoDrawer open={open} onOpenChange={setOpen} title="Reminders due" note="6 people">
+  <article className="taskrow">
+    <span className="avatar" aria-hidden="true">AW</span>
+    <div className="taskrow__b">
+      <div className="taskrow__top"><span className="taskrow__t">Adam Woods</span><span className="taskrow__s">api.internal expires in 6 days</span></div>
+      <p className="taskrow__p">Auto-renewal is off for this domain, so it needs a manual rotation before the expiry date.</p>
+      <p className="taskrow__meta">Last updated <b>Jul 24</b></p>
+    </div>
+    <div className="taskrow__act">
+      <EcoButton variant="primary" size="sm">Review now</EcoButton>
+      …
+    </div>
+  </article>
+</EcoDrawer>
+```
+
 ### Width
 
 A form has a natural width: set width (px or a CSS length) instead of leaving it at the default. Narrow the window below 1024px and the drawer spans the screen again.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -58,6 +85,17 @@ const phone = ref("+44 20 7946 0958");
   </div>
 </EcoDrawer>
 </template>
+```
+
+React:
+
+```tsx
+<EcoDrawer open={narrow} onOpenChange={setNarrow} title="Edit guardian" width={520}>
+  <div style={{ padding: "8px 10px" }}>
+    <EcoTextField value={guardian} onChange={setGuardian} label="Name" first />
+    <EcoTextField value={phone} onChange={setPhone} label="Phone" type="tel" />
+  </div>
+</EcoDrawer>
 ```
 
 ## EcoDrawer

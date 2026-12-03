@@ -10,6 +10,8 @@ A pie with its middle given back: the same part-to-whole reading, plus room for 
 
 The centre figure takes --font-num like every other number, and it is never a decoration.
 
+Vue:
+
 ```vue
 <EcoDonutChart
   :data="[
@@ -25,9 +27,28 @@ The centre figure takes --font-num like every other number, and it is never a de
 />
 ```
 
+React:
+
+```tsx
+<EcoDonutChart
+  data={[
+    { label: "Replied", value: 38 },
+    { label: "Awaiting review", value: 24 },
+    { label: "Closed", value: 19 },
+    { label: "Blocked", value: 12 },
+    { label: "Draft", value: 7 },
+  ]}
+  centerLabel="Requests"
+  title="Requests by outcome"
+  subtitle="August"
+/>
+```
+
 ### One ratio
 
 Pick the donut over a meter when the remainder matters as much as the used part; the remainder takes s-rest.
+
+Vue:
 
 ```vue
 <EcoDonutChart
@@ -36,6 +57,20 @@ Pick the donut over a meter when the remainder matters as much as the used part;
   center-label="of 500"
   legend-value="value"
   :size="200"
+  title="Plan usage"
+  subtitle="Resets on the 1st"
+/>
+```
+
+React:
+
+```tsx
+<EcoDonutChart
+  data={[{ label: "Used", value: 360 }, { label: "Remaining", value: 140, slot: "rest" }]}
+  total="72%"
+  centerLabel="of 500"
+  legendValue="value"
+  size={200}
   title="Plan usage"
   subtitle="Resets on the 1st"
 />
@@ -100,7 +135,7 @@ DonutChart — a pie with its middle given back: the same part-to-whole reading 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A pie with its middle given back: the same part-to-whole reading, plus room for the total the slices add up to.
 

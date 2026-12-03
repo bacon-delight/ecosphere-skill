@@ -10,6 +10,8 @@ One chip per filterable column, each opening its own menu: a checklist of option
 
 Open a chip: Status and Destination apply as each box is ticked; Owner has more than ten options, so it searches; Seats and Age take a range (try a minimum above the maximum); Reference takes one exact value.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 const filters: EcoFilter[] = [
@@ -26,9 +28,27 @@ const values = ref({ status: ["Pending", "Blocked", "In review", "Approved"], se
 <EcoFilterChips v-model="values" :filters="filters" label="Filter requests" />
 ```
 
+React:
+
+```tsx
+const filters: EcoFilter[] = [
+  { key: "status", label: "Status", options: [{ label: "Pending", value: "Pending" }, …] },
+  { key: "destination", label: "Destination", options: […], noun: "destinations" },
+  { key: "seats", label: "Seats", kind: "range" },
+  { key: "owner", label: "Owner", options: owners, noun: "owners" },  // > 10 → search
+  { key: "reference", label: "Reference", kind: "exact", hint: "Enter one exact value. Case and spaces count." },
+  { key: "age", label: "Age (days)", kind: "range" },
+];
+const [values, setValues] = useState<EcoFilterValues>({ status: ["Pending", "Blocked", "In review", "Approved"], seats: { min: 10, max: 50 } });
+
+<EcoFilterChips value={values} onChange={setValues} filters={filters} label="Filter requests" />
+```
+
 ### Multi-select with Apply
 
 Add Apply only where each change costs a slow reload, and keep Clear all beside it.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -64,6 +84,19 @@ const values = ref<EcoFilterValues>({
   { key: 'owner', label: 'Owner', options: owners, noun: 'owners' },
 ]" />
 </template>
+```
+
+React:
+
+```tsx
+<EcoFilterChips
+  value={values}
+  onChange={setValues}
+  filters={[
+    { key: "status", label: "Status", apply: true, options: [...] },
+    { key: "owner", label: "Owner", options: owners, noun: "owners" },
+  ]}
+/>
 ```
 
 ## EcoFilterChips
@@ -106,7 +139,7 @@ FilterChips — one chip per filterable column, each opening its own menu: a che
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 One chip per filterable column, each opening its own menu: a checklist of options, a minimum and maximum, or one exact value.
 

@@ -21,9 +21,18 @@ Extra small, small, default and large.
 
 Word initials, not the first two letters: Alex Jordan is AJ, Analytics warehouse AW. A decorative avatar beside a name already on screen is aria-hidden; one that is itself a control needs a label.
 
+Vue:
+
 ```vue
 <EcoAvatar name="Alex Jordan" />          <!-- AJ -->
 <EcoAvatar name="Analytics warehouse" />  <!-- AW -->
+```
+
+React:
+
+```tsx
+<EcoAvatar name="Alex Jordan" />          {/* AJ */}
+<EcoAvatar name="Analytics warehouse" />  {/* AW */}
 ```
 
 ## EcoAvatar

@@ -10,6 +10,8 @@ The ordered steps of a long-running job, each with a state marker and badge; onl
 
 The live block stays in the DOM and changes its text, so screen readers announce it. The bar is drawn only from a real count.
 
+Vue:
+
 ```vue
 <EcoProgressSteps
   label="Catalogue import progress"
@@ -28,7 +30,29 @@ The live block stays in the DOM and changes its text, so screen readers announce
 />
 ```
 
+React:
+
+```tsx
+<EcoProgressSteps
+  label="Catalogue import progress"
+  current={2}
+  steps={[
+    { title: "Upload the file" },
+    { title: "Read the pages" },
+    { title: "Extract prices",
+      description: "Find each product's price, unit and pack size, with the wording it came from.",
+      count: "312 of 480 rows read", done: 312, total: 480,
+      details: ["120 restored from saved progress", "Working on: pages 19–24"] },
+    { title: "Review changes" },
+    { title: "Publish the price list" },
+  ]}
+  foot="Counts describe the current step. Earlier steps are inferred from the recorded stage, and no finish time is estimated."
+/>
+```
+
 ### Stopped at a step
+
+Vue:
 
 ```html
 <!-- Stopped, waiting to retry and last reported are still the current step -->
@@ -36,6 +60,16 @@ The live block stays in the DOM and changes its text, so screen readers announce
   details: ['Page 21 could not be read. The rows read so far are saved.'] }
 { title: 'Extract prices', state: 'retry', … }   // with note="Waiting to retry from the last recorded step…"
 { title: 'Extract prices', state: 'stale', … }
+```
+
+React:
+
+```tsx
+// Stopped, waiting to retry and last reported are still the current step
+{ title: "Extract prices", state: "error", count: "312 of 480 rows read", done: 312, total: 480,
+  details: ["Page 21 could not be read. The rows read so far are saved."] }
+{ title: "Extract prices", state: "retry", … }   // with note="Waiting to retry from the last recorded step…"
+{ title: "Extract prices", state: "stale", … }
 ```
 
 ### Waiting to retry
@@ -46,8 +80,17 @@ The live block stays in the DOM and changes its text, so screen readers announce
 
 Every step is upcoming and none carries aria-current.
 
+Vue:
+
 ```vue
 <EcoProgressSteps :steps="steps" note-icon="hourglass-line"
+  note="Waiting for a worker to start. Nothing has been read yet." />
+```
+
+React:
+
+```tsx
+<EcoProgressSteps steps={steps} noteIcon="hourglass-line"
   note="Waiting for a worker to start. Nothing has been read yet." />
 ```
 
@@ -57,21 +100,35 @@ Every step is upcoming and none carries aria-current.
 
 ### Horizontal: a five-step form
 
-Complete steps link back to their own URL. Below 640px only the current title shows.
+Complete steps link back to their own URL (through the router with `to`). An optional step the form lets people skip ahead to is `reachable` and links while upcoming. Below 640px only the current title shows.
+
+Vue:
 
 ```vue
 <EcoProgressSteps horizontal label="New price list" :current="step" :steps="[
-  { title: 'Choose a supplier', href: '/price-lists/new/supplier' },
-  { title: 'Upload the catalogue', href: '/price-lists/new/upload' },
-  { title: 'Map the columns' },
-  { title: 'Check prices' },
+  { title: 'Choose a supplier', to: { name: 'price-list-supplier' } },
+  { title: 'Upload the catalogue', to: { name: 'price-list-upload' } },
+  { title: 'Map the columns', to: { name: 'price-list-columns' } },
+  { title: 'Check prices', to: { name: 'price-list-check' }, reachable: true },
   { title: 'Publish' },
 ]" />
 ```
 
+React:
+
+```tsx
+<EcoProgressSteps horizontal label="New price list" as={Link} current={step} steps={[
+  { title: "Choose a supplier", to: "/price-lists/new/supplier" },
+  { title: "Upload the catalogue", to: "/price-lists/new/upload" },
+  { title: "Map the columns", to: "/price-lists/new/columns" },
+  { title: "Check prices", to: "/price-lists/new/check", reachable: true },
+  { title: "Publish" },
+]} />
+```
+
 ## EcoProgressSteps
 
-ProgressSteps — the ordered steps of a long-running job, each with a state marker and badge; only the current step carries its description and live counts. `horizontal` lays the list out as a compact numbered row for a multi-step form. It does not poll or infer anything: derive each state from what the job recorded, and never show a percentage it did not measure. Replaces the old Stepper.
+ProgressSteps — the ordered steps of a long-running job, each with a state marker and badge; only the current step carries its description and live counts. `horizontal` lays the list out as a compact numbered row for a multi-step form. It does not poll or infer anything: derive each state from what the job recorded, and never show a percentage it did not measure. Replaces the old Stepper. In the horizontal row, a complete step with `href` or `to` links back to its page, and so does an upcoming step marked `reachable`; `to` routes through vue-router's RouterLink when the app has it installed.
 
 **Vue** · `import { EcoProgressSteps } from "vue-ecosphere";`
 
@@ -79,7 +136,7 @@ ProgressSteps — the ordered steps of a long-running job, each with a state mar
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `steps` (required) | `EcoStep[]` | — | { title, state?, description?, count?, done?, total?, details?, badge?, href? }. Only the current step shows description, count, bar and details. |
+| `steps` (required) | `EcoStep[]` | — | { title, state?, description?, count?, done?, total?, details?, badge?, href?, to?, reachable? }. Only the current step shows description, count, bar and details. |
 | `current` | `number` | `-1` | Index of the current step. Omit (or -1) when nothing has started: every step is upcoming. |
 | `label` | `string` | — | Accessible name of the list ("Catalogue import progress"). |
 | `horizontal` | `boolean` | `false` | Horizontal numbered row for a form (`steps--h`, wrapped in `nav`). |
@@ -98,19 +155,20 @@ ProgressSteps — the ordered steps of a long-running job, each with a state mar
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `steps` (required) | `EcoStep[]` | — | { title, state?, description?, count?, done?, total?, details?, badge?, href? }. Only the current step shows description, count, bar and details. |
+| `steps` (required) | `EcoStep[]` | — | { title, state?, description?, count?, done?, total?, details?, badge?, href?, to?, reachable? }. Only the current step shows description, count, bar and details. |
 | `current` | `number` | `-1` | Index of the current step. Omit (or -1) when nothing has started: every step is upcoming. |
 | `label` | `string` | — | Accessible name of the list ("Catalogue import progress"). |
 | `horizontal` | `boolean` | `false` | Horizontal numbered row for a form (`steps--h`, wrapped in `nav`). |
 | `note` | `ReactNode` | `— / "information-line"` | Explanation above the list (`steps__note`) when the markers cannot say it: text or a node. |
 | `noteIcon` | `string` | `"information-line"` | Explanation above the list when the markers cannot say it (#note slot). |
 | `foot` | `ReactNode` | — | Footnote under the list (`steps__foot`): text or a node. |
+| `as` | `ElementType` | — | Horizontal only: the link component for steps with a `to` (react-router's `Link`); such a step renders it with its `to`. Without `as`, a string `to` becomes the anchor's `href`. |
 
 `className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The ordered steps of a long-running job, each with a state marker and a state badge, where only the current step carries its description and live counts; `steps--h` lays the same list out as a compact numbered row for a multi-step form.
 

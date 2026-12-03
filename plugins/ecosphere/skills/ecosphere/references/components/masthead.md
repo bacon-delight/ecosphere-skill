@@ -10,6 +10,8 @@ The institution's name where a topbar would be, tall at rest and tightening into
 
 Scroll the pane. Over the first 96px the eyebrow collapses, the padding closes and the name drops to 16px. Page titles and actions belong in a PageHeader below it, inside the scroll.
 
+Vue:
+
 ```vue
 <!-- At the top of a page that scrolls the document: the stylesheet's scroll timeline does it all -->
 <EcoMasthead eyebrow="Academic year 2026–27 · term 2" title="Ridgeview Public School" />
@@ -21,12 +23,38 @@ Scroll the pane. Over the first 96px the eyebrow collapses, the padding closes a
 </div>
 ```
 
+React:
+
+```tsx
+{/* At the top of a page that scrolls the document: the stylesheet's scroll timeline does it all */}
+<EcoMasthead eyebrow="Academic year 2026–27 · term 2" title="Ridgeview Public School" />
+
+{/* Inside a scrolling pane: point it at the scroller, kept in state so the masthead sees it */}
+const [pane, setPane] = useState<HTMLDivElement | null>(null);
+
+<div ref={setPane} style={{ height: 320, overflow: "auto" }}>
+  <EcoMasthead scroller={pane} eyebrow="Academic year 2026–27 · term 2" title="Ridgeview Public School" />
+  …
+</div>
+```
+
 ### States
 
 At rest; the same header after 96px; a name longer than the header.
 
+Vue:
+
 ```vue
 <!-- rest and tight pin a state, so a static preview does not follow the page scroll -->
+<EcoMasthead rest eyebrow="Academic year 2026–27 · term 2" title="Ridgeview Public School" />
+<EcoMasthead tight title="Ridgeview Public School" />
+<EcoMasthead rest eyebrow="Academic year 2026–27 · term 2" title="Sri Ramakrishna Vidyamandir Senior Secondary" />
+```
+
+React:
+
+```tsx
+{/* rest and tight pin a state, so a static preview does not follow the page scroll */}
 <EcoMasthead rest eyebrow="Academic year 2026–27 · term 2" title="Ridgeview Public School" />
 <EcoMasthead tight title="Ridgeview Public School" />
 <EcoMasthead rest eyebrow="Academic year 2026–27 · term 2" title="Sri Ramakrishna Vidyamandir Senior Secondary" />
@@ -74,7 +102,7 @@ Masthead — the institution's name where a topbar would be: tall at rest, tight
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The institution's name where a topbar would be, tall at rest and tightening into a navbar as the page scrolls.
 

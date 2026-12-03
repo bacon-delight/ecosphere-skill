@@ -10,6 +10,8 @@ Match score pill on the six-step scale, sc1 (best) to sc6.
 
 The step is yours to choose from the figure; the colour never travels without it.
 
+Vue:
+
 ```vue
 <EcoScore :level="1" :value="95" />
 <EcoScore :level="2" :value="92" />
@@ -17,6 +19,17 @@ The step is yours to choose from the figure; the colour never travels without it
 <EcoScore :level="4" :value="72" />
 <EcoScore :level="5" :value="61" />
 <EcoScore :level="6" :value="48" />
+```
+
+React:
+
+```tsx
+<EcoScore level={1} value={95} />
+<EcoScore level={2} value={92} />
+<EcoScore level={3} value={89} />
+<EcoScore level={4} value={72} />
+<EcoScore level={5} value={61} />
+<EcoScore level={6} value={48} />
 ```
 
 ## EcoScore

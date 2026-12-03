@@ -10,6 +10,8 @@ The base table: a header, hairline-separated rows, figure columns, sorting, sele
 
 Keep the identifying column first with a subtitle; put figures in a numeric column. Never stripe.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 type Tone = "success" | "warning" | "danger" | "accent" | "neutral";
@@ -56,9 +58,36 @@ const requests: Req[] = [
 </template>
 ```
 
+React:
+
+```tsx
+<EcoTable
+  columns={[
+    { key: "request", label: "Request" },
+    { key: "owner", label: "Owner" },
+    { key: "status", label: "Status" },
+    { key: "age", label: "Age", numeric: true, format: (v) => v + "d" },
+  ]}
+  rows={requests}
+  renderCell={{
+    request: ({ row }) => (
+      <><span className="table__t">{row.request}</span><span className="table__s">{row.sub}</span></>
+    ),
+    owner: ({ row }) => (
+      <span className="table__cell"><span className="avatar avatar--xs" aria-hidden="true">{row.initials}</span>{row.owner}</span>
+    ),
+    status: ({ row }) => (
+      <span className={"badge badge--" + row.tone}><span className="badge__dot" aria-hidden="true"></span>{row.status}</span>
+    ),
+  }}
+/>
+```
+
 ### Compact
 
 For dense review work, offered as the reader’s choice.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -100,9 +129,17 @@ const columns: EcoTableColumn[] = [
 </template>
 ```
 
+React:
+
+```tsx
+<EcoTable compact columns={columns} rows={requests} renderCell={…} />
+```
+
 ### Sortable
 
 Click a header: ascending, descending, then off. Only the sorted column shows its arrow.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -145,9 +182,30 @@ const sort = ref<EcoTableSort | null>({ key: "age", dir: "desc" });
 </template>
 ```
 
+React:
+
+```tsx
+// sortable: true on a column; the table sorts its rows unless manualSort is set
+const [sort, setSort] = useState<EcoTableSort | null>(null);
+
+<EcoTable
+  sort={sort}
+  onSortChange={setSort}
+  columns={[
+    { key: "request", label: "Request", sortable: true },
+    { key: "owner", label: "Owner", sortable: true },
+    { key: "status", label: "Status" },
+    { key: "age", label: "Age", numeric: true, sortable: true, format: (v) => v + "d" },
+  ]}
+  rows={requests}
+/>
+```
+
 ### Selectable
 
 Check rows, or the header to select the page. With some rows checked the header box is indeterminate.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -192,9 +250,20 @@ const selected = ref<EcoRowKey[]>(["r1", "r3"]);
 </template>
 ```
 
+React:
+
+```tsx
+const [selected, setSelected] = useState<EcoRowKey[]>(["r1", "r3"]);
+
+<EcoTable selectable selected={selected} onSelectedChange={setSelected} columns={columns} rows={requests} />
+// selected: ["r1", "r3"] — the header checkbox goes indeterminate for a partial page
+```
+
 ### Sticky header
 
 Whenever the body scrolls, keep the header: a header that scrolls away turns every figure into a guess.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -238,9 +307,17 @@ const many = [...requests, extra, ...requests.map((r) => ({ ...r, id: `${r.id}b`
 </template>
 ```
 
+React:
+
+```tsx
+<EcoTable sticky style={{ maxHeight: 260 }} columns={columns} rows={many} />
+```
+
 ### Frozen first and last columns
 
 A wide table scrolls sideways with the row’s name frozen at the left and its actions at the right. Never pin a middle column.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -286,9 +363,37 @@ const requests: Req[] = [
 </template>
 ```
 
+React:
+
+```tsx
+<EcoTable
+  pinFirst
+  pinLast
+  rowHeader
+  columns={[
+    { key: "request", label: "Request" },
+    { key: "owner", label: "Owner" }, { key: "team", label: "Team" }, { key: "status", label: "Status" },
+    { key: "age", label: "Age", numeric: true }, { key: "seats", label: "Seats", numeric: true },
+    { key: "update", label: "Last update" }, { key: "region", label: "Region" },
+    { key: "actions", label: "Actions", action: true },
+  ]}
+  rows={requests}
+  renderCell={{
+    actions: ({ row }) => (
+      <span className="table__act">
+        <button className="iconbtn iconbtn--sm" type="button" aria-label={"Open " + row.request}><i className="ri-arrow-right-up-line" aria-hidden="true"></i></button>
+        <button className="iconbtn iconbtn--sm" type="button" aria-label={"More actions for " + row.request} aria-haspopup="menu" aria-expanded="false"><i className="ri-more-2-fill" aria-hidden="true"></i></button>
+      </span>
+    ),
+  }}
+/>
+```
+
 ### Empty
 
 With no rows, the #empty slot fills a full-width row. Say what will fill it.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -308,6 +413,16 @@ const columns: EcoTableColumn[] = [
   <template #empty><p class="caption">No requests yet. New requests appear here as soon as someone files one.</p></template>
 </EcoTable>
 </template>
+```
+
+React:
+
+```tsx
+<EcoTable
+  columns={columns}
+  rows={[]}
+  empty={<p className="caption">No requests yet. New requests appear here as soon as someone files one.</p>}
+/>
 ```
 
 ## EcoTable
@@ -411,7 +526,7 @@ Table — the base table: a header, hairline-separated rows, figure columns and 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The base table: a header, hairline-separated rows, a figure column and an optional compact density.
 

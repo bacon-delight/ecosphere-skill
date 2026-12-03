@@ -10,12 +10,25 @@ An inline notice with an icon, a body and one action, in four tones.
 
 The icon sits with the first line; the action centres itself. Vertical spacing is the parent's job.
 
+Vue:
+
 ```vue
 <EcoNotice
   title="You have used all 20 requests on your plan today."
   text="Your limit resets at 9:00 AM. Everything already submitted is unaffected, and nothing unsaved is lost."
   action="See plans"
   @action="openPlans"
+/>
+```
+
+React:
+
+```tsx
+<EcoNotice
+  title="You have used all 20 requests on your plan today."
+  text="Your limit resets at 9:00 AM. Everything already submitted is unaffected, and nothing unsaved is lost."
+  action="See plans"
+  onAction={openPlans}
 />
 ```
 
@@ -34,6 +47,8 @@ info for neutral news, success for something done, warning (the default) for a l
 
 The × only emits dismiss: remove the notice with v-if, and remember the choice if it should stay gone.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -51,6 +66,22 @@ const showImport = ref(true);
   @dismiss="showImport = false"
 />
 </template>
+```
+
+React:
+
+```tsx
+const [showImport, setShowImport] = useState(true);
+
+{showImport && (
+  <EcoNotice
+    tone="success"
+    title="Imported 120 students."
+    text="They can sign in once their guardians accept the invite."
+    dismissible
+    onDismiss={() => setShowImport(false)}
+  />
+)}
 ```
 
 ## EcoNotice

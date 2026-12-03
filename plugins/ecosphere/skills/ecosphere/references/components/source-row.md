@@ -10,11 +10,22 @@ A document the system has ingested: a spine, the title, its extent, and whether 
 
 A stack of spines reads as a shelf: how much a generated paper is actually drawing on. For a general file row, use ListRow.
 
+Vue:
+
 ```vue
 <EcoSourceRow title="NCERT Mathematics 9" extent="412 pages · chapters 1–12" :status="{ label: 'Indexed', tone: 'success' }" />
 <EcoSourceRow title="RD Sharma Mathematics 9" extent="688 pages · chapters 1–25" :status="{ label: 'Indexed', tone: 'success' }" />
 <EcoSourceRow title="School question bank 2024–26" extent="1,140 questions" :status="{ label: 'Indexing', tone: 'accent' }" />
 <EcoSourceRow title="Board paper archive" :status="{ label: 'Not uploaded', tone: 'warning' }" />
+```
+
+React:
+
+```tsx
+<EcoSourceRow title="NCERT Mathematics 9" extent="412 pages · chapters 1–12" status={{ label: "Indexed", tone: "success" }} />
+<EcoSourceRow title="RD Sharma Mathematics 9" extent="688 pages · chapters 1–25" status={{ label: "Indexed", tone: "success" }} />
+<EcoSourceRow title="School question bank 2024–26" extent="1,140 questions" status={{ label: "Indexing", tone: "accent" }} />
+<EcoSourceRow title="Board paper archive" status={{ label: "Not uploaded", tone: "warning" }} />
 ```
 
 ## EcoSourceRow
@@ -54,7 +65,7 @@ SourceRow — a document the system has ingested: a spine, the title, its extent
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A document the system has ingested: a spine, the title, its extent, and whether it is indexed yet.
 

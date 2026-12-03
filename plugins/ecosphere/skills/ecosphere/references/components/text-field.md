@@ -10,6 +10,8 @@ Labelled inputs with required marks, one line of help, and the two-up field grid
 
 A label, a required mark and an example placeholder.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -23,7 +25,18 @@ const email = ref("");
 </template>
 ```
 
+React:
+
+```tsx
+const [email, setEmail] = useState("");
+
+<EcoTextField value={email} onChange={setEmail} label="Email" required type="email"
+  placeholder="john@example.com" autoComplete="off" first />
+```
+
 ### Filled
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -37,9 +50,19 @@ const name = ref("Kiara Casmer");
 </template>
 ```
 
+React:
+
+```tsx
+const [name, setName] = useState("Kiara Casmer");
+
+<EcoTextField value={name} onChange={setName} label="Name" first />
+```
+
 ### Grid
 
 fgrid puts two fields side by side.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -57,9 +80,23 @@ const company = ref("");
 </template>
 ```
 
+React:
+
+```tsx
+const [title, setTitle] = useState("");
+const [company, setCompany] = useState("");
+
+<EcoFieldGrid first>
+  <EcoTextField value={title} onChange={setTitle} label="Title" required placeholder="Engineer" />
+  <EcoTextField value={company} onChange={setCompany} label="Company" required placeholder="Northwind" />
+</EcoFieldGrid>
+```
+
 ### Hint and error
 
 One line of help. The error replaces the hint while the value is wrong — add a domain to see the hint come back.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -75,9 +112,21 @@ const handle = ref("h.cole@example");
 </template>
 ```
 
+React:
+
+```tsx
+const [handle, setHandle] = useState("h.cole@example");
+
+<EcoTextField value={handle} onChange={setHandle} label="Email" icon="mail-line"
+  hint="The address every notification goes to."
+  error={/@[^@\s]+\.[a-z]{2,}$/i.test(handle) ? undefined : "That address is missing a domain, like .com."} first />
+```
+
 ### Password with reveal
 
 The eye button swaps the input between password and text; the end of the box is its, so iconEnd is ignored.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -92,9 +141,20 @@ const password = ref("correct horse battery");
 </template>
 ```
 
+React:
+
+```tsx
+const [password, setPassword] = useState("");
+
+<EcoTextField value={password} onChange={setPassword} label="Password" type="password" reveal
+  autoComplete="current-password" first />
+```
+
 ### Your own control in a field
 
 EcoField wraps any control with the label and help line.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -108,6 +168,16 @@ const own = ref("Northwind");
   <input id="ws" v-model="own" class="input" />
 </EcoField>
 </template>
+```
+
+React:
+
+```tsx
+const [own, setOwn] = useState("Northwind");
+
+<EcoField label="Workspace" htmlFor="ws" hint="Shown in the sidebar." first>
+  <input id="ws" className="input" value={own} onChange={(e) => setOwn(e.target.value)} />
+</EcoField>
 ```
 
 ## EcoTextField

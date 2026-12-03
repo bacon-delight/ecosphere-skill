@@ -10,6 +10,8 @@ A disclosure button opening a menu, for a choice a native select cannot show.
 
 The count beside the name is the decision. Arrow keys move, Escape closes.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -26,9 +28,23 @@ const block = ref<string | null>("a");
 </template>
 ```
 
+React:
+
+```tsx
+const [block, setBlock] = useState<string | null>("a");
+
+<EcoSelectButton value={block} onChange={setBlock} label="Home room" options={[
+  { label: "Block A", value: "a", hint: "9 rooms, 4 unassigned" },
+  { label: "Block B", value: "b", hint: "12 rooms, all assigned" },
+  …
+]} first />
+```
+
 ### Beside a text input, in a two-column field grid
 
 It matches input exactly: no seam.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -51,7 +67,21 @@ const teacher = ref("Priya Nair");
 </template>
 ```
 
+React:
+
+```tsx
+const [grade, setGrade] = useState<number | null>(9);
+const [teacher, setTeacher] = useState("Priya Nair");
+
+<EcoFieldGrid first>
+  <EcoSelectButton value={grade} onChange={setGrade} label="Class" options={classes} first />
+  <EcoTextField value={teacher} onChange={setTeacher} label="Class teacher" first />
+</EcoFieldGrid>
+```
+
 ### Without a field
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -68,6 +98,14 @@ const lab = ref<string | null>("204");
 <template>
 <EcoSelectButton v-model="lab" :options="labs" aria-label="Lab" />
 </template>
+```
+
+React:
+
+```tsx
+const [lab, setLab] = useState<string | null>("204");
+
+<EcoSelectButton value={lab} onChange={setLab} options={labs} aria-label="Lab" />
 ```
 
 ## EcoSelectButton
@@ -137,7 +175,7 @@ SelectButton — a disclosure button opening a `Menu`, for a choice a native sel
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A disclosure button that opens a `Menu`, for a choice a native `<select>` cannot show.
 

@@ -10,6 +10,8 @@ A date field and the month grid that opens from it.
 
 Click the field or press ArrowDown to open the calendar; pick a day and Apply. Typing a date works too.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -22,7 +24,17 @@ const start = ref("2026-08-08");
 </template>
 ```
 
+React:
+
+```tsx
+const [start, setStart] = useState("2026-08-08");
+
+<EcoDatePicker value={start} onChange={setStart} label="Start date" hint="DD/MM/YYYY" first />
+```
+
 ### Empty
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -36,9 +48,19 @@ const due = ref("");
 </template>
 ```
 
+React:
+
+```tsx
+const [due, setDue] = useState("");
+
+<EcoDatePicker value={due} onChange={setDue} label="Due date" placeholder="DD/MM/YYYY" first />
+```
+
 ### Range
 
 Each end bounds the other with min and max.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -54,6 +76,18 @@ const to = ref("2026-08-31");
   <EcoDatePicker v-model="to" label="To" :min="from" />
 </EcoFieldGrid>
 </template>
+```
+
+React:
+
+```tsx
+const [from, setFrom] = useState("2026-08-01");
+const [to, setTo] = useState("2026-08-31");
+
+<EcoFieldGrid first>
+  <EcoDatePicker value={from} onChange={setFrom} label="From" max={to} />
+  <EcoDatePicker value={to} onChange={setTo} label="To" min={from} />
+</EcoFieldGrid>
 ```
 
 ## EcoDatePicker
@@ -129,7 +163,7 @@ DatePicker — a date field with a calendar glyph, and the `cal` month grid that
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A date field with a calendar glyph, and the `cal` month grid that opens from it in the popover layer.
 

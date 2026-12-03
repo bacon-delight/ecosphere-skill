@@ -8,6 +8,8 @@ Two thin rows that carry an audit trail: step for what was satisfied, bp for how
 
 ### A mark scheme, one step per criterion
 
+Vue:
+
 ```vue
 <EcoChecklist :steps="[
   { label: 'Moment of inertia stated correctly · ½MR²', score: '1 / 1' },
@@ -17,9 +19,24 @@ Two thin rows that carry an audit trail: step for what was satisfied, bp for how
 ]" />
 ```
 
+React:
+
+```tsx
+<EcoChecklist
+  steps={[
+    { label: "Moment of inertia stated correctly · ½MR²", score: "1 / 1" },
+    { label: "Rolling condition applied · a = Rα", score: "1 / 1" },
+    { label: "Friction force derived from torque balance", met: false, score: "0 / 2" },
+    { label: "Numerical answer with units", score: "1 / 1" },
+  ]}
+/>
+```
+
 ### A readiness check
 
 One step per prerequisite: the same question — what did and did not pass.
+
+Vue:
 
 ```vue
 <EcoChecklist :steps="[
@@ -30,7 +47,22 @@ One step per prerequisite: the same question — what did and did not pass.
 ]" />
 ```
 
+React:
+
+```tsx
+<EcoChecklist
+  steps={[
+    { label: "Class teacher assigned" },
+    { label: "Home room mapped" },
+    { label: "Timetable validated" },
+    { label: "Register not yet opened", met: false },
+  ]}
+/>
+```
+
 ### Breakdown under a total
+
+Vue:
 
 ```vue
 <EcoChecklist :parts="[
@@ -38,6 +70,18 @@ One step per prerequisite: the same question — what did and did not pass.
   { label: 'Section B · short answer', formula: '6 × 3', tag: 'Understand', value: 18 },
   { label: 'Section C · long answer', formula: '4 × 5', tag: 'Apply', value: 20 },
 ]" />
+```
+
+React:
+
+```tsx
+<EcoChecklist
+  parts={[
+    { label: "Section A · multiple choice", formula: "10 × 1", tag: "Remember", value: 10 },
+    { label: "Section B · short answer", formula: "6 × 3", tag: "Understand", value: 18 },
+    { label: "Section C · long answer", formula: "4 × 5", tag: "Apply", value: 20 },
+  ]}
+/>
 ```
 
 ## EcoChecklist
@@ -71,7 +115,7 @@ Checklist — two thin rows that carry an audit trail: `step` for what was satis
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Two thin rows that carry an audit trail: `step` for what was satisfied, `bp` for how a total was reached.
 

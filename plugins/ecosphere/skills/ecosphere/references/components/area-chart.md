@@ -10,6 +10,8 @@ One series over time: a smoothed curve, a gradient fading from 22% to nothing, a
 
 Lead with the number: the figure and its delta sit above the plot, which carries no y-axis.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 const titles = ["March", "April", "May", "June", "July", "August", "September", "October"].map((m) => `${m} 2026`);
@@ -36,9 +38,32 @@ const titles = ["March", "April", "May", "June", "July", "August", "September", 
 </template>
 ```
 
+React:
+
+```tsx
+<EcoAreaChart
+  labels={["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"]}
+  data={[210, 248, 232, 301, 288, 344, 362, 410]}
+  titles={titles}
+  unit="requests"
+  ariaLabel="Requests received by month"
+  caption="Hover a month for its figure. Cumulative per month, March – October."
+  head={
+    <div className="card__head">
+      <div>
+        <p className="eyebrow">Requests received</p>
+        <div className="stat__value"><span className="stat__n">410</span><span className="stat__delta"><i className="ri-arrow-up-line" aria-hidden="true"></i>13%</span></div>
+      </div>
+    </div>
+  }
+/>
+```
+
 ### In a card
 
 The same chart, laid out at the card's width.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -64,9 +89,34 @@ const received = [210, 248, 232, 301, 288, 344, 362, 410];
 </template>
 ```
 
+React:
+
+```tsx
+<div className="card">
+  <div className="card__body">
+    <EcoAreaChart
+      labels={months}
+      data={received}
+      unit="requests"
+      height={172}
+      head={
+        <div className="card__head">
+          <div>
+            <p className="eyebrow">Requests received</p>
+            <div className="stat__value"><span className="stat__n">410</span><span className="stat__delta"><i className="ri-arrow-up-line" aria-hidden="true"></i>13%</span></div>
+          </div>
+        </div>
+      }
+    />
+  </div>
+</div>
+```
+
 ### Small multiples
 
 To compare, split into small multiples rather than stacking two gradients; drop the labels and the head at this size.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -79,6 +129,15 @@ const months = ["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"];
   <EcoAreaChart small title="Awaiting review" :series-slot="2" :labels="months" :data="[30, 28, 33, 31, 36, 34, 38, 41]" unit="waiting" />
 </div>
 </template>
+```
+
+React:
+
+```tsx
+<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+  <EcoAreaChart small title="Blocked" seriesSlot={5} labels={months} data={[22, 19, 17, 18, 15, 13, 12, 11]} unit="blocked" />
+  <EcoAreaChart small title="Awaiting review" seriesSlot={2} labels={months} data={[30, 28, 33, 31, 36, 34, 38, 41]} unit="waiting" />
+</div>
 ```
 
 ## EcoAreaChart
@@ -153,7 +212,7 @@ AreaChart — one series over time, drawn the way the system's cards draw it: a 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 One series over time, drawn the way the system's own cards draw it: a smoothed curve, a gradient that fades from 22% to nothing at the baseline, a dot on every point, and a tooltip per point on hover.
 

@@ -10,13 +10,25 @@ A section that shows its summary line and hides its detail until opened, on nati
 
 Secondary detail most readers skip.
 
+Vue:
+
 ```vue
 <EcoDisclosure v-model:open="open" title="Task timing and worker details">
   <dl class="kv"><dt>Task</dt><dd>T-58213</dd><dt>Attempts</dt><dd>1 of 3</dd>…</dl>
 </EcoDisclosure>
 ```
 
+React:
+
+```tsx
+<EcoDisclosure open={open} onOpenChange={setOpen} title="Task timing and worker details">
+  <dl className="kv"><dt>Task</dt><dd>T-58213</dd><dt>Attempts</dt><dd>1 of 3</dd>…</dl>
+</EcoDisclosure>
+```
+
 ### With a count, and disabled-looking with the reason
+
+Vue:
 
 ```vue
 <EcoDisclosure title="Details needing attention" :count="3" open>
@@ -26,7 +38,19 @@ Secondary detail most readers skip.
 <EcoDisclosure title="Extraction notes" :count="0" meta="None recorded" disabled />
 ```
 
+React:
+
+```tsx
+<EcoDisclosure title="Details needing attention" count={3} defaultOpen>
+  <ul><li>No signed date was found in the contract.</li>…</ul>
+</EcoDisclosure>
+
+<EcoDisclosure title="Extraction notes" count={0} meta="None recorded" disabled />
+```
+
 ### Open, with a value and a table
+
+Vue:
 
 ```vue
 <EcoDisclosure title="Invoice lines" :count="4" meta="Total 4,539.25" open>
@@ -34,9 +58,19 @@ Secondary detail most readers skip.
 </EcoDisclosure>
 ```
 
+React:
+
+```tsx
+<EcoDisclosure title="Invoice lines" count={4} meta="Total 4,539.25" defaultOpen>
+  <div className="tablewrap"><table className="table table--compact">…</table></div>
+</EcoDisclosure>
+```
+
 ### Accordion
 
 Left: each opens on its own. Right: exclusive, one open at a time, for parallel answers such as FAQs.
+
+Vue:
 
 ```vue
 <EcoDisclosureGroup>
@@ -48,6 +82,23 @@ Left: each opens on its own. Right: exclusive, one open at a time, for parallel 
 
 <EcoDisclosureGroup exclusive>
   <EcoDisclosure title="What counts as a late delivery?" open>…</EcoDisclosure>
+  <EcoDisclosure title="How are disputed invoices handled?">…</EcoDisclosure>
+  <EcoDisclosure title="When does a new catalogue apply?">…</EcoDisclosure>
+</EcoDisclosureGroup>
+```
+
+React:
+
+```tsx
+<EcoDisclosureGroup>
+  <EcoDisclosure title="Payment terms" defaultOpen>…</EcoDisclosure>
+  <EcoDisclosure title="Delivery" meta="Incoterms DAP">…</EcoDisclosure>
+  <EcoDisclosure title="Price lists" count={2}>…</EcoDisclosure>
+  <EcoDisclosure title="Amendments" meta="None yet" disabled />
+</EcoDisclosureGroup>
+
+<EcoDisclosureGroup exclusive>
+  <EcoDisclosure title="What counts as a late delivery?" defaultOpen>…</EcoDisclosure>
   <EcoDisclosure title="How are disputed invoices handled?">…</EcoDisclosure>
   <EcoDisclosure title="When does a new catalogue apply?">…</EcoDisclosure>
 </EcoDisclosureGroup>
@@ -134,7 +185,7 @@ DisclosureGroup — the bordered `discs` accordion: one frame, hairline dividers
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A section that shows its summary line and hides its detail until opened, built on the native `<details>` and `<summary>`: `disc` on its own, or several stacked in a bordered `discs` accordion.
 

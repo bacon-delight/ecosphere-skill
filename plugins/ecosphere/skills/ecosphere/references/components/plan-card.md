@@ -10,6 +10,8 @@ The price card: eyebrow, promise, price, what is included, and one action.
 
 The ring and the filled button point at the same card, and there is exactly one of each. The action sits on one baseline across cards of unequal length.
 
+Vue:
+
 ```vue
 <div class="cg cg--3">
   <EcoPlanCard
@@ -39,6 +41,40 @@ The ring and the filled button point at the same card, and there is exactly one 
     @choose="choose('guided')"
   />
   <EcoPlanCard eyebrow="Board year" title="The last mile" price="₹2,499" period="/ month" :features="[…]" />
+</div>
+```
+
+React:
+
+```tsx
+<div className="cg cg--3">
+  <EcoPlanCard
+    eyebrow="Foundation"
+    title="Practice that marks itself"
+    price="₹499"
+    period="/ month"
+    features={[
+      "Daily practice set on the three weak strands",
+      "Step-marked instantly, with the worked solution",
+      "Weekly progress note to the guardian",
+    ]}
+  />
+  <EcoPlanCard
+    picked
+    eyebrow="Guided"
+    title="A teacher in the loop"
+    price="₹1,299"
+    period="/ month"
+    actionLabel="Choose Guided"
+    features={[
+      "Everything in Foundation",
+      "Fortnightly review by the subject teacher",
+      "Two live doubt sessions a month",
+      "Report card annotated with what to do next",
+    ]}
+    onChoose={() => choose("guided")}
+  />
+  <EcoPlanCard eyebrow="Board year" title="The last mile" price="₹2,499" period="/ month" features={[…]} />
 </div>
 ```
 
@@ -91,7 +127,7 @@ PlanCard — a price card: eyebrow (what it is filed under), a promise as the ti
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The guardian-facing price card: eyebrow, promise, price, what is included, and one action.
 

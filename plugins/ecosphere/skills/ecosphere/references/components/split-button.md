@@ -10,6 +10,8 @@ A primary action with a caret for its alternatives — Send, or Schedule send.
 
 From the composer: the main half sends now, the caret opens the schedule choices. Pair the caret with a menu and bind v-model:open to it.
 
+Vue:
+
 ```vue
 <EcoSplitButton
   v-model:open="scheduleOpen"
@@ -18,6 +20,22 @@ From the composer: the main half sends now, the caret opens the schedule choices
   menu-label="Schedule send"
   @click="send"
   @menu="toggleScheduleMenu"
+/>
+```
+
+React:
+
+```tsx
+const [scheduleOpen, setScheduleOpen] = useState(false);
+
+<EcoSplitButton
+  open={scheduleOpen}
+  onOpenChange={setScheduleOpen}
+  icon="send-plane-line"
+  label="Send"
+  menuLabel="Schedule send"
+  onClick={send}
+  onMenu={toggleScheduleMenu}
 />
 ```
 

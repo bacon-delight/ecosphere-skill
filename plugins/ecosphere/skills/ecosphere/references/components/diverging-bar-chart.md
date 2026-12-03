@@ -10,6 +10,8 @@ Two opposed amounts per period, growing up and down from one strong zero line on
 
 Over in s1, under in s6: one blue and one neutral, never red and green. A tiny amount still draws a 3px stub; the exact figure is in the tooltip.
 
+Vue:
+
 ```vue
 <EcoDivergingBarChart
   :data="[
@@ -27,9 +29,30 @@ Over in s1, under in s6: one blue and one neutral, never red and green. A tiny a
 />
 ```
 
+React:
+
+```tsx
+<EcoDivergingBarChart
+  data={[
+    { label: "May", year: 2025, over: 4200, under: 1800, title: "May 2025" },
+    { label: "Jun", year: 2025, over: 0, under: 7600, title: "June 2025" },
+    …
+    { label: "Oct", year: 2026, over: 9800, under: 2600, title: "October 2026" },
+  ]}
+  overLabel="Over budget"
+  underLabel="Under budget"
+  valueFormat={(v) => "$" + v.toLocaleString("en-US")}
+  tickFormat={(v) => "$" + v / 1000 + "k"}
+  title="Spend against budget"
+  subtitle="By month, May 2025 – October 2026"
+/>
+```
+
 ### Narrow and empty
 
 At 360px every third month is labelled and the legend wraps.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -55,6 +78,14 @@ const data = raw.map(([label, year, over, under]) => ({
   <EcoDivergingBarChart :data="data" :height="216" … />
 </div>
 </template>
+```
+
+React:
+
+```tsx
+<div style={{ width: 360 }}>
+  <EcoDivergingBarChart data={data} height={216} … />
+</div>
 ```
 
 ## EcoDivergingBarChart
@@ -125,7 +156,7 @@ DivergingBarChart — two opposed amounts per period, growing up and down from o
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Two opposed amounts per period, drawn as bars growing up and down from one strong zero line: what went over above the line, what came in under below it.
 

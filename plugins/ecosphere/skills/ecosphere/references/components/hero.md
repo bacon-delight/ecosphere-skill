@@ -10,6 +10,8 @@ The dashboard moment: gradient wash with noise, a count, on-fill CTAs and a glas
 
 One gradient wash per screen, and never behind data. The key words of the line are set in white; the rest stays at 70%.
 
+Vue:
+
 ```vue
 <EcoHero
   eyebrow="Saturday, 8 August"
@@ -34,6 +36,35 @@ One gradient wash per screen, and never behind data. The key words of the line a
     <EcoButton variant="ghostfill" size="sm" wide>View all reminders</EcoButton>
   </template>
 </EcoHero>
+```
+
+React:
+
+```tsx
+<EcoHero
+  eyebrow="Saturday, 8 August"
+  count={14}
+  unit="requests"
+  line="are waiting on"
+  highlight="an owner"
+  sub="Ordered by how long they have been open. Four have been waiting more than a week."
+  panelCount={6}
+  panelLabel="Reminders due"
+  cta={
+    <>
+      <EcoButton variant="onfill" iconEnd="arrow-right-line">Assign them</EcoButton>
+      <EcoButton variant="ghostfill">View all requests</EcoButton>
+    </>
+  }
+  panel={
+    <>
+      <EcoHeroPanelRow initials="CR" name="Certificate renewal" hint="api.internal · 6 days" />
+      <EcoHeroPanelRow initials="UR" name="Unassigned reports" hint="14 items · no owner" />
+      <EcoHeroPanelRow initials="SF" name="Stale feature flags" hint="9 flags · 90 days" />
+    </>
+  }
+  panelFoot={<EcoButton variant="ghostfill" size="sm" wide>View all reminders</EcoButton>}
+/>
 ```
 
 ## EcoHero
@@ -132,6 +163,6 @@ HeroPanelRow — one follow-up in the hero's glass panel (`prow`): initials, a n
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The Hero showcase page from the standalone version (`components/Layout/Hero/Hero.html`): plain HTML with the system’s classes — copy the markup.

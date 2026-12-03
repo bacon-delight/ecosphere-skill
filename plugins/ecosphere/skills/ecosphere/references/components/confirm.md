@@ -10,6 +10,8 @@ Ask a yes-or-no question from anywhere and await the answer: a dialog with no bo
 
 The promise resolves true for the commit and false for every way out. Replaces Modal.confirm and a-popconfirm.
 
+Vue:
+
 ```vue
 <!-- once, near the app root -->
 <EcoConfirmHost />
@@ -27,6 +29,26 @@ async function archive() {
   if (ok) await api.archive(ids);
 }
 </script>
+```
+
+React:
+
+```tsx
+// once, near the app root
+<EcoConfirmHost />
+
+// anywhere: a component, an event handler, a plain module
+import { useConfirm } from "react-ecosphere";
+const confirm = useConfirm();
+
+async function archive() {
+  const ok = await confirm({
+    title: "Archive 12 requests?",
+    text: "They leave the open list and stop sending reminders. You can restore them from Archived.",
+    confirmLabel: "Archive requests",
+  });
+  if (ok) await api.archive(ids);
+}
 ```
 
 ### Destructive, with the work inside

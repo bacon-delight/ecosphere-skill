@@ -10,6 +10,8 @@ A chat-style conversation: the other party on the left in the sunken surface, yo
 
 The side does the work, so nobody has to read a label to know who spoke. Type a message and press Enter.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import type { ThreadItem } from "vue-ecosphere";
@@ -46,9 +48,32 @@ const messages = ref<ThreadItem[]>([
 </template>
 ```
 
+React:
+
+```tsx
+<EcoThread
+  name="Kiara Casmer"
+  hint="Senior Product Designer · Northwind"
+  myInitials="AJ"
+  messages={messages}
+  height="640px"
+  onSend={(text) => setMessages((m) => [...m, { text, mine: true, time: "Now" }])}
+/>
+
+// messages
+[
+  { day: "Today" },
+  { text: "Hey — did you get a chance to look at the warehouse credentials?", time: "9:41 AM" },
+  { text: "Yes. They're 14 months old and auto-renewal was never switched on for that host.", mine: true, time: "9:44 AM" },
+  …
+]
+```
+
 ### Status bar, stacked and tinted
 
 Stacked puts every message in one column with a name label; tint makes your bubbles quieter beside long replies.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -78,6 +103,21 @@ const messages = ref<ThreadItem[]>([
   :messages="messages"
 />
 </template>
+```
+
+React:
+
+```tsx
+<EcoThread
+  name="Kiara Casmer"
+  hint="Senior Product Designer · Northwind"
+  status="Replied"
+  statusTone="success"
+  last="Last reply 2:20 PM"
+  stacked
+  tint
+  messages={messages}
+/>
 ```
 
 ## EcoThread

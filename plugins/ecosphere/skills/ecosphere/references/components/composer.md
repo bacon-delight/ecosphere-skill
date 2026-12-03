@@ -10,6 +10,8 @@ Reply composer with attach and split send.
 
 Write something and press Send (or Ctrl/⌘+Enter). The chevron schedules it.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -25,6 +27,19 @@ const when = ref<string | undefined>();
   @attach="openFilePicker"
   @schedule="when = 'Sends tomorrow at 09:00'" />
 </template>
+```
+
+React:
+
+```tsx
+const [reply, setReply] = useState("");
+const [sent, setSent] = useState<string[]>([]);
+const [when, setWhen] = useState<string>();
+
+<EcoComposer value={reply} onChange={setReply} when={when}
+  onSend={(text) => setSent((s) => [...s, text])}
+  onAttach={openFilePicker}
+  onSchedule={() => setWhen("Sends tomorrow at 09:00")} />
 ```
 
 ## EcoComposer

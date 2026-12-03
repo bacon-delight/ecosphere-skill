@@ -10,6 +10,8 @@ The table with its working parts in one frame: title and count, tools, search, s
 
 Search, sort, check rows to see the selection bar, and delete them. Scroll sideways: the name and action columns stay.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import type { EcoRowKey, EcoTableColumn, EcoTableSort } from "vue-ecosphere";
@@ -104,9 +106,55 @@ const shown = computed(() => {
 </template>
 ```
 
+React:
+
+```tsx
+const [selected, setSelected] = useState<EcoRowKey[]>([]);
+const [sort, setSort] = useState<EcoTableSort | null>({ key: "request", dir: "asc" });
+
+<EcoDataTable
+  title="Open requests"
+  count={rows.length}
+  columns={columns}
+  rows={shown}
+  selectable
+  pinFirst
+  pinLast
+  maxHeight="330px"
+  selected={selected}
+  onSelectedChange={setSelected}
+  sort={sort}
+  onSortChange={setSort}
+  rowLabel={(r) => r.request}
+  tools={
+    <>
+      <button className="iconbtn iconbtn--sm" type="button" aria-label="Refresh"><i className="ri-refresh-line" aria-hidden="true"></i></button>
+      <button className="iconbtn iconbtn--sm" type="button" aria-label="Download"><i className="ri-download-2-line" aria-hidden="true"></i></button>
+    </>
+  }
+  renderActions={({ selected }) => (
+    <>
+      <button className="btn btn--secondary btn--sm" type="button"><i className="ri-user-shared-line" aria-hidden="true"></i>Reassign</button>
+      <button className="btn btn--danger btn--sm" type="button" onClick={() => remove(selected)}>
+        <i className="ri-delete-bin-line" aria-hidden="true"></i>Delete {selected.length} requests</button>
+    </>
+  )}
+  bar={<div className="dtable__find">{/* EcoSearchField + "Clear filters" */}</div>}
+  renderCell={{
+    request: ({ row }) => (
+      <><span className="table__t">{row.request}</span><span className="table__s">{row.sub}</span></>
+    ),
+  }}
+  empty={<div className="empty">…No matches…</div>}
+  footer={<div className="pager pager--bar"><p className="pager__c">1–7 of 7</p>…</div>}
+/>
+```
+
 ### Expandable rows
 
 Open a row with its chevron to see the rest of its record. Rows still select, sort and pin as usual; the detail row stays under its row.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -186,9 +234,47 @@ const expanded = ref<EcoRowKey[]>(["4"]);
 </template>
 ```
 
+React:
+
+```tsx
+const [selected, setSelected] = useState<EcoRowKey[]>([]);
+const [expanded, setExpanded] = useState<EcoRowKey[]>([]);
+
+<EcoDataTable
+  title="Open requests"
+  columns={columns}
+  rows={rows}
+  selectable
+  expandable
+  compact
+  selected={selected}
+  onSelectedChange={setSelected}
+  expanded={expanded}
+  onExpandedChange={setExpanded}
+  rowLabel={(r) => r.request}
+  renderCell={{
+    request: ({ row }) => (
+      <><span className="table__t">{row.request}</span><span className="table__s">{row.sub}</span></>
+    ),
+  }}
+  renderExpanded={({ row }) => (
+    <EcoKeyValue grid items={[
+      { term: "Destination", value: row.destination },
+      { term: "Region", value: row.region, num: true },
+      { term: "Created", value: row.created },
+      { term: "Seats", value: row.seats, num: true },
+      { term: "Monthly cost", value: money.format(row.cost), num: true },
+    ]} />
+  )}
+/>
+// Only some rows: expandable={(row) => row.status !== "Blocked"}
+```
+
 ### Loading and error
 
 Keep the header while a page loads. Never show an empty table for an error: say what happened and offer Retry.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -220,6 +306,23 @@ const sort = ref<EcoTableSort | null>({ key: "request", dir: "asc" });
   </template>
 </EcoDataTable>
 </template>
+```
+
+React:
+
+```tsx
+<EcoDataTable title="Open requests" columns={columns} rows={[]} loading />
+<EcoDataTable
+  title="Open requests"
+  error="The server took too long to sort by Monthly cost. Clearing the sort usually helps."
+  onRetry={load}
+  errorActions={
+    <>
+      <button className="btn btn--secondary btn--sm" type="button" onClick={() => setSort(null)}>Clear sorting</button>
+      <button className="btn btn--secondary btn--sm" type="button" onClick={load}>Retry</button>
+    </>
+  }
+/>
 ```
 
 ## EcoDataTable
@@ -342,7 +445,7 @@ DataTable — the table with its working parts in one frame: a title and count w
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The table with its working parts in one frame: a title and count, tools, search and filter chips, sortable headers, row selection with a bulk bar, frozen columns, row actions, loading, empty and error states, and a pager with rows-per-page.
 

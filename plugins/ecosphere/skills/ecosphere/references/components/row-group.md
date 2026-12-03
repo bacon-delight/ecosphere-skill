@@ -10,6 +10,8 @@ A titled band with its rows underneath: the unit you repeat when a list is ranke
 
 The band dot takes the same ramp as the score pill, so the group’s colour and its rows’ scores agree. Two or three groups per view.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import type { EcoRowItemData } from "vue-ecosphere";
@@ -33,14 +35,40 @@ const items = reactive<EcoRowItemData[]>([
 </template>
 ```
 
+React:
+
+```tsx
+const [items, setItems] = useState(initialItems);
+
+<EcoRowGroup
+  title="Closest matches"
+  tone={1}
+  items={items}
+  onOpen={(item) => go(item)}
+  onSave={(item) => setItems((list) => list.map((i) => (i.id === item.id ? { ...i, saved: !i.saved } : i)))}
+  onAction={(item) => go(item)}
+/>
+```
+
 ### Rows in the slot
 
 Compose rows yourself with EcoRowItem.
+
+Vue:
 
 ```vue
 <EcoRowGroup title="Closest matches">
   <EcoRowItem name="payments-gateway" initials="PG" score="95%" hint="Service · owned by Platform"
     :status="{ label: 'Healthy', tone: 'success' }" @open="go" />
+</EcoRowGroup>
+```
+
+React:
+
+```tsx
+<EcoRowGroup title="Closest matches">
+  <EcoRowItem name="payments-gateway" initials="PG" score="95%" hint="Service · owned by Platform"
+    status={{ label: "Healthy", tone: "success" }} onOpen={go} />
 </EcoRowGroup>
 ```
 

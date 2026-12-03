@@ -31,10 +31,20 @@ The bubble sits against the trigger, not in a layer above the page: choose the s
 
 The content slot takes a little markup, such as the shortcut. Do not set the icon button's own tip as well.
 
+Vue:
+
 ```vue
 <EcoTooltip placement="bottom">
   <EcoIconButton label="Save draft" icon="save-3-line" />
   <template #content>Save draft <span class="note">⌘S</span></template>
+</EcoTooltip>
+```
+
+React:
+
+```tsx
+<EcoTooltip placement="bottom" content={<>Save draft <span className="note">⌘S</span></>}>
+  <EcoIconButton label="Save draft" icon="save-3-line" />
 </EcoTooltip>
 ```
 

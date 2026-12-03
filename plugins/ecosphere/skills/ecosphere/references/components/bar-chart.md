@@ -10,6 +10,8 @@ Magnitude compared across periods or categories: flat columns from zero, a small
 
 Every cap carries its value, so the chart needs no y-axis and no gridlines. Hover or focus a column for the change on the month before.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 const titles = ["March", "April", "May", "June", "July", "August", "September", "October"].map((m) => `${m} 2026`);
@@ -35,9 +37,31 @@ const titles = ["March", "April", "May", "June", "July", "August", "September", 
 </template>
 ```
 
+React:
+
+```tsx
+<EcoBarChart
+  labels={["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"]}
+  titles={titles}
+  data={[38, 44, 41, 52, 58, 66, 61, 71]}
+  unit="requests closed"
+  ariaLabel="Requests closed by month, March to October 2026"
+  head={
+    <div className="card__head">
+      <div>
+        <p className="eyebrow">Requests closed</p>
+        <div className="stat__value"><span className="stat__n">71</span><span className="stat__delta"><i className="ri-arrow-up-line" aria-hidden="true"></i>16%</span></div>
+      </div>
+    </div>
+  }
+/>
+```
+
 ### Against last period
 
 The dark line across each column is last year’s figure. The dashed gridlines carry the scale, so the caps stay unlabelled.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -60,9 +84,27 @@ const titles = ["March", "April", "May", "June", "July", "August", "September", 
 </template>
 ```
 
+React:
+
+```tsx
+<EcoBarChart
+  form="ghost"
+  labels={months}
+  titles={titles}
+  data={[38, 44, 41, 52, 58, 66, 61, 71]}
+  ghost={[31, 35, 44, 39, 47, 52, 58, 60]}
+  name="This year"
+  ghostName="Last year"
+  unit="closed"
+  title="Closed, against last year"
+/>
+```
+
 ### Stacked
 
 Parts of a whole over a few periods, separated by a 2px gap; only the top segment is rounded. The total on each cap, the latest parts in the legend.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -85,9 +127,27 @@ const titles = ["March", "April", "May", "June", "July", "August", "September", 
 </template>
 ```
 
+React:
+
+```tsx
+<EcoBarChart
+  labels={months}
+  titles={titles}
+  series={[
+    { name: "Replied", values: [21, 25, 23, 30, 34, 39, 36, 42] },
+    { name: "Awaiting review", values: [12, 13, 13, 16, 17, 19, 18, 21] },
+    { name: "Blocked", values: [5, 6, 5, 6, 7, 8, 7, 8] },
+  ]}
+  unit="requests"
+  title="Requests by outcome"
+/>
+```
+
 ### Horizontal
 
 The form for long category names: nothing is rotated.
+
+Vue:
 
 ```vue
 <EcoBarChart
@@ -99,9 +159,23 @@ The form for long category names: nothing is rotated.
 />
 ```
 
+React:
+
+```tsx
+<EcoBarChart
+  form="horizontal"
+  labels={["Site reliability", "Platform services", "Security review", "Analytics", "Finance operations", "Customer support"]}
+  data={[31, 27, 22, 19, 12, 8]}
+  unit="open"
+  title="Open requests by team"
+/>
+```
+
 ### Emphasis and a target
 
 October in accent, the other months in s-rest, and the target as a hairline. Only the month the chart is about carries its value.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -122,9 +196,25 @@ const titles = ["March", "April", "May", "June", "July", "August", "September", 
 </template>
 ```
 
+React:
+
+```tsx
+<EcoBarChart
+  form="emphasis"
+  labels={months}
+  titles={titles}
+  data={[38, 44, 41, 52, 58, 66, 61, 71]}
+  target={60}
+  unit="closed"
+  ariaLabel="Requests closed by month, October highlighted, against a target of 60"
+/>
+```
+
 ### Stacked over time, interactive
 
 A year of periods keeps a y-axis and prints only the latest total. Focus a column: the others dim and the ChartTooltip lists every family, top segment first. Chart | Table shows the same figures as rows.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -156,9 +246,34 @@ const revenue = [
 </template>
 ```
 
+React:
+
+```tsx
+const [view, setView] = useState<"chart" | "table">("chart");
+
+<EcoBarChart
+  labels={["Nov", "Dec", "Jan", …, "Oct"]}
+  titles={["November 2025", …, "October 2026"]}
+  series={revenue}
+  valueFormat={(v) => "$" + v.toLocaleString("en-US")}
+  capFormat={(v) => "$" + (v / 1000).toFixed(1) + "k"}
+  height={270}
+  title="Revenue by product family"
+  subtitle="Before tax, November 2025 – October 2026"
+  actions={
+    <div className="seg seg--tight" role="group" aria-label="Show as">
+      <button className="on" type="button" aria-pressed="true">Chart</button>
+      <button type="button" aria-pressed="false" onClick={() => setView("table")}>Table</button>
+    </div>
+  }
+/>
+```
+
 ### Narrow and empty
 
 At 360px the bands narrow, bars keep 60% of them and labels thin to every other month. With no data the figure is replaced at the chart's height.
+
+Vue:
 
 ```vue
 <EcoBarChart
@@ -168,6 +283,19 @@ At 360px the bands narrow, bars keep 60% of them and labels thin to every other 
   subtitle="No data"
   empty-title="No revenue recorded yet"
   empty-text="Columns appear after the first month closes."
+/>
+```
+
+React:
+
+```tsx
+<EcoBarChart
+  labels={[]}
+  data={[]}
+  title="Revenue by product family"
+  subtitle="No data"
+  emptyTitle="No revenue recorded yet"
+  emptyText="Columns appear after the first month closes."
 />
 ```
 
@@ -267,7 +395,7 @@ BarChart — magnitude compared across periods or categories: flat columns or ba
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Magnitude compared across periods or categories, drawn as flat blue columns or bars on a quiet frame: solid fills, a small radius at the data end only, a light baseline, and the value or the scale only where it helps the reader.
 

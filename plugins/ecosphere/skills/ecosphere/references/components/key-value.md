@@ -10,6 +10,8 @@ A real dl for the facts of one record: term in muted ink, value in primary.
 
 The label column hugs the longest term; a long value wraps inside its own column. Put num on figures so a column of them aligns.
 
+Vue:
+
 ```vue
 <EcoKeyValue :items="[
   { term: 'Seats', value: '1,012', num: true },
@@ -19,9 +21,24 @@ The label column hugs the longest term; a long value wraps inside its own column
 ]" />
 ```
 
+React:
+
+```tsx
+<EcoKeyValue
+  items={[
+    { term: "Seats", value: "1,012", num: true },
+    { term: "Students", value: "916", num: true },
+    { term: "Spare", value: "96", num: true },
+    { term: "Largest section", value: "Grade 9-B · 44" },
+  ]}
+/>
+```
+
 ### Inside a card
 
 In a card body, under an eyebrow naming the record.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -46,9 +63,22 @@ const admission: KeyValueItem[] = [
 </template>
 ```
 
+React:
+
+```tsx
+<div className="card">
+  <div className="card__body">
+    <p className="eyebrow">Admission record</p>
+    <EcoKeyValue items={admission} style={{ marginTop: 14 }} />
+  </div>
+</div>
+```
+
 ### Facts grid, with section headings
 
 For a full record. A missing value is information: show the dash, never a blank dd or a dropped fact.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -73,6 +103,22 @@ const stock: KeyValueItem[] = [
 ]" />
 <EcoKeyValue grid title="Stock and pricing" :items="stock" />
 </template>
+```
+
+React:
+
+```tsx
+<EcoKeyValue
+  grid
+  title="Product"
+  items={[
+    { term: "Name", value: "Ceramic pour-over kettle, 1.2 litre, matte stone glaze" },
+    { term: "SKU", value: "SKU-CK12-STONE-0042-EU-RETAIL-2026-B", num: true },
+    { term: "Supplier", value: null }, // em dash + “Not recorded”
+    { term: "Fragile", value: true },  // “Yes”
+  ]}
+/>
+<EcoKeyValue grid title="Stock and pricing" items={stock} />
 ```
 
 ## EcoKeyValue
@@ -112,7 +158,7 @@ KeyValue — a real `<dl>` for the facts of one record: term muted, value primar
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A real `<dl>` for the facts of a record: term in `--text-muted`, value in `--text-primary`.
 

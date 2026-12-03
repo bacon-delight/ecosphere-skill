@@ -10,6 +10,8 @@ Fixed sidebar, topbar and work area: the frame every Ecosphere screen sits in.
 
 The brand lockup is type: an accent tile with one letter, then the product name with its qualifier muted. The rail is a layout state on body (data-rail), so one page has one rail: this demo stays expanded, and the button at the foot of this site's own sidebar shows the rail. Below 1024px the sidebar becomes a drawer behind the burger.
 
+Vue:
+
 ```vue
 <EcoAppShell v-model:rail="rail" brand="Ecosphere" brand-suffix="Campus" where="Requests">
   <template #nav>
@@ -35,14 +37,60 @@ The brand lockup is type: an accent tile with one letter, then the product name 
 </EcoAppShell>
 ```
 
+React:
+
+```tsx
+// Link and Outlet from react-router
+<EcoAppShell
+  rail={rail}
+  onRailChange={setRail}
+  brand="Ecosphere"
+  brandSuffix="Campus"
+  where="Requests"
+  nav={
+    <>
+      <EcoNavSection>Overview</EcoNavSection>
+      <EcoNavItem as={Link} to="/dashboard" icon="layout-grid-line" label="Dashboard" />
+      <EcoNavItem as={Link} to="/search" icon="search-line" label="Search" />
+      <EcoNavItem as={Link} to="/saved" icon="contacts-book-line" label="Saved items" />
+      <EcoNavSection>Work</EcoNavSection>
+      <EcoNavItem as={Link} to="/activity" icon="table-line" label="Activity" />
+      <EcoNavItem as={Link} to="/requests" icon="mail-line" label="Requests" count={4} active />
+    </>
+  }
+  topbarEnd={
+    <>
+      <button className="iconbtn" type="button" data-tip="Notifications" aria-label="Notifications">
+        <i className="ri-notification-3-line" aria-hidden="true"></i>
+        <span className="iconbtn__dot" aria-hidden="true"></span>
+      </button>
+      <button className="avatar avatar--sm" type="button" aria-label="Account, Alex Jordan">AJ</button>
+    </>
+  }
+>
+  {/* children: the work area */}
+  <Outlet />
+</EcoAppShell>
+```
+
 ### Nav item
 
 The active item takes a 2px accent bar, never a filled pill. In the rail, each item's label becomes a hover tooltip.
+
+Vue:
 
 ```vue
 <EcoNavItem icon="mail-line" label="Requests" href="/requests" active :count="4" />
 <!-- with vue-router installed, `to` renders through RouterLink and the route match sets the active state -->
 <EcoNavItem icon="table-line" label="Activity" :to="{ name: 'activity' }" />
+```
+
+React:
+
+```tsx
+<EcoNavItem icon="mail-line" label="Requests" href="/requests" active count={4} />
+{/* client-side routing: pass the router's link component as `as`, and its match as `active` */}
+<EcoNavItem as={Link} to="/activity" icon="table-line" label="Activity" active={pathname === "/activity"} />
 ```
 
 ## EcoAppShell
@@ -63,6 +111,7 @@ AppShell — the frame every screen sits in: a fixed sidebar, a topbar, and the 
 | `where` | `string` | — | Where you are, in the topbar (`topbar__where`). The `#topbar` slot replaces it. |
 | `sidebarLabel` | `string` | `"Main"` | Accessible name of the sidebar landmark. |
 | `navLabel` | `string` | `"Primary"` | Accessible name of the primary navigation. |
+| `contentTag` | `"main" \| "div"` | `"main"` | Element of the work area. `main` gives the screen its main landmark; pass `div` only when the default slot renders its own `<main>`, so there is never more than one. |
 | `rail` | `boolean` | `false` | Collapsed to the rail. Mirrored onto `document.body` as `data-rail`. |
 | `open` | `boolean` | `false` | The off-canvas drawer below 1024px. |
 
@@ -94,6 +143,7 @@ AppShell — the frame every screen sits in: a fixed sidebar, a topbar, and the 
 | `where` | `string` | — | Where you are, in the topbar (`topbar__where`). `topbar` replaces it. |
 | `sidebarLabel` | `string` | `"Main"` | Accessible name of the sidebar landmark. |
 | `navLabel` | `string` | `"Primary"` | Accessible name of the primary navigation. |
+| `contentTag` | `"main" \| "div"` | `"main"` | Element of the work area. `main` gives the screen its main landmark; pass `div` only when `children` render their own `<main>`, so there is never more than one. |
 | `rail` | `boolean` | `false` | Collapsed to the rail (controlled; v-model:rail). Mirrored onto `document.body` as `data-rail`. |
 | `defaultRail` | `boolean` | — | Initial value when uncontrolled. Collapsed to the rail. Mirrored onto `document.body` as `data-rail`. |
 | `onRailChange` | `(rail: boolean) => void` | — | Collapse to the rail: puts data-rail on body (removed on unmount), which re-points --sidebar-w. |
@@ -184,7 +234,7 @@ NavSection — a section label between groups of nav items, set as an eyebrow. A
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The frame every screen sits in: a fixed sidebar, a topbar, and the work area between them.
 

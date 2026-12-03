@@ -2,7 +2,7 @@
 
 Every public type, verbatim from the vue-ecosphere source. Import them with `import type { … } from "vue-ecosphere";`.
 
-react-ecosphere 1.1.0 exports these types (`import type { … } from "react-ecosphere";`): `AvatarSize`, `BarChartForm`, `BarListItem`, `ChartAnchor`, `ChartFormat`, `ChartLegendItem`, `ChartSeries`, `ChartSlice`, `ChartSlot`, `ChartTooltipData`, `ChartTooltipRow`, `DivergingDatum`, `EcoAppShellProps`, `EcoAreaChartProps`, `EcoAuroraBackgroundProps`, `EcoAvatarProps`, `EcoBadgeProps`, `EcoBarChartProps`, `EcoBarListProps`, `EcoBranchState`, `EcoBreakdownPart`, `EcoButtonProps`, `EcoCardProps`, `EcoChartTooltipProps`, `EcoCheckboxGroupProps`, `EcoCheckboxProps`, `EcoChecklistProps`, `EcoChecklistStep`, `EcoChoicePillsProps`, `EcoComposeFormat`, `EcoComposeMessage`, `EcoComposeModalProps`, `EcoComposerProps`, `EcoConfirm`, `EcoConfirmHostProps`, `EcoConfirmOptions`, `EcoCycleSelectProps`, `EcoDataBadge`, `EcoDataBadgeTone`, `EcoDataLink`, `EcoDataTableActionsScope`, `EcoDataTableProps`, `EcoDatePickerProps`, `EcoDialCode`, `EcoDialogFooterScope`, `EcoDialogProps`, `EcoDisclosureGroupProps`, `EcoDisclosureProps`, `EcoDivergingBarChartProps`, `EcoDividerProps`, `EcoDonutChartProps`, `EcoDrawerProps`, `EcoDrawerScope`, `EcoEmailFieldProps`, `EcoEmptyStateProps`, `EcoFieldComponentProps`, `EcoFieldGridProps`, `EcoFieldProps`, `EcoFileState`, `EcoFileStatus`, `EcoFileUploadProps`, `EcoFilter`, `EcoFilterChipsProps`, `EcoFilterOption`, `EcoFilterRange`, `EcoFilterValue`, `EcoFilterValues`, `EcoFinding`, `EcoFindingTone`, `EcoFindingsProps`, `EcoHeroPanelRowProps`, `EcoHeroProps`, `EcoIconButtonProps`, `EcoIconProps`, `EcoKeyValueProps`, `EcoKpiProps`, `EcoLeaderRowProps`, `EcoLineChartProps`, `EcoLinkProps`, `EcoListRowProps`, `EcoListRowsProps`, `EcoMastheadProps`, `EcoMenuHandle`, `EcoMenuItem`, `EcoMenuProps`, `EcoMenuScope`, `EcoMenuTriggerAttrs`, `EcoMenuTriggerScope`, `EcoMeterProps`, `EcoNavItemProps`, `EcoNavSectionProps`, `EcoNoticeProps`, `EcoNoticeTone`, `EcoNotification`, `EcoNotificationTab`, `EcoNotificationsProps`, `EcoNotificationsTriggerAttrs`, `EcoNotificationsTriggerScope`, `EcoNumberFieldProps`, `EcoOption`, `EcoOtpFieldHandle`, `EcoOtpFieldProps`, `EcoPageGridProps`, `EcoPageHeaderProps`, `EcoPaginationCountScope`, `EcoPaginationForm`, `EcoPaginationProps`, `EcoPhoneFieldProps`, `EcoPieChartProps`, `EcoPlaceholderProps`, `EcoPlanCardProps`, `EcoProgressStepsProps`, `EcoQuestionItemProps`, `EcoRadarChartProps`, `EcoRowExpandable`, `EcoRowGroupProps`, `EcoRowItemData`, `EcoRowItemProps`, `EcoRowKey`, `EcoRowToggleLabel`, `EcoScoreProps`, `EcoScoreStep`, `EcoSearchFieldProps`, `EcoSectionProps`, `EcoSegmentedOption`, `EcoSegmentedProps`, `EcoSelectButtonProps`, `EcoSelectFilter`, `EcoSelectProps`, `EcoSkeletonProps`, `EcoSortDir`, `EcoSourceRowProps`, `EcoSpinnerProps`, `EcoSplitButtonProps`, `EcoStatProps`, `EcoStatSegment`, `EcoStep`, `EcoStepLineChartProps`, `EcoStepState`, `EcoSwitchProps`, `EcoTabItem`, `EcoTabPanelRender`, `EcoTabPanelScope`, `EcoTableCellScope`, `EcoTableColumn`, `EcoTableExpandedScope`, `EcoTableHeadScope`, `EcoTableProps`, `EcoTableRow`, `EcoTableSort`, `EcoTabsProps`, `EcoTagProps`, `EcoTagsProps`, `EcoTaskRowProps`, `EcoTaskRowsProps`, `EcoTextFieldProps`, `EcoTextareaProps`, `EcoThreadProps`, `EcoTimePickerProps`, `EcoTimelineEntry`, `EcoTimelineGroup`, `EcoTimelineProps`, `EcoTimetableProps`, `EcoToastItem`, `EcoToastOptions`, `EcoToastProps`, `EcoToastTone`, `EcoToasterProps`, `EcoTooltipPlacement`, `EcoTooltipProps`, `EcoTrailStage`, `EcoTreeNode`, `EcoTreeTableCellScope`, `EcoTreeTableProps`, `EcoTreeTableRow`, `EcoTreeViewProps`, `EcoValueChangeProps`, `IconName`, `KeyValueItem`, `MeterForm`, `MeterState`, `NavTarget`, `PageGridLayout`, `RadarSeries`, `ScoreLevel`, `SkeletonLayout`, `SkeletonShape`, `StatusTone`, `StepPoint`, `ThreadDay`, `ThreadItem`, `ThreadMessage`, `TimetableDay`, `TimetableEvent`, `TimetableNow`, `TimetableRow`, `TimetableSlot`, `TimetableSubject`, `ToastTone`. Names shared with the list below have the same shapes; each `Eco<Name>Props` is that component's React props.
+react-ecosphere 1.2.0 exports these types (`import type { … } from "react-ecosphere";`): `AvatarSize`, `BarChartForm`, `BarListItem`, `ChartAnchor`, `ChartFormat`, `ChartLegendItem`, `ChartSeries`, `ChartSlice`, `ChartSlot`, `ChartTooltipData`, `ChartTooltipRow`, `DivergingDatum`, `EcoAppShellProps`, `EcoAreaChartProps`, `EcoAuroraBackgroundProps`, `EcoAvatarProps`, `EcoBadgeProps`, `EcoBarChartProps`, `EcoBarListProps`, `EcoBranchState`, `EcoBreakdownPart`, `EcoButtonProps`, `EcoCardProps`, `EcoChartTooltipProps`, `EcoCheckboxGroupProps`, `EcoCheckboxProps`, `EcoChecklistProps`, `EcoChecklistStep`, `EcoChoicePillsProps`, `EcoComposeFormat`, `EcoComposeMessage`, `EcoComposeModalProps`, `EcoComposerProps`, `EcoConfirm`, `EcoConfirmHostProps`, `EcoConfirmOptions`, `EcoCycleSelectProps`, `EcoDataBadge`, `EcoDataBadgeTone`, `EcoDataLink`, `EcoDataTableActionsScope`, `EcoDataTableProps`, `EcoDatePickerProps`, `EcoDialCode`, `EcoDialogFooterScope`, `EcoDialogProps`, `EcoDisclosureGroupProps`, `EcoDisclosureProps`, `EcoDivergingBarChartProps`, `EcoDividerProps`, `EcoDonutChartProps`, `EcoDrawerProps`, `EcoDrawerScope`, `EcoEmailFieldProps`, `EcoEmptyStateProps`, `EcoFieldComponentProps`, `EcoFieldGridProps`, `EcoFieldProps`, `EcoFileState`, `EcoFileStatus`, `EcoFileUploadProps`, `EcoFilter`, `EcoFilterChipsProps`, `EcoFilterOption`, `EcoFilterRange`, `EcoFilterValue`, `EcoFilterValues`, `EcoFinding`, `EcoFindingTone`, `EcoFindingsProps`, `EcoHeroPanelRowProps`, `EcoHeroProps`, `EcoIconButtonProps`, `EcoIconProps`, `EcoKeyValueProps`, `EcoKpiProps`, `EcoLeaderRowProps`, `EcoLineChartProps`, `EcoLinkProps`, `EcoListRowProps`, `EcoListRowsProps`, `EcoMastheadProps`, `EcoMenuHandle`, `EcoMenuItem`, `EcoMenuProps`, `EcoMenuScope`, `EcoMenuTriggerAttrs`, `EcoMenuTriggerScope`, `EcoMeterProps`, `EcoNavItemProps`, `EcoNavSectionProps`, `EcoNoticeProps`, `EcoNoticeTone`, `EcoNotification`, `EcoNotificationTab`, `EcoNotificationsProps`, `EcoNotificationsTriggerAttrs`, `EcoNotificationsTriggerScope`, `EcoNumberFieldProps`, `EcoOption`, `EcoOtpFieldHandle`, `EcoOtpFieldProps`, `EcoPageGridProps`, `EcoPageHeaderProps`, `EcoPaginationCountScope`, `EcoPaginationForm`, `EcoPaginationProps`, `EcoPhoneFieldProps`, `EcoPieChartProps`, `EcoPlaceholderProps`, `EcoPlanCardProps`, `EcoProgressStepsProps`, `EcoQuestionItemProps`, `EcoRadarChartProps`, `EcoRowExpandable`, `EcoRowGroupProps`, `EcoRowItemData`, `EcoRowItemProps`, `EcoRowKey`, `EcoRowToggleLabel`, `EcoScoreProps`, `EcoScoreStep`, `EcoSearchFieldProps`, `EcoSectionProps`, `EcoSegmentedOption`, `EcoSegmentedProps`, `EcoSelectButtonProps`, `EcoSelectFilter`, `EcoSelectProps`, `EcoSkeletonProps`, `EcoSortDir`, `EcoSourceRowProps`, `EcoSpinnerProps`, `EcoSplitButtonProps`, `EcoStatProps`, `EcoStatSegment`, `EcoStep`, `EcoStepLineChartProps`, `EcoStepState`, `EcoSwitchProps`, `EcoTabItem`, `EcoTabPanelRender`, `EcoTabPanelScope`, `EcoTableCellScope`, `EcoTableColumn`, `EcoTableExpandedScope`, `EcoTableHeadScope`, `EcoTableProps`, `EcoTableRow`, `EcoTableSort`, `EcoTabsProps`, `EcoTagProps`, `EcoTagsProps`, `EcoTaskRowProps`, `EcoTaskRowsProps`, `EcoTextFieldProps`, `EcoTextareaProps`, `EcoThreadProps`, `EcoTimePickerProps`, `EcoTimelineEntry`, `EcoTimelineGroup`, `EcoTimelineProps`, `EcoTimetableProps`, `EcoToastItem`, `EcoToastOptions`, `EcoToastProps`, `EcoToastTone`, `EcoToasterProps`, `EcoTooltipPlacement`, `EcoTooltipProps`, `EcoTrailStage`, `EcoTreeNode`, `EcoTreeTableCellScope`, `EcoTreeTableProps`, `EcoTreeTableRow`, `EcoTreeViewProps`, `EcoValueChangeProps`, `IconName`, `KeyValueItem`, `MeterForm`, `MeterState`, `NavTarget`, `PageGridLayout`, `RadarSeries`, `ScoreLevel`, `SkeletonLayout`, `SkeletonShape`, `StatusTone`, `StepPoint`, `ThreadDay`, `ThreadItem`, `ThreadMessage`, `TimetableDay`, `TimetableEvent`, `TimetableNow`, `TimetableRow`, `TimetableSlot`, `TimetableSubject`, `ToastTone`. Names shared with the list below have the same shapes; each `Eco<Name>Props` is that component's React props.
 
 ## src/lib/types.ts
 
@@ -656,6 +656,7 @@ export interface TimetableNow {
 
 ```ts
 import type { IconName } from "../../types";
+import type { NavTarget } from "../layout/types";
 
 /** One tab in `EcoTabs`. */
 export interface EcoTabItem {
@@ -669,6 +670,12 @@ export interface EcoTabItem {
 	icon?: IconName;
 	/** Render the tab as a link to its own view (`nav.tabs` + `a.tab` + `aria-current`). */
 	href?: string;
+	/**
+	 * The tab's route, rendered through vue-router's RouterLink when the app has it installed:
+	 * client-side navigation, and the tab is current while its route is active. A string falls back
+	 * to a plain link without the router. Takes precedence over `href`.
+	 */
+	to?: NavTarget;
 	disabled?: boolean;
 }
 
@@ -699,6 +706,17 @@ export interface EcoStep {
 	badge?: string;
 	/** Horizontal only: link a complete step back to its own URL. */
 	href?: string;
+	/**
+	 * Horizontal only: the step's route, rendered through vue-router's RouterLink when the app
+	 * has it installed (client-side navigation); a string falls back to a plain link without it.
+	 * Takes precedence over `href`.
+	 */
+	to?: NavTarget;
+	/**
+	 * Horizontal only: an upcoming step the form lets people skip ahead to. With `href` or `to`
+	 * it becomes a link too (numbered marker). Leave it off when the steps must be taken in order.
+	 */
+	reachable?: boolean;
 }
 
 /** One filterable column in `EcoFilterChips`. */

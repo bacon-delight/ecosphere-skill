@@ -10,6 +10,8 @@ A short list of observations beside a chart or a summary figure: a toned icon, o
 
 The four tones, two with a link to their rows. Below about 900px, stack the chart and the findings.
 
+Vue:
+
 ```vue
 <EcoFindings :items="[
   { tone: 'danger', text: '**West** sales fell **18%** from April, the largest drop of any region.',
@@ -21,7 +23,24 @@ The four tones, two with a link to their rows. Below about 900px, stack the char
 ]" />
 ```
 
+React:
+
+```tsx
+<EcoFindings
+  items={[
+    { tone: "danger", text: "**West** sales fell **18%** from April, the largest drop of any region.",
+      link: { label: "See 42 orders", href: "#west-orders" } },
+    { tone: "warning", text: "**6 orders** have no region recorded and are left out of these totals.",
+      link: { label: "See 6 orders", href: "#unassigned" } },
+    { tone: "success", text: "Every region met its monthly target in March and April." },
+    { text: "**North** brings in 43.6% of revenue, about the same share as last quarter." },
+  ]}
+/>
+```
+
 ### Compact, inside a card
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -37,6 +56,12 @@ const stock: EcoFinding[] = [
 <template>
 <EcoFindings compact label="Stock check findings" :items="stock" />
 </template>
+```
+
+React:
+
+```tsx
+<EcoFindings compact label="Stock check findings" items={stock} />
 ```
 
 ### Compact, under a summary figure
@@ -67,7 +92,7 @@ Findings — a short list of observations set beside a chart or a summary figure
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A short list of observations set beside a chart or a summary figure, each a toned icon, one plain statement and an optional link to the rows behind it.
 

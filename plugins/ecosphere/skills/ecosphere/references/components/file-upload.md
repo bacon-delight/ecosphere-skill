@@ -10,6 +10,8 @@ A file picker for one or more files, with the queue of picked files and their up
 
 Choose or drop PDFs. Empty or oversized files are queued as Check file; press Upload with nothing chosen to see the panel error.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -28,9 +30,25 @@ const tried = ref(false);
 </template>
 ```
 
+React:
+
+```tsx
+const [files, setFiles] = useState<File[]>([]);
+
+<EcoFileUpload value={files} onChange={setFiles} label="Supplier contracts" required
+  accept=".pdf,application/pdf" maxSize={25 * 1024 * 1024} icon="file-pdf-2-line"
+  emptyTitle="Choose your contracts" emptyHint="Select one or more PDFs from your computer"
+  chosenHint="Add more PDFs or review your selection below"
+  chooseLabel="Choose PDFs" listLabel="Selected contracts"
+  hint="PDF only · Up to 25 MB per file"
+  error={tried && !files.length ? "Choose at least one valid PDF to upload." : undefined} first />
+```
+
 ### Queue: uploading, saved, failed
 
 Upload sends one file at a time and locks the queue meanwhile. One file fails; Retry remaining files sends only what is not saved.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -82,6 +100,15 @@ function upload() {
   {{ running ? "Uploading…" : "Upload" }}
 </EcoButton>
 </template>
+```
+
+React:
+
+```tsx
+<EcoFileUpload value={files} onChange={setFiles} status={(f) => statuses.get(f)} … />
+<EcoButton variant="primary" size="sm" icon="upload-2-line" disabled={running} onClick={upload}>
+  {running ? "Uploading…" : "Upload"}
+</EcoButton>
 ```
 
 ## EcoFileUpload
@@ -162,7 +189,7 @@ FileUpload — the `upload` panel opens a hidden file input from a real button, 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A file picker for one or more files: the `upload` panel opens a hidden file input from a real button, and the `uplist` queue under it shows each picked file with its size, status, any error and a remove control.
 

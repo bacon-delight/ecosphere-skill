@@ -10,6 +10,8 @@ A dated group with a tile, a heading pair and nested entries under a running rul
 
 The group date on top spans its children, so nested entries repeat only their own span.
 
+Vue:
+
 ```vue
 <EcoTimeline :groups="[{
   when: 'Jun 2023 – Present · 3 yrs 2 mos',
@@ -27,9 +29,32 @@ The group date on top spans its children, so nested entries repeat only their ow
 }]" />
 ```
 
+React:
+
+```tsx
+<EcoTimeline
+  groups={[{
+    when: "Jun 2023 – Present · 3 yrs 2 mos",
+    tile: "v4",
+    title: "Version 4",
+    heading: "Generally available",
+    entries: [
+      { title: "4.12 — regional failover", span: "Jul 2024 – Present · 2 yrs 1 mo",
+        meta: ["Stable", "All regions"],
+        description: "Traffic now drains to the nearest healthy region without a manual cutover." },
+      { title: "4.0 — first release", span: "Jun 2023 – Aug 2023 · 3 mos",
+        meta: ["Superseded", "eu-west-1"],
+        description: "Initial cut, single region, behind a flag for the first six weeks." },
+    ],
+  }]}
+/>
+```
+
 ### Evidence trail
 
 Answers “where did this number come from?” for one value. Every dot is the same hollow ring: order here is cause and effect, not recency.
+
+Vue:
 
 ```vue
 <EcoTimeline
@@ -45,6 +70,25 @@ Answers “where did this number come from?” for one value. Every dot is the s
       link: { label: 'Inspect the extraction', href: '#extraction' } },
     // …
   ]"
+/>
+```
+
+React:
+
+```tsx
+<EcoTimeline
+  variant="trail"
+  label="Evidence for the price of a hex bolt, M8 × 40, box of 100"
+  stages={[
+    { title: "Supplier catalogue", status: { label: "Source page", tone: "neutral" },
+      meta: ["spring-catalogue.pdf", "Page 14", "Row 22"],
+      body: ['Listed as "Hex bolt M8 × 40, zinc plated, box of 100" at £12.40 a box.'],
+      link: { label: "Open the source page", href: "#source-page" } },
+    { title: "Extracted price", status: { label: "Matched", tone: "success" },
+      values: [{ term: "Price", detail: "£12.40" }, { term: "Unit", detail: "Box of 100" }],
+      link: { label: "Inspect the extraction", href: "#extraction" } },
+    // …
+  ]}
 />
 ```
 
@@ -82,7 +126,7 @@ Timeline — a dated group with a tile, a heading pair, and nested entries under
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The Timeline showcase page from the standalone version (`components/Data/Timeline/Timeline.html`): plain HTML with the system’s classes — copy the markup.
 

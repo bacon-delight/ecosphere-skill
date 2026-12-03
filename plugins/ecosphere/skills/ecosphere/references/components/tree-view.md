@@ -10,6 +10,8 @@ A hierarchy of links: the ancestor path down to the current node, then its child
 
 Open York (it loads) or Hull (it fails once; Retry). “Show 2 more” appends a page, including a branch that comes back empty.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -32,6 +34,25 @@ const expanded = ref<string[]>(["north", "leeds"]);
 </template>
 ```
 
+React:
+
+```tsx
+const [expanded, setExpanded] = useState(["north", "leeds"]);
+
+<EcoTreeView
+  label="Hierarchy of North region"
+  nodes={nodes}
+  expanded={expanded}
+  onExpandedChange={setExpanded}
+  onToggle={(node, open) => { if (open) loadChildren(node); }}
+  onRetry={loadChildren}
+  onMore={appendPage}
+/>
+
+// nodes: ancestors carry path: true, the current node current: true;
+// a branch not loaded yet has hasChildren: true and state: "loading" | "error" | "empty" while it loads.
+```
+
 ### Depth limit and a repeated unit
 
 A node that repeats among its own ancestors never gets a toggle, so a cycle cannot loop requests.
@@ -43,6 +64,8 @@ tree--tight for a drawer or side panel on a wide screen.
 ### Selection widget
 
 Tab into the tree, then use the arrow keys: Right opens or moves in, Left closes or moves to the parent, Enter or Space selects.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -61,6 +84,24 @@ const depot = (id: string, label: string, code: string): EcoTreeNode => ({ id, l
   v-model:selected="depot"
 />
 </template>
+```
+
+React:
+
+```tsx
+const [open, setOpen] = useState(["p-leeds"]);
+const [depot, setDepot] = useState<string | string[] | null>("p-kirk");
+
+<p className="caption" id="pickLabel">Move 12 vehicles to</p>
+<EcoTreeView
+  selectable
+  labelledby="pickLabel"
+  nodes={depots}
+  expanded={open}
+  onExpandedChange={setOpen}
+  selected={depot}
+  onSelectedChange={setDepot}
+/>
 ```
 
 ## EcoTreeView
@@ -124,7 +165,7 @@ TreeView — a hierarchy: the path of ancestors down to the current node, then t
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A hierarchy of links: the path of ancestors down to the current node, then that node's children in branches that open with a disclosure button and load the first time they open, each tied to its parent by connector lines.
 

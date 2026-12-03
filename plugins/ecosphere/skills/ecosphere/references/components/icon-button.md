@@ -20,6 +20,8 @@ Every icon-only button needs an aria-label, so label is required. The tooltip is
 
 A toggled-on icon takes the filled glyph (ri-star-fill against ri-star-line); is-on carries the colour change only.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -39,9 +41,27 @@ const starred = ref(true);
 </template>
 ```
 
+React:
+
+```tsx
+const [starred, setStarred] = useState(false);
+
+<EcoIconButton
+  pressed={starred}
+  onPressedChange={setStarred}
+  star
+  size="sm"
+  label="Add star"
+  labelPressed="Remove star"
+  tip={starred ? "Starred" : "Star"}
+/>
+```
+
 ### Loading
 
 The glyph becomes the spinner while the action runs; the button keeps its label and focus and ignores clicks.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -58,6 +78,13 @@ function refresh() {
 <EcoIconButton label="Refresh requests" icon="refresh-line" tip="Refresh" :loading="refreshing" @click="refresh" />
 <EcoIconButton label="Sync calendar" icon="loop-right-line" size="sm" outlined loading />
 </template>
+```
+
+React:
+
+```tsx
+<EcoIconButton label="Refresh requests" icon="refresh-line" tip="Refresh" loading={refreshing} onClick={refresh} />
+<EcoIconButton label="Sync calendar" icon="loop-right-line" size="sm" outlined loading />
 ```
 
 ## EcoIconButton

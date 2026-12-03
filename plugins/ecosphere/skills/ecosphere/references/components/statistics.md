@@ -10,6 +10,8 @@ The figures a dashboard leads with: an eyebrow, a value with its delta, a segmen
 
 Lead with the number, not a chart. Step through the periods: the delta follows the direction.
 
+Vue:
+
 ```vue
 <EcoStat label="Requests closed" :value="18" delta="32%" trend="up">
   <template #actions>
@@ -24,9 +26,31 @@ Lead with the number, not a chart. Step through the periods: the delta follows t
 </EcoStat>
 ```
 
+React:
+
+```tsx
+<EcoStat
+  label="Requests closed"
+  value={18}
+  delta="32%"
+  trend="up"
+  actions={
+    <div className="wknav">
+      <button className="iconbtn iconbtn--sm" type="button" aria-label="Previous period" onClick={prev}>
+        <i className="ri-arrow-left-s-line" aria-hidden="true"></i></button>
+      <span className="rangebtn">This week</span>
+      <button className="iconbtn iconbtn--sm" type="button" aria-label="Next period" disabled={isLatest} onClick={next}>
+        <i className="ri-arrow-right-s-line" aria-hidden="true"></i></button>
+    </div>
+  }
+/>
+```
+
 ### Segbar and legend
 
 The parts of one figure, coloured by the magnitude ramp.
+
+Vue:
 
 ```vue
 <EcoStat :segments="[
@@ -36,12 +60,40 @@ The parts of one figure, coloured by the magnitude ramp.
 ]" />
 ```
 
+React:
+
+```tsx
+<EcoStat
+  segments={[
+    { label: "Responded", value: 45 },
+    { label: "Awaiting review", value: 31 },
+    { label: "No response", value: 24 },
+  ]}
+/>
+```
+
 ### KPI grid
 
 Icon, value, toned delta, helper. Returns going down is good: the tone follows the judgement.
 
+Vue:
+
 ```vue
 <div class="kpis">
+  <EcoKpi label="Revenue in May" icon="money-dollar-circle-line" value="$4.82M"
+    delta="Up 6.1%" vs="vs April" judgement="good" hint="All product lines, before tax" />
+  <EcoKpi label="Average order value" icon="shopping-bag-line" value="$86.40"
+    delta="Down 4.5%" trend="down" vs="vs April" judgement="bad" hint="Across 55,790 orders · online and in store" />
+  <EcoKpi label="Returns, last 12 months" icon="refresh-line" value="$1.21M"
+    delta="Down 8.2%" trend="down" vs="vs the prior 12 months" judgement="good" hint="Refunds and exchanges" />
+  <EcoKpi label="Units in stock" icon="box-3-line" value="18,420" delta="Up 2.0%" vs="vs April" hint="Six warehouses" />
+</div>
+```
+
+React:
+
+```tsx
+<div className="kpis">
   <EcoKpi label="Revenue in May" icon="money-dollar-circle-line" value="$4.82M"
     delta="Up 6.1%" vs="vs April" judgement="good" hint="All product lines, before tax" />
   <EcoKpi label="Average order value" icon="shopping-bag-line" value="$86.40"
@@ -177,7 +229,7 @@ ValueChange — one value moving from before to after: the old value struck thro
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The figures a dashboard leads with: an eyebrow, a value with its delta, a segmented bar and its legend.
 

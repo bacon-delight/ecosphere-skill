@@ -10,6 +10,8 @@ Many small values chosen at once: sections, working days, periods.
 
 The dashed pill is not another value; here it adds a section to show the event.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -25,7 +27,18 @@ const sections = ref(["A", "B", "C"]);
 </template>
 ```
 
+React:
+
+```tsx
+const [sections, setSections] = useState(["A", "B", "C"]);
+
+<EcoChoicePills value={sections} onChange={setSections} label="Sections" options={sectionOptions}
+  addable addLabel="Stream instead" onAdd={() => …} />
+```
+
 ### Working days
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -40,7 +53,18 @@ const days = ref(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
 </template>
 ```
 
+React:
+
+```tsx
+const [days, setDays] = useState(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
+
+<EcoChoicePills value={days} onChange={setDays} label="Working days"
+  options={["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => ({ label: d, value: d }))} />
+```
+
 ### Periods a subject may fall in
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -53,6 +77,15 @@ const periods = ref(["P1", "P2", "P4"]);
 <EcoChoicePills v-model="periods" label="Periods"
   :options="['P1','P2','P3','P4','P5','P6','P7','P8'].map((p) => ({ label: p, value: p }))" />
 </template>
+```
+
+React:
+
+```tsx
+const [periods, setPeriods] = useState(["P1", "P2", "P4"]);
+
+<EcoChoicePills value={periods} onChange={setPeriods} label="Periods"
+  options={["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"].map((p) => ({ label: p, value: p }))} />
 ```
 
 ## EcoChoicePills
@@ -106,7 +139,7 @@ ChoicePills — many small values chosen at once: sections, working days, period
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Many small values chosen at once: sections, working days, the periods a subject may fall in.
 

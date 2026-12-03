@@ -10,6 +10,8 @@ Eyebrow, title, one sentence of what the screen governs, and the actions on the 
 
 Keep one primary: the act the screen exists for.
 
+Vue:
+
 ```vue
 <EcoPageHeader
   eyebrow="Institution setup"
@@ -24,9 +26,28 @@ Keep one primary: the act the screen exists for.
 </EcoPageHeader>
 ```
 
+React:
+
+```tsx
+<EcoPageHeader
+  eyebrow="Institution setup"
+  title="Classes, sections and rooms"
+  description="Everything downstream reads from here — the timetable validator, the registers, the report-card template and what guardians see in their app."
+  actions={
+    <>
+      <EcoButton variant="tertiary">Import from CSV</EcoButton>
+      <EcoButton>Add a section</EcoButton>
+      <EcoButton variant="primary" icon="add-line">New class</EcoButton>
+    </>
+  }
+/>
+```
+
 ### Title only, scoped by a cycle
 
 A scope control belongs in the header, ahead of the buttons.
+
+Vue:
 
 ```vue
 <EcoPageHeader eyebrow="Admissions" title="Applicants">
@@ -41,6 +62,27 @@ A scope control belongs in the header, ahead of the buttons.
     <EcoButton variant="primary">Record an enquiry</EcoButton>
   </template>
 </EcoPageHeader>
+```
+
+React:
+
+```tsx
+<EcoPageHeader
+  eyebrow="Admissions"
+  title="Applicants"
+  actions={
+    <>
+      {/* a scope control goes ahead of the buttons */}
+      <div className="cycsel">
+        <button className="cycbtn" type="button" aria-expanded="false">
+          <span className="cycbtn__k">Cycle</span><span>2027–28</span>
+          <svg className="cycbtn__c" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+      </div>
+      <EcoButton variant="primary">Record an enquiry</EcoButton>
+    </>
+  }
+/>
 ```
 
 ## EcoPageHeader
@@ -81,7 +123,7 @@ PageHeader — eyebrow, title, one sentence of what the screen governs, and the 
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Eyebrow, title, one sentence of what the screen governs, and the actions on the same baseline.
 

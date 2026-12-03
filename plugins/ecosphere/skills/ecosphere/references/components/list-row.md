@@ -10,6 +10,8 @@ The workhorse row: star, avatar, title, subtitle and preview, a status badge, me
 
 Unread by default; opening a row settles it to read. The row is a button: click it or press Enter. Star and overflow act on their own.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import type { StatusTone } from "vue-ecosphere";
@@ -50,14 +52,54 @@ function open(r: (typeof rows)[number]) {
 </template>
 ```
 
+React:
+
+```tsx
+<EcoListRows>
+  {rows.map((r) => (
+    <EcoListRow
+      key={r.id}
+      starred={r.starred}
+      onStarredChange={(starred) => update(r.id, { starred })}
+      initials={r.initials}
+      title={r.title}
+      subtitle={r.subtitle}
+      preview={r.preview}
+      status={r.status}
+      statusLabel={r.statusLabel}
+      statusDot={r.dot}
+      meta={r.meta}
+      read={r.read}
+      onOpen={() => open(r)}
+      onMore={(event) => showMenu(r, event)}
+    />
+  ))}
+</EcoListRows>
+```
+
 ### Badge slot
 
 Pass any badge markup through the #badge slot.
+
+Vue:
 
 ```vue
 <EcoListRow title="Access log" subtitle="Unrecognised sign-in from a new device" initials="AL" read meta="9 Aug">
   <template #badge><span class="badge badge--danger"><span class="badge__dot" aria-hidden="true"></span>Needs review</span></template>
 </EcoListRow>
+```
+
+React:
+
+```tsx
+<EcoListRow
+  title="Access log"
+  subtitle="Unrecognised sign-in from a new device"
+  initials="AL"
+  read
+  meta="9 Aug"
+  badge={<span className="badge badge--danger"><span className="badge__dot" aria-hidden="true"></span>Needs review</span>}
+/>
 ```
 
 ## EcoListRow

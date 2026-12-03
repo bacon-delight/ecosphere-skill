@@ -10,6 +10,17 @@ Version 1.0 is a clean break. The components were rebuilt on the Ecosphere desig
 
 The same app setup in 0.x and in 1.0. Open the code to compare them.
 
+React:
+
+```tsx
+// react-ecosphere has no 0.x: it starts at 1.1 with the same API as vue-ecosphere
+import "react-ecosphere/styles.css";
+import { EcoButton, EcoTextField } from "react-ecosphere";
+
+<EcoButton variant="primary">Save</EcoButton>
+<EcoTextField value={name} onChange={setName} label="Name" />
+```
+
 ### Component map
 
 Every 0.x component and what replaces it.

@@ -8,6 +8,8 @@ The multi-line field in three heights, with an optional counter.
 
 ### Textarea
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -20,9 +22,19 @@ const notes = ref("");
 </template>
 ```
 
+React:
+
+```tsx
+const [notes, setNotes] = useState("");
+
+<EcoTextarea value={notes} onChange={setNotes} label="Notes" placeholder="What should the next person know?" first />
+```
+
 ### With a counter
 
 Only where a real limit exists. Type to watch the count.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -37,7 +49,18 @@ const summary = ref("Two checks are still running; the release is otherwise read
 </template>
 ```
 
+React:
+
+```tsx
+const [summary, setSummary] = useState("Two checks are still running; the release is otherwise ready.");
+
+<EcoTextarea value={summary} onChange={setSummary} label="Summary" size="sm" maxLength={140}
+  hint="Shown at the top of the request." first />
+```
+
 ### Filled, long
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -53,9 +76,17 @@ const handover = ref(
 </template>
 ```
 
+React:
+
+```tsx
+<EcoTextarea value={handover} onChange={setHandover} label="Handover" size="lg" first />
+```
+
 ### Over the limit
 
 The counter turns is-over and the fix goes in the error beside it. Trim the text to clear it.
+
+Vue:
 
 ```vue
 <script setup lang="ts">
@@ -70,6 +101,13 @@ const reason = ref(
 <EcoTextarea v-model="reason" label="Reason" size="sm" :maxlength="120"
   :error="reason.length > 120 ? 'Trim it to 120 characters.' : undefined" first />
 </template>
+```
+
+React:
+
+```tsx
+<EcoTextarea value={reason} onChange={setReason} label="Reason" size="sm" maxLength={120}
+  error={reason.length > 120 ? "Trim it to 120 characters." : undefined} first />
 ```
 
 ## EcoTextarea
@@ -133,7 +171,7 @@ Textarea — the multi-line field in three heights: `sm` for a sentence, `md` fo
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The multi-line field: `textarea` in three heights, with an optional counter in a `field__foot` beneath it.
 

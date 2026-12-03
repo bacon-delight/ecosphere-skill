@@ -38,6 +38,8 @@ Always pair a disabled control with text that says why.
 
 While the action runs, the spinner takes the leading icon's place and the label stays, so the button barely moves. It keeps its colour and focus, and ignores clicks.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -56,9 +58,64 @@ function save() {
 </template>
 ```
 
+React:
+
+```tsx
+const [saving, setSaving] = useState(false);
+
+<EcoButton variant="primary" icon="save-line" loading={saving} onClick={save}>Save changes</EcoButton>
+<EcoButton variant="danger" size="sm" loading>Revoke access</EcoButton>
+<EcoButton loading>Export</EcoButton>
+```
+
+### Through the router
+
+With vue-router installed, `to` renders an anchor with the resolved href and navigates without a page load. Middle-click and modifier-clicks still open a new tab.
+
+Vue:
+
+```vue
+<EcoButton variant="primary" to="/docs/actions/link" icon-end="arrow-right-line">See links</EcoButton>
+<EcoButton :to="{ name: 'request', params: { id } }">Open request</EcoButton>
+```
+
+React:
+
+```tsx
+import { Link } from "react-router";
+
+<EcoButton variant="primary" as={Link} to="/docs/actions/link" iconEnd="arrow-right-line">See links</EcoButton>
+<EcoButton as={Link} to={`/requests/${id}`}>Open request</EcoButton>
+```
+
+### Current page
+
+The button for the route you are on carries aria-current="page", and a tertiary one shows it, so a row of them works as a topbar.
+
+Vue:
+
+```vue
+<nav aria-label="Actions">
+  <EcoButton variant="tertiary" to="/docs/actions/button">Button</EcoButton>
+  <EcoButton variant="tertiary" to="/docs/actions/link">Link</EcoButton>
+</nav>
+```
+
+React:
+
+```tsx
+{/* With a router, pass the current page yourself: aria-current="page" */}
+<nav aria-label="Actions">
+  <EcoButton variant="tertiary" as={Link} to="/docs/actions/button" aria-current={path === "/docs/actions/button" ? "page" : undefined}>Button</EcoButton>
+  <EcoButton variant="tertiary" as={Link} to="/docs/actions/link" aria-current={path === "/docs/actions/link" ? "page" : undefined}>Link</EcoButton>
+</nav>
+```
+
 ### On fill
 
 Only on the hero wash: a white button and a glass ghost.
+
+Vue:
 
 ```vue
 <div class="hero__cta">
@@ -67,9 +124,18 @@ Only on the hero wash: a white button and a glass ghost.
 </div>
 ```
 
+React:
+
+```tsx
+<div className="hero__cta">
+  <EcoButton variant="onfill" iconEnd="arrow-right-line">Message them</EcoButton>
+  <EcoButton variant="ghostfill">Browse all records</EcoButton>
+</div>
+```
+
 ## EcoButton
 
-Button — one `primary` (or `danger`) per region; everything else secondary, tertiary or an icon button. `onfill` / `ghostfill` sit on the hero wash only. Name the consequence on a destructive button: "Delete request", never "OK". While its action runs, set `loading`: the leading icon becomes a spinner, the label stays (so the width barely moves), the variant keeps its colour and clicks are ignored.
+Button — one `primary` (or `danger`) per region; everything else secondary, tertiary or an icon button. `onfill` / `ghostfill` sit on the hero wash only. Name the consequence on a destructive button: "Delete request", never "OK". While its action runs, set `loading`: the leading icon becomes a spinner, the label stays (so the width barely moves), the variant keeps its colour and clicks are ignored. Pass `to` to navigate through vue-router's RouterLink when the app has it installed, or `href` for a plain link.
 
 **Vue** · `import { EcoButton } from "vue-ecosphere";`
 
@@ -87,6 +153,7 @@ Button — one `primary` (or `danger`) per region; everything else secondary, te
 | `disabled` | `boolean` | `false` | Pair with text that explains why. |
 | `loading` | `boolean` | `false` | The action is running: a spinner replaces the leading icon, `aria-busy` and `aria-disabled` are set, and clicks (and form submits) are ignored. The button keeps its variant colour (`is-loading`) and its focus. An `href` button renders as a button meanwhile. |
 | `href` | `string` | — | Render as a link. |
+| `to` | `NavTarget` | — | A router destination: renders through RouterLink (an anchor with the resolved href that navigates client-side, `aria-current="page"` on the current page) when vue-router is installed; a string falls back to a plain link. |
 
 **Slots**
 
@@ -108,6 +175,8 @@ Button — one `primary` (or `danger`) per region; everything else secondary, te
 | `disabled` | `boolean` | `false` | Pair with text that explains why. |
 | `loading` | `boolean` | `false` | The action is running: a spinner replaces the leading icon, `aria-busy` and `aria-disabled` are set, and clicks (and form submits) are ignored. The button keeps its variant colour (`is-loading`) and its focus. An `href` button renders as a button meanwhile. |
 | `href` | `string` | — | Render as a link. |
+| `to` | `NavTarget` | — | A router destination, passed as `to` to the `as` component (react-router's `Link`). Without `as`, a string `to` becomes the anchor's `href`. A disabled or loading button still renders a `<button>`. |
+| `as` | `ElementType` | — | The link component for client-side routing, e.g. react-router's `Link` (with `to`) or Next.js's `Link` (with `href`). It receives the props the plain `<a>` gets (`className`, `href` or `to`, `onClick`, the ref, other attributes such as `aria-current`) and must render an `<a>`. Omit it for a plain anchor. |
 | `onClick` | `(event: MouseEvent<HTMLButtonElement \| HTMLAnchorElement>) => void` | — |  |
 | `children` | `ReactNode` | — |  |
 

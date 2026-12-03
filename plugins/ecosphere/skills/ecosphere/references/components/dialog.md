@@ -10,6 +10,8 @@ The centred modal: a title with one line of what it is for, a scrolling body, an
 
 Open it, filter the list, pick one. Tab stays inside; Escape closes.
 
+Vue:
+
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
@@ -36,9 +38,34 @@ const picked = ref<string | null>(null);
 </template>
 ```
 
+React:
+
+```tsx
+const [open, setOpen] = useState(false);
+const [picked, setPicked] = useState<string | null>(null);
+
+<EcoButton variant="primary" icon="add-line" onClick={() => setOpen(true)}>Add a destination</EcoButton>
+
+<EcoDialog open={open} onOpenChange={setOpen} title="Add a destination"
+  subtitle="Pick one of the destinations already configured, or register a new one."
+  note="* Required" confirmLabel="Add destination" confirmDisabled={!picked} onConfirm={add}>
+  <div className="dlg__find">
+    <i className="ri-search-line" aria-hidden="true"></i>
+    <input className="input" type="text" placeholder="Filter destinations…" aria-label="Filter destinations" />
+  </div>
+  <button className="dlg__opt" type="button">
+    <span className="avatar avatar--sm" aria-hidden="true">PC</span>
+    <span className="dlg__opt-b"><span className="dlg__opt-n">Primary cluster</span><span className="dlg__opt-h">eu-west-1 · 4 nodes</span></span>
+  </button>
+  …
+</EcoDialog>
+```
+
 ### Destructive
 
 No body: a confirmation only has to say what is lost and name the action.
+
+Vue:
 
 ```vue
 <EcoDialog v-model:open="open" danger title="Delete “Cold storage”?"
@@ -46,9 +73,19 @@ No body: a confirmation only has to say what is lost and name the action.
   confirm-label="Delete destination" @confirm="remove" />
 ```
 
+React:
+
+```tsx
+<EcoDialog open={open} onOpenChange={setOpen} danger title="Delete “Cold storage”?"
+  subtitle="Everything routed here stops on save. Ninety days of retained objects are deleted with it, and this cannot be undone."
+  confirmLabel="Delete destination" onConfirm={remove} />
+```
+
 ### Loading
 
 confirm-loading while the commit runs: the button shows its spinner and the dialog holds until you close it. For a plain yes-or-no question, useConfirm does this for you.
+
+Vue:
 
 ```vue
 <EcoDialog v-model:open="open" title="Rotate the API key?"
@@ -69,9 +106,60 @@ async function rotate() {
 </script>
 ```
 
+React:
+
+```tsx
+const [open, setOpen] = useState(false);
+const [rotating, setRotating] = useState(false);
+
+async function rotate() {
+  setRotating(true);
+  try {
+    await api.rotateKey();
+    setOpen(false);
+  } finally {
+    setRotating(false);
+  }
+}
+
+<EcoDialog open={open} onOpenChange={setOpen} title="Rotate the API key?"
+  subtitle="Services using the current key keep working for 24 hours, then need the new one."
+  confirmLabel="Rotate key" confirmLoading={rotating} onConfirm={rotate} />
+```
+
+### Must be answered
+
+closable false: no ×, and Escape and the scrim do nothing. Keep it for a step the app cannot continue without, and give the footer the one way on.
+
+Vue:
+
+```vue
+<EcoDialog v-model:open="open" :closable="false" title="Before you continue"
+  subtitle="We keep a record of your choice. You can change the optional ones later in Privacy settings.">
+  <EcoCheckbox v-model="agreed">I have read and agree to the Terms of service</EcoCheckbox>
+  <template #footer>
+    <EcoButton variant="primary" size="sm" :disabled="!agreed" @click="accept">Continue</EcoButton>
+  </template>
+</EcoDialog>
+```
+
+React:
+
+```tsx
+const [agreed, setAgreed] = useState(false);
+
+<EcoDialog open={open} onOpenChange={setOpen} closable={false} title="Before you continue"
+  subtitle="We keep a record of your choice. You can change the optional ones later in Privacy settings."
+  footer={<EcoButton variant="primary" size="sm" disabled={!agreed} onClick={accept}>Continue</EcoButton>}>
+  <EcoCheckbox checked={agreed} onChange={setAgreed}>I have read and agree to the Terms of service</EcoCheckbox>
+</EcoDialog>
+```
+
 ### Wide, with a list of sub-records
 
 dlg--wide for a two-column form; dlgrow for the sub-records.
+
+Vue:
 
 ```vue
 <EcoDialog v-model:open="open" wide title="New class"
@@ -87,9 +175,27 @@ dlg--wide for a two-column form; dlgrow for the sub-records.
 </EcoDialog>
 ```
 
+React:
+
+```tsx
+<EcoDialog open={open} onOpenChange={setOpen} wide title="New class"
+  subtitle="A class is a grade level. Its sections are created with it, and each one gets a register the moment it has a teacher and a room."
+  renderFooter={({ cancel }) => (
+    <>
+      <p className="dlg__note">Registers open once a section has both a teacher and a room.</p>
+      <span className="sp"></span>
+      <EcoButton variant="tertiary" size="sm" onClick={cancel}>Cancel</EcoButton>
+      <EcoButton variant="primary" size="sm" onClick={create}>Create class</EcoButton>
+    </>
+  )}>
+  <div className="fgrid">…</div>
+  <div className="dlgrow">…</div>
+</EcoDialog>
+```
+
 ## EcoDialog
 
-Dialog — the centred modal: a title with one line of what it is for, a scrolling body, and a footer whose last button commits. Name the consequence on the commit button ("Add destination", "Delete destination"), never "OK". A destructive dialog puts `btn--danger` in that position and its subtitle says what is lost. While the commit runs, set `confirmLoading`: the commit button shows its spinner and the dialog stays put (Cancel, ×, Escape and the scrim do nothing) until you close it or clear the flag.
+Dialog — the centred modal: a title with one line of what it is for, a scrolling body, and a footer whose last button commits. Name the consequence on the commit button ("Add destination", "Delete destination"), never "OK". A destructive dialog puts `btn--danger` in that position and its subtitle says what is lost. While the commit runs, set `confirmLoading`: the commit button shows its spinner and the dialog stays put (Cancel, ×, Escape and the scrim do nothing) until you close it or clear the flag. A dialog that must be answered (a consent gate, a required step) sets `closable` to false: no ×, and Escape and the scrim do nothing, so only the footer's own buttons close it.
 
 **Vue** · `import { EcoDialog } from "vue-ecosphere";`
 
@@ -109,6 +215,7 @@ Dialog — the centred modal: a title with one line of what it is for, a scrolli
 | `confirmLoading` | `boolean` | `false` | The commit is running: the commit button shows `loading` (spinner, `aria-busy`, clicks ignored), Cancel and × are disabled, and Escape and the scrim do nothing. Set `open` to false yourself when it succeeds; clear the flag on failure so the user can retry or cancel. |
 | `note` | `string` | — | Left-hand footer note (`dlg__n`), e.g. "* Required". Without it the footer uses `dlg__f--end`. |
 | `dismissible` | `boolean` | `true` | Close on a scrim click (default true). |
+| `closable` | `boolean` | `true` | Offer the implicit ways out: the × button, Escape and the scrim (default true). Set false for a dialog that must be answered; only the footer's buttons (Cancel, `close` from `#footer`) close it. |
 | `closeLabel` | `string` | `"Close"` |  |
 | `open` | `boolean` | `false` |  |
 
@@ -145,6 +252,7 @@ Dialog — the centred modal: a title with one line of what it is for, a scrolli
 | `confirmLoading` | `boolean` | `false` | The commit is running: the commit button shows `loading` (spinner, `aria-busy`, clicks ignored), Cancel and × are disabled, and Escape and the scrim do nothing. Set `open` to false yourself when it succeeds; clear the flag on failure so the user can retry or cancel. |
 | `note` | `ReactNode` | — | Left-hand footer note (`dlg__n`), e.g. "* Required". Without it the footer uses `dlg__f--end`. |
 | `dismissible` | `boolean` | `true` | Close on a scrim click (default true). |
+| `closable` | `boolean` | `true` | Offer the implicit ways out: the × button, Escape and the scrim (default true). Set false for a dialog that must be answered; only the footer's buttons (Cancel, `close` from `renderFooter`) close it. |
 | `closeLabel` | `string` | `"Close"` |  |
 | `open` | `boolean` | `false` | Whether the dialog is open (controlled; v-model:open). |
 | `defaultOpen` | `boolean` | — | Initial open state when uncontrolled. |
@@ -159,7 +267,7 @@ Dialog — the centred modal: a title with one line of what it is for, a scrolli
 
 ## Markup and usage notes
 
-From the design source at v1.1.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The centred modal: a title with one line of what it is for, a scrolling body, and a footer whose last button commits.
 

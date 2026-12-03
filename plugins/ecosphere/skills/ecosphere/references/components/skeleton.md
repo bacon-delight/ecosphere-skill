@@ -10,13 +10,23 @@ Loading placeholders that mirror the real layout, and the loading region that ho
 
 Shape the skeleton like the content it stands in for: rows for a list.
 
+Vue:
+
 ```vue
 <EcoSkeleton shape="row" :count="3" />
+```
+
+React:
+
+```tsx
+<EcoSkeleton shape="row" count={3} />
 ```
 
 ### Bars
 
 Bars for figures and text.
+
+Vue:
 
 ```vue
 <div style="display:flex;flex-direction:column;gap:10px">
@@ -26,9 +36,21 @@ Bars for figures and text.
 </div>
 ```
 
+React:
+
+```tsx
+<div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+  <EcoSkeleton width="120px" height="11px" />
+  <EcoSkeleton width="72px" height="32px" />
+  <EcoSkeleton shape="lines" count={2} />
+</div>
+```
+
 ### Loading a view
 
 One role="status" per loading region, named with what is loading. Set aria-busy on the region being replaced, and show exactly one of loading, error, empty or content at a time.
+
+Vue:
 
 ```vue
 <div aria-busy="true">
@@ -36,13 +58,31 @@ One role="status" per loading region, named with what is loading. Set aria-busy 
 </div>
 ```
 
+React:
+
+```tsx
+<div aria-busy="true">
+  <EcoSkeleton shape="row" count={3} heading label="Loading invoices…" />
+</div>
+```
+
 ### Inside a card
 
 loading--inline drops the padding and starts with a visible line saying what is loading, so no hidden status text is needed.
 
+Vue:
+
 ```vue
 <div class="card__body" aria-busy="true">
   <EcoSkeleton layout="inline" label="Loading charges for this invoice…" height="32px" :count="3" />
+</div>
+```
+
+React:
+
+```tsx
+<div className="card__body" aria-busy="true">
+  <EcoSkeleton layout="inline" label="Loading charges for this invoice…" height="32px" count={3} />
 </div>
 ```
 
