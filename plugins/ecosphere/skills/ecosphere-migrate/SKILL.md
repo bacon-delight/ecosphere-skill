@@ -8,7 +8,7 @@ description: Playbook for moving a Vue 3 or React app onto the Ecosphere design 
 The goal is that the app uses **the Ecosphere package for its framework as its only component system**: `vue-ecosphere` in a Vue app, `react-ecosphere` in a React app, in Ecosphere's own look. That means no other UI kit, no theme provider and no hand-rolled generic components. Screens keep their behaviour; only their building blocks change. Use the `ecosphere` skill for the API of every component: open its `references/components.md` before writing a prop, and read the React table in each component file when the app is React.
 
 <!-- library:start -->
-References generated from **vue-ecosphere 1.2.1** (97 components, tag [v1.2.1](https://github.com/bacon-delight/vue-ecosphere/tree/v1.2.1)) and **react-ecosphere 1.2.0** (tag [v1.2.0](https://github.com/bacon-delight/react-ecosphere/tree/v1.2.0)). Check the app's installed version with `npm ls vue-ecosphere` or `npm ls react-ecosphere`. If it is older, a component or prop listed here may be missing: confirm in the package's `dist/index.d.ts` before using it.
+References generated from **vue-ecosphere 1.2.1** (97 components, tag [v1.2.1](https://github.com/bacon-delight/vue-ecosphere/tree/v1.2.1)) and **react-ecosphere 1.2.1** (tag [v1.2.1](https://github.com/bacon-delight/react-ecosphere/tree/v1.2.1)). Check the app's installed version with `npm ls vue-ecosphere` or `npm ls react-ecosphere`. If it is older, a component or prop listed here may be missing: confirm in the package's `dist/index.d.ts` before using it.
 <!-- library:end -->
 
 ## 1. Inventory

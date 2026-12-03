@@ -166,6 +166,7 @@ TreeView — a hierarchy: the path of ancestors down to the current node, then t
 | `onSelect` | `(node: EcoTreeNode) => void` | — | A node was selected (or, with `multiple`, toggled). |
 | `onRetry` | `(node: EcoTreeNode) => void` | — | Retry was pressed in a branch that failed to load. |
 | `onMore` | `(node: EcoTreeNode) => void` | — | A branch's "show more" button was pressed. |
+| `renderMore` | `(node: EcoTreeNode) => ReactNode` | — | Replaces the "show more" button of every branch that has `more` (the `#more` slot), e.g. a link to the next page. |
 
 `className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
 
