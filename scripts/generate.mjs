@@ -620,7 +620,7 @@ function vueCounterpart(a, prop, docRows) {
 
 function renderReactApi(name, a, r, docRows) {
 	const head = `**React** · \`import { ${name} } from "react-ecosphere";\``;
-	const out = [r.ref ? `${head} · \`ref\` reaches the root element (\`${r.ref}\`)` : head, ""];
+	const out = [r.ref ? `${head} · \`ref\` gives the \`${r.ref}\`` : head, ""];
 	if (r.props.length) {
 		out.push("| Prop | Type | Default | Description |", "| --- | --- | --- | --- |");
 		for (const p of r.props) {
@@ -630,7 +630,7 @@ function renderReactApi(name, a, r, docRows) {
 		}
 		out.push("");
 	}
-	out.push("Other attributes (`className`, `style`, `id`, `aria-*`, `data-*`, native handlers) go on the root element.", "");
+	out.push("`className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.", "");
 	return out.join("\n");
 }
 

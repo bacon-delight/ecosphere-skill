@@ -1,6 +1,6 @@
 # Changelog
 
-The plugin version follows vue-ecosphere: each library release produces a plugin release with the same kind of bump (major, minor or patch).
+The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
 ## Unreleased
 
