@@ -1,0 +1,89 @@
+# Time picker
+
+Group: Forms · Docs: https://ecosphere.dev/docs/forms/time-picker · Components: `EcoTimePicker`
+
+A time field and the list of times that opens from it.
+
+## Examples
+
+### Time field
+
+Times are banded Morning and Afternoon. Type any time the list does not hold.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const sendAt = ref("09:30");
+</script>
+
+<template>
+<EcoTimePicker v-model="sendAt" label="Send at" hint="Your timezone, GMT+5:30."
+  start="08:00" end="14:00" :step="30" first />
+</template>
+```
+
+### Empty
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const reminder = ref("");
+</script>
+
+<template>
+<EcoTimePicker v-model="reminder" label="Reminder" placeholder="HH:MM AM" first />
+</template>
+```
+
+## EcoTimePicker
+
+TimePicker — a time field with a clock glyph, and the `timelist` of times that opens from it, banded by `timelist__sec` (Morning, Afternoon, Evening). Offer the times people actually pick (`step`, `start`, `end`) and keep the field typed for anything the list does not hold. Say the timezone in the hint. `v-model` is 24-hour `HH:mm`.
+
+`import { EcoTimePicker } from "vue-ecosphere";`
+
+**v-model:** `v-model` (`string`), `v-model:open` (`boolean`)
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — |  |
+| `required` | `boolean` | — |  |
+| `hint` | `string` | — |  |
+| `error` | `string` | — |  |
+| `invalid` | `boolean` | — |  |
+| `first` | `boolean` | — |  |
+| `disabled` | `boolean` | — |  |
+| `id` | `string` | — |  |
+| `placeholder` | `string` | — |  |
+| `step` | `number` | `30` | Minutes between options. |
+| `start` | `string` | `"08:00"` | First option, `HH:mm`. |
+| `end` | `string` | `"18:00"` | Last option, `HH:mm`. |
+| `hour12` | `boolean` | `true` | Show "09:30 AM" rather than "09:30". |
+| `modelValue` | `string` | `""` |  |
+| `open` | `boolean` | `false` |  |
+
+**Events**
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `update:open` | `value: boolean` |  |
+| `update:modelValue` | `value: string` |  |
+
+**Slots**
+
+| Slot | Slot props | Description |
+| --- | --- | --- |
+| `label` | — |  |
+
+## Markup and usage notes
+
+From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+
+A time field with a clock glyph, and the `timelist` column of times that opens from it in the popover layer.
+
+You provide the value, the step between options and the timezone note; the system provides the field, the panel and the selected state. Offer the times people actually pick — half-hours inside working hours, banded by `timelist__sec` — rather than every minute of the day, and let the field stay typed for anything the list does not hold.
+
+Say which timezone the time is in as a `field__hint` whenever the reader might not be in it; a bare "09:30" is only unambiguous on a screen nobody shares. Keep the figures in `--font-num`, as the list does, so a column of times reads straight down.

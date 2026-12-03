@@ -1,0 +1,77 @@
+# Meter
+
+Group: Data display · Docs: https://ecosphere.dev/docs/data/meter · Components: `EcoMeter`
+
+One proportion, in the two shapes a dashboard needs: a 6px bar and a 92px ring.
+
+## Examples
+
+### Bar — in a row, beside its figure
+
+Attendance at 61% is a warning; 61% of the syllabus covered in October is not. Use state only where it means something.
+
+```vue
+<EcoMeter :value="82" />
+<EcoMeter :value="94" state="ok" />
+<EcoMeter :value="61" state="warn" />
+<EcoMeter :value="28" state="bad" />
+```
+
+### Ring — leading a card
+
+The ring is self-labelling: the figure sits in the middle.
+
+```vue
+<EcoMeter form="ring" :value="91" label="Attendance" />
+<EcoMeter form="ring" :value="96" state="ok" label="Fees cleared" />
+<EcoMeter form="ring" :value="64" state="warn" label="Papers set" />
+<EcoMeter form="ring" :value="31" state="bad" label="Rooms mapped" />
+```
+
+### Bar inside a list row
+
+Down a list, the bar keeps a fixed share of the row so every bar lines up.
+
+```vue
+<div class="lbr">
+  <span class="lbr__b">
+    <span class="lbr__n">Grade 9 · section D</span>
+    <span class="lbr__h">38 of 42 seats</span>
+  </span>
+  <EcoMeter :value="90" />
+</div>
+```
+
+## EcoMeter
+
+Meter — one proportion, as a 6px bar (one column of many: a table cell, beside a label, down a list) or a 92px ring (a single figure leading a card). Always paired with its figure. `state` colours the fill by state, not by value: use it only where high and low genuinely mean good and bad.
+
+`import { EcoMeter } from "vue-ecosphere";`
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` (required) | `number` | — | Proportion, 0–100. |
+| `form` | `MeterForm` | `"bar"` | Bar for one column of many; ring for a single figure leading a card. |
+| `state` | `MeterState` | — | Colours the fill by state. Only where high and low genuinely mean good and bad. |
+| `label` | `string` | — | Ring caption below the figure ("Attendance"). |
+| `showValue` | `boolean` | `true` | Show the figure beside a bar. Off only when the figure is printed elsewhere in the row. |
+
+**Slots**
+
+| Slot | Slot props | Description |
+| --- | --- | --- |
+| `default` | — |  |
+
+## Markup and usage notes
+
+From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+
+One proportion, in the two shapes a dashboard needs: a 6px bar and a 92px ring.
+
+Use the bar wherever the proportion is one column of many — inside a table cell, beside a label, down a list — and the ring where a single figure leads a card. Both are a filled arc over an unfilled track, and both take `--surface-sunken` for that track: the same "unfilled measure" grey the charts use behind a column, so a meter and a bar chart on the same page agree about what empty looks like.
+
+The ring is one element. A `conic-gradient` supplies the arc and a `--surface` disc punches the middle out, so the value is a single custom property — `style="--v:91%"` — with no SVG, no arc maths and nothing to keep in sync. Put the figure in the `<b>`; at 92px it is legible and the ring is then self-labelling.
+
+`--ok`, `--warn` and `--bad` colour the fill by state, not by value. Use them only where high and low genuinely mean good and bad: attendance at 61% is a warning, but 61% of the syllabus covered in October is not. Always pair a meter with its figure — a bar alone tells the reader the shape of a number they cannot read.

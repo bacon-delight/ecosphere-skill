@@ -1,0 +1,44 @@
+name: Release
+
+# A manually pushed v* tag: check it matches the manifests, package, and publish the release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Tag matches the plugin version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(node -p "require('./plugins/ecosphere/.claude-plugin/plugin.json').version")
+          if [ "$TAG" != "v$version" ]; then echo "::error::Tag $TAG does not match plugin version $version"; exit 1; fi
+
+      - run: npm run verify
+
+      - run: npm run package
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+          else
+            gh release create "$TAG" dist/*.zip --title "$TAG" --notes-file dist/RELEASE_NOTES.md
+          fi

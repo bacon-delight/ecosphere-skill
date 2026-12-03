@@ -1,0 +1,63 @@
+# Tags
+
+Group: Data display · Docs: https://ecosphere.dev/docs/data/tags · Components: `EcoTags`, `EcoTag`
+
+Tag cloud, e.g. “what you have in common”.
+
+## Examples
+
+### From an array
+
+Pass the labels as items; each renders as a tag.
+
+```vue
+<EcoTags :items="['State University', 'Support Guild', 'Consulting Guild']" />
+```
+
+### With EcoTag children
+
+Or write the tags yourself when they need their own markup.
+
+```vue
+<EcoTags>
+  <EcoTag>State University</EcoTag>
+  <EcoTag>Support Guild</EcoTag>
+  <EcoTag>Consulting Guild</EcoTag>
+</EcoTags>
+```
+
+## EcoTags
+
+Tags — a wrapping tag cloud (`tags`), e.g. "what you have in common". Pass `items` or `EcoTag` children.
+
+`import { EcoTags } from "vue-ecosphere";`
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `string[]` | — | Tag labels; the default slot overrides them. |
+
+**Slots**
+
+| Slot | Slot props | Description |
+| --- | --- | --- |
+| `default` | — |  |
+
+## EcoTag
+
+Tag — one pill in a tag cloud (`tag`), e.g. a shared group or school. Sits inside `EcoTags`.
+
+`import { EcoTag } from "vue-ecosphere";`
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Text label; the default slot overrides it. |
+
+**Slots**
+
+| Slot | Slot props | Description |
+| --- | --- | --- |
+| `default` | — |  |

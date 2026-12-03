@@ -1,0 +1,123 @@
+# OTP field
+
+Group: Forms · Docs: https://ecosphere.dev/docs/forms/otp-field · Components: `EcoOtpField`
+
+A one-time code, one box per digit, in four, five or six digits.
+
+## Examples
+
+### Six digits
+
+Typing advances, Backspace goes back, and pasting a code fills every box.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const completed = ref("");
+</script>
+
+<template>
+<EcoOtpField v-model="code" label="Verification code"
+  hint="We sent it to +91 98••• •••21." @complete="(c) => (completed = c)" first />
+</template>
+```
+
+### Four digits
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const pin = ref("4289");
+</script>
+
+<template>
+<EcoOtpField v-model="pin" label="PIN" :length="4" first />
+</template>
+```
+
+### Five, grouped
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const access = ref("42891");
+</script>
+
+<template>
+<EcoOtpField v-model="access" label="Access code" :length="5" size="sm" :group-after="2" first />
+</template>
+```
+
+### Wrong code
+
+Always offer a way to send another.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const wrong = ref("428913");
+</script>
+
+<template>
+<EcoOtpField v-model="wrong" label="Verification code"
+  error="That code has expired. Send a new one." first />
+</template>
+```
+
+## EcoOtpField
+
+OtpField — a one-time code, one box per digit, so a person sees how long the code is before typing. Typing advances, Backspace goes back, a paste fills every box. A wrong code is wrong as a whole: the group turns `is-invalid`. Say where the code went in the hint, masked.
+
+`import { EcoOtpField } from "vue-ecosphere";`
+
+**v-model:** `v-model` (`string`)
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — |  |
+| `required` | `boolean` | — |  |
+| `hint` | `string` | — |  |
+| `error` | `string` | — |  |
+| `invalid` | `boolean` | — |  |
+| `first` | `boolean` | — |  |
+| `disabled` | `boolean` | — |  |
+| `length` | `4 \| 5 \| 6` | `6` | Number of digits: 4, 5 or 6. |
+| `size` | `"md" \| "sm"` | `"md"` | Smaller boxes (`otp--sm`). |
+| `groupAfter` | `number` | — | Put a separator (`otp__sep`) after this many digits, e.g. 2 for "42 891". |
+| `groupLabel` | `string` | `"Verification code"` | Accessible name of the group when there is no label. |
+| `modelValue` | `string` | `""` |  |
+
+**Events**
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `update:modelValue` | `value: string` |  |
+| `complete` | `code: string` |  |
+
+**Slots**
+
+| Slot | Slot props | Description |
+| --- | --- | --- |
+| `label` | — |  |
+
+**Exposed**
+
+| Name | Type |
+| --- | --- |
+| `focus` | `() => void` |
+
+## Markup and usage notes
+
+From the design source at v1.0.1. The class names are what the Vue component renders; write them by hand only in plain HTML.
+
+A one-time code, one box per digit, in four, five or six digits.
+
+You provide the digit count and the destination the code went to; the field provides the boxes, the filled state and the figure face. The count is part of the design — a person should see how long the code is before they start typing, which is why this is not a single input.
+
+Set `autocomplete="one-time-code"` and `inputmode="numeric"` so a phone offers the code from the message. Mark each entered digit `is-filled`, and put the whole group in `is-invalid` rather than marking one box: a wrong code is wrong as a whole. Say where the code was sent in a `field__hint`, masked, and always offer a way to send another — an expired code with no way forward is a dead end.

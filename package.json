@@ -1,0 +1,23 @@
+{
+	"name": "ecosphere-skill",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Agent skills for the Ecosphere Design System (vue-ecosphere), packaged as a Claude Code and OpenAI (ChatGPT / Codex) plugin.",
+	"license": "MIT",
+	"type": "module",
+	"engines": {
+		"node": ">=20.19"
+	},
+	"scripts": {
+		"generate": "node scripts/generate.mjs",
+		"check": "node scripts/generate.mjs --check",
+		"verify": "node scripts/verify.mjs",
+		"package": "node scripts/package.mjs",
+		"sync": "node scripts/sync.mjs"
+	},
+	"devDependencies": {
+		"@vue/compiler-sfc": "3.5",
+		"typescript": "~5.9.3",
+		"vue-component-meta": "3.3.14"
+	}
+}

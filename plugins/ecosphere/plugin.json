@@ -1,0 +1,35 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "ecosphere",
+	"version": "1.0.0",
+	"description": "Build and migrate Vue UIs with the Ecosphere design system (vue-ecosphere): the full component API, examples, design tokens and rules, plus a migration playbook from Ant Design Vue.",
+	"author": {
+		"name": "bacon-delight",
+		"url": "https://github.com/bacon-delight"
+	},
+	"homepage": "https://ecosphere.dev",
+	"repository": "https://github.com/bacon-delight/ecosphere-skill",
+	"license": "MIT",
+	"keywords": ["ecosphere", "vue-ecosphere", "vue", "design-system", "ui", "components", "design-tokens"],
+	"extensions": {
+		"com.openai": {
+			"interface": {
+				"displayName": "Ecosphere",
+				"shortDescription": "Ecosphere UI for Vue apps",
+				"longDescription": "Ecosphere is a Vue 3 design system published on npm as vue-ecosphere: blue-on-slate components, design tokens and a framework-agnostic stylesheet. This plugin teaches the agent to build with it: every component's props, events, slots and v-model, the docs examples, the tokens, and the rules that keep screens consistent (Ecosphere components only, tokens instead of raw values, RemixIcon, one primary button per region). A second skill is a step-by-step playbook for moving an app from Ant Design Vue or hand-rolled components onto Ecosphere. The references are regenerated from each vue-ecosphere release.",
+				"developerName": "bacon-delight",
+				"category": "Developer Tools",
+				"capabilities": ["Read", "Write"],
+				"websiteURL": "https://ecosphere.dev",
+				"defaultPrompt": [
+					"Build a settings page for this app with Ecosphere components.",
+					"Migrate this view from Ant Design Vue to Ecosphere.",
+					"Which Ecosphere component fits a filterable list with bulk actions?"
+				],
+				"brandColor": "#1d57a6",
+				"composerIcon": "./assets/logo.png",
+				"logo": "./assets/logo.png"
+			}
+		}
+	}
+}

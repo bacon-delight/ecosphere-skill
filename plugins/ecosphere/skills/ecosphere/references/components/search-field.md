@@ -1,0 +1,88 @@
+# Search field
+
+Group: Forms · Docs: https://ecosphere.dev/docs/forms/search-field · Components: `EcoSearchField`
+
+The page search bar and the compact finder with its filter.
+
+## Examples
+
+### Page search
+
+Type and press Enter; Escape or the clear button empties it.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const q = ref("");
+const searched = ref("");
+</script>
+
+<template>
+<EcoSearchField v-model="q" placeholder="Search requests, owners, or destinations"
+  label="Search requests" @search="(v) => (searched = v)" />
+</template>
+```
+
+### Finder
+
+Sits inside a toolbar and carries its own filter button.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const f = ref("");
+const filterOn = ref(false);
+</script>
+
+<template>
+<EcoSearchField v-model="f" variant="finder" placeholder="Filter requests"
+  label="Filter requests" filter-label="Filter requests" :filter-active="filterOn"
+  @filter="filterOn = !filterOn" />
+</template>
+```
+
+## EcoSearchField
+
+SearchField — `search` is the full-width page bar; `finder` is the compact one that sits in a toolbar and carries its own filter button. The clear button shows only while there is a value. Enter emits `search`; Escape clears.
+
+`import { EcoSearchField } from "vue-ecosphere";`
+
+**v-model:** `v-model` (`string`)
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"search" \| "finder"` | `"search"` | Full-width page bar, or the compact toolbar finder. |
+| `placeholder` | `string` | — | What can be searched. |
+| `label` | `string` | — | Accessible name of the input. |
+| `clearLabel` | `string` | `"Clear search"` | Name and tooltip of the clear button. |
+| `filter` | `boolean` | `true` | Finder only: show the filter button. |
+| `filterActive` | `boolean` | — | Finder only: a filter is applied (`filb is-on`). |
+| `filterLabel` | `string` | `"Filter"` | Accessible name of the filter button. |
+| `filterOpen` | `boolean` | — | Finder only: the filter menu is open (`aria-expanded`). |
+| `disabled` | `boolean` | — |  |
+| `modelValue` | `string` | `""` |  |
+
+**Events**
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `filter` | — | Finder only: show the filter button (filb). |
+| `search` | `value: string` |  |
+| `update:modelValue` | `value: string` |  |
+| `clear` | — |  |
+
+**Slots**
+
+| Slot | Slot props | Description |
+| --- | --- | --- |
+| `filter` | — |  |
+
+**Exposed**
+
+| Name | Type |
+| --- | --- |
+| `focus` | `() => void \| undefined` |

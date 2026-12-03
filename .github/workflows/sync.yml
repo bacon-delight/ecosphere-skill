@@ -1,0 +1,67 @@
+name: Sync with vue-ecosphere
+
+# Regenerates the references when a new vue-ecosphere version is on npm, bumps the plugin,
+# and releases it. Commit, tag and release happen in this one job: pushes made with
+# GITHUB_TOKEN do not trigger other workflows, so release.yml would not run for them.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "vue-ecosphere version to sync to (default: latest on npm)"
+        required: false
+  repository_dispatch:
+    types: [vue-ecosphere-released]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - id: sync
+        name: Regenerate if the library moved
+        env:
+          REQUESTED: ${{ inputs.version || github.event.client_payload.version || '' }}
+        run: |
+          if [ -n "$REQUESTED" ]; then node scripts/sync.mjs --version "$REQUESTED"; else node scripts/sync.mjs; fi
+
+      - name: Verify and package
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          npm run verify
+          npx -y @anthropic-ai/claude-code plugin validate .
+          npm run package
+
+      - name: Commit, tag and release
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.sync.outputs.version }}
+          LIBRARY: ${{ steps.sync.outputs.library }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(sync): vue-ecosphere $LIBRARY, plugin $VERSION"
+          git tag "v$VERSION"
+          git push origin HEAD:main "v$VERSION"
+          gh release create "v$VERSION" dist/*.zip --title "v$VERSION" --notes-file dist/RELEASE_NOTES.md

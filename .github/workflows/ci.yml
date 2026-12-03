@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Verify manifests, versions, skills and links
+        run: npm run verify
+
+      - name: Validate with Claude Code
+        run: |
+          npx -y @anthropic-ai/claude-code plugin validate .
+          npx -y @anthropic-ai/claude-code plugin validate plugins/ecosphere
+
+      - name: Check out vue-ecosphere at the recorded version
+        run: |
+          version=$(node -p "require('./plugins/ecosphere/skills/ecosphere/references/library.json').version")
+          git clone --quiet --depth 1 --branch "v$version" https://github.com/bacon-delight/vue-ecosphere.git "$RUNNER_TEMP/vue-ecosphere"
+          npm ci --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/vue-ecosphere"
+
+      - name: References match the library
+        run: npm run check -- --library "$RUNNER_TEMP/vue-ecosphere"
+
+      - name: Package
+        run: npm run package

@@ -1,0 +1,71 @@
+# Icon button
+
+Group: Actions · Docs: https://ecosphere.dev/docs/actions/icon-button · Components: `EcoIconButton`
+
+Icon-only buttons: default, small, outlined, with an unread dot, and a star toggle.
+
+## Examples
+
+### Default, small and outlined
+
+Every icon-only button needs an aria-label, so label is required. The tooltip is extra, never a replacement for it.
+
+```vue
+<EcoIconButton label="Notifications" icon="notification-3-line" tip="Notifications" dot />
+<EcoIconButton label="Filter requests" icon="filter-3-line" tip="Filter" size="sm" />
+<EcoIconButton label="Save record" icon="bookmark-line" tip="Save record" outlined />
+```
+
+### Star on / off
+
+A toggled-on icon takes the filled glyph (ri-star-fill against ri-star-line); is-on carries the colour change only.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const starred = ref(true);
+</script>
+
+<template>
+<EcoIconButton
+  v-model:pressed="starred"
+  star
+  size="sm"
+  label="Add star"
+  label-pressed="Remove star"
+  :tip="starred ? 'Starred' : 'Star'"
+/>
+</template>
+```
+
+## EcoIconButton
+
+IconButton — an icon-only button: default, small, outlined, with an unread dot, or a star toggle. Every icon-only button needs an `aria-label` (the required `label`); `tip` adds the hover tooltip, which is not a substitute for it. A toggled-on icon takes the filled glyph (`ri-star-fill`), and `is-on` carries the colour change only.
+
+`import { EcoIconButton } from "vue-ecosphere";`
+
+**v-model:** `v-model:pressed` (`boolean`)
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` (required) | `string` | — | Accessible name, rendered as `aria-label`. Required: the button has no visible text. |
+| `icon` | `string` | — | RemixIcon name. Defaults to `star-line` / `star-fill` for a star toggle. |
+| `iconPressed` | `string` | — | Icon while pressed (the filled glyph). |
+| `labelPressed` | `string` | — | `aria-label` while pressed, e.g. "Remove star" against "Add star". |
+| `size` | `"md" \| "sm"` | `"md"` | 36px or the small size for rows and toolbars. |
+| `outlined` | `boolean` | `false` | Outlined (`iconbtn--out`). |
+| `star` | `boolean` | `false` | Star toggle (`iconbtn--star`); implies a pressed state. |
+| `dot` | `boolean` | `false` | Unread dot (`iconbtn__dot`). |
+| `tip` | `string` | — | Hover tooltip text (`data-tip`). |
+| `type` | `"button" \| "submit" \| "reset"` | `"button"` |  |
+| `disabled` | `boolean` | `false` | Native disabled. |
+| `pressed` | `boolean` | `undefined` | Pressed state. Leave unbound for a plain action button; bind it to make a toggle. |
+
+**Events**
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `update:pressed` | `value: boolean \| undefined` |  |

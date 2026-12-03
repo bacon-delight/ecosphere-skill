@@ -1,0 +1,112 @@
+# Compose modal
+
+Group: Feedback & overlays · Docs: https://ecosphere.dev/docs/feedback/compose-modal · Components: `EcoComposeModal`
+
+The centred new-message window for long-form composition: To with Cc and Bcc, Subject, the message, formatting, and Send.
+
+## Examples
+
+### Compose
+
+Fill in To and a message to enable Send. The font button shows the formatting bar; the chevron schedules.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { useToast } from "vue-ecosphere";
+
+const open = ref(false);
+const to = ref("");
+const subject = ref("");
+const body = ref("");
+const when = ref<string | undefined>();
+const toast = useToast();
+function send() {
+	open.value = false;
+	toast.success("Message sent", { description: `To ${to.value}.` });
+	to.value = subject.value = body.value = "";
+	when.value = undefined;
+}
+</script>
+
+<template>
+<EcoButton variant="primary" icon="edit-line" @click="open = true">New message</EcoButton>
+
+<EcoComposeModal
+  v-model:open="open" v-model:to="to" v-model:subject="subject" v-model:body="body"
+  :when="when" @send="send" @schedule="when = 'Tomorrow, 09:00'" @format="(k) => …" @discard="…"
+/>
+</template>
+```
+
+### With a record rail
+
+Context about the recipient beside the draft.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+
+const open = ref(false);
+</script>
+
+<template>
+<EcoComposeModal v-model:open="open" to="grace.kim@example.com">
+  <template #rail>
+    <dl class="kv">…</dl>
+  </template>
+</EcoComposeModal>
+</template>
+```
+
+## EcoComposeModal
+
+ComposeModal — the centred new-message window for long-form composition: To (with Cc and Bcc on demand), Subject, the message, a formatting bar, and a footer with Send (and an optional schedule split), attach and discard. Put record context in the `rail` slot. Use Dialog for short decisions and Drawer for a record read beside the list.
+
+`import { EcoComposeModal } from "vue-ecosphere";`
+
+**v-model:** `v-model:open` (`boolean`), `v-model:to` (`string`), `v-model:cc` (`string`), `v-model:bcc` (`string`), `v-model:subject` (`string`), `v-model:body` (`string`)
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `"New message"` | cmodal__t. |
+| `toPlaceholder` | `string` | `"Search your directory, or type an address"` |  |
+| `subjectPlaceholder` | `string` | `"What is this about?"` |  |
+| `bodyPlaceholder` | `string` | `"Write your message"` |  |
+| `sendLabel` | `string` | `"Send"` | Primary action. Disabled until To and a subject or message are filled (or sendEnabled). |
+| `schedulable` | `boolean` | `true` | Show the schedule-send chevron beside Send (emits `schedule`). |
+| `when` | `string` | — | Scheduled time shown in the footer (`cwhen`), e.g. "Tomorrow, 09:00". |
+| `sendEnabled` | `boolean` | `false` | Allow sending even when To or the message is empty. |
+| `dismissible` | `boolean` | `false` | Close on a scrim click (default false: a draft is not thrown away by a stray click). |
+| `open` | `boolean` | `false` |  |
+| `to` | `string` | `""` |  |
+| `cc` | `string` | `""` |  |
+| `bcc` | `string` | `""` |  |
+| `subject` | `string` | `""` |  |
+| `body` | `string` | `""` |  |
+
+**Events**
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `update:open` | `value: boolean` |  |
+| `close` | — |  |
+| `update:to` | `value: string` |  |
+| `update:cc` | `value: string` |  |
+| `update:bcc` | `value: string` |  |
+| `update:subject` | `value: string` |  |
+| `update:body` | `value: string` |  |
+| `send` | `message: { to: string; cc: string; bcc: string; subject: string; body: string; }` |  |
+| `schedule` | — |  |
+| `attach` | — |  |
+| `discard` | — |  |
+| `format` | `kind: EcoComposeFormat` |  |
+
+**Slots**
+
+| Slot | Slot props | Description |
+| --- | --- | --- |
+| `to` | — |  |
+| `rail` | — |  |

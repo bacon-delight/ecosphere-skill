@@ -1,0 +1,72 @@
+# Card
+
+Group: Layout · Docs: https://ecosphere.dev/docs/layout/card · Components: `EcoCard`
+
+The resting surface: one border, --el-rest, and no lift on hover.
+
+## Examples
+
+### Stat card
+
+An eyebrow and a figure on the left of the head, period controls on the right.
+
+```vue
+<EcoCard eyebrow="Requests closed" body-style="padding-top: 6px">
+  <template #head>
+    <div class="stat__value">
+      <span class="stat__n">18</span>
+      <span class="stat__delta"><i class="ri-arrow-up-line" aria-hidden="true"></i>32%</span>
+    </div>
+  </template>
+  <template #actions>
+    <div class="wknav">…</div>
+  </template>
+  <svg class="plot" viewBox="0 0 554 172" role="img" aria-label="Requests closed, This week">…</svg>
+</EcoCard>
+```
+
+### Upcoming
+
+A card title with one link opposite it, and rows in the body.
+
+```vue
+<EcoCard title="Upcoming" class="upcoming">
+  <template #actions>
+    <button class="link" type="button">Calendar<i class="arr ri-arrow-right-line" aria-hidden="true"></i></button>
+  </template>
+  <button class="urow" type="button">
+    <span class="urow__l"><span class="urow__time">9:00 AM</span><span class="urow__day">Today</span></span>
+    <span class="urow__b"><span class="urow__n">Deploy window</span><span class="urow__h">Release 4.12 · Northwind</span></span>
+    <i class="urow__go ri-arrow-right-s-line" aria-hidden="true"></i>
+  </button>
+  …
+</EcoCard>
+```
+
+## EcoCard
+
+Card — the resting surface: `--el-rest` and nothing more, and it does not lift on hover. An optional head carries an eyebrow or a card title on the left and controls on the right (`#actions`); the body holds the content. `#footer` sits after the body, edge to edge.
+
+`import { EcoCard } from "vue-ecosphere";`
+
+**Props**
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `eyebrow` | `string` | — | Small caps label at the top of the head. |
+| `title` | `string` | — | Card title (`card-title`). |
+| `as` | `"h2" \| "h3" \| "h4"` | `"h2"` | Heading level of the title. |
+| `tag` | `string` | `"div"` | Element to render. |
+| `flush` | `boolean` | `false` | Drop the body padding (tables, timetables and charts that run to the edge). |
+| `bodyStyle` | `StyleValue` | `—` | Inline style on `card__body`, as the artifact uses for a chart under a stat head (`padding-top: 6px`). |
+
+**Slots**
+
+| Slot | Slot props | Description |
+| --- | --- | --- |
+| `eyebrow` | — |  |
+| `title` | — |  |
+| `head` | — |  |
+| `actions` | — |  |
+| `default` | — |  |
+| `footer` | — |  |
