@@ -5,14 +5,14 @@
 		"url": "https://github.com/bacon-delight"
 	},
 	"metadata": {
-		"description": "Skills for building Vue UIs with the Ecosphere design system (vue-ecosphere).",
+		"description": "Skills for building Vue and React UIs with the Ecosphere design system (vue-ecosphere, react-ecosphere).",
 		"version": "1.1.0"
 	},
 	"plugins": [
 		{
 			"name": "ecosphere",
 			"source": "./plugins/ecosphere",
-			"description": "Build and migrate Vue UIs with the Ecosphere design system (vue-ecosphere): the full component API, examples, design tokens and rules, plus a migration playbook from Ant Design Vue.",
+			"description": "Build and migrate Vue and React UIs with the Ecosphere design system (vue-ecosphere, react-ecosphere): the full component API, examples, design tokens and rules, plus a migration playbook from Ant Design and other kits.",
 			"version": "1.1.0",
 			"author": {
 				"name": "bacon-delight",
@@ -25,6 +25,8 @@
 				"ecosphere",
 				"vue-ecosphere",
 				"vue",
+				"react",
+				"react-ecosphere",
 				"design-system",
 				"ui",
 				"components",

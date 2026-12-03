@@ -4,6 +4,7 @@ The plugin version follows vue-ecosphere: each library release produces a plugin
 
 ## Unreleased
 
+- React support: the skills detect whether a project uses Vue or React, and the references carry react-ecosphere's props, refs and hooks next to the Vue API, with React samples from the docs. The migration playbook covers React apps (Ant Design, MUI, Chakra, Mantine). The sync follows both libraries, triggered by either release.
 - The sync no longer runs on a daily schedule. A vue-ecosphere release triggers it, through a `vue-ecosphere-released` dispatch from the library's release workflow.
 
 ## 1.1.0

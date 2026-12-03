@@ -1,7 +1,7 @@
 {
 	"name": "ecosphere",
 	"version": "1.1.0",
-	"description": "Build and migrate Vue UIs with the Ecosphere design system (vue-ecosphere): the full component API, examples, design tokens and rules, plus a migration playbook from Ant Design Vue.",
+	"description": "Build and migrate Vue and React UIs with the Ecosphere design system (vue-ecosphere, react-ecosphere): the full component API, examples, design tokens and rules, plus a migration playbook from Ant Design and other kits.",
 	"author": {
 		"name": "bacon-delight",
 		"url": "https://github.com/bacon-delight"
@@ -13,6 +13,8 @@
 		"ecosphere",
 		"vue-ecosphere",
 		"vue",
+		"react",
+		"react-ecosphere",
 		"design-system",
 		"ui",
 		"components",

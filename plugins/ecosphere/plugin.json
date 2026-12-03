@@ -2,7 +2,7 @@
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "ecosphere",
 	"version": "1.1.0",
-	"description": "Build and migrate Vue UIs with the Ecosphere design system (vue-ecosphere): the full component API, examples, design tokens and rules, plus a migration playbook from Ant Design Vue.",
+	"description": "Build and migrate Vue and React UIs with the Ecosphere design system (vue-ecosphere, react-ecosphere): the full component API, examples, design tokens and rules, plus a migration playbook from Ant Design and other kits.",
 	"author": {
 		"name": "bacon-delight",
 		"url": "https://github.com/bacon-delight"
@@ -14,6 +14,8 @@
 		"ecosphere",
 		"vue-ecosphere",
 		"vue",
+		"react",
+		"react-ecosphere",
 		"design-system",
 		"ui",
 		"components",
@@ -23,8 +25,8 @@
 		"com.openai": {
 			"interface": {
 				"displayName": "Ecosphere",
-				"shortDescription": "Ecosphere UI for Vue apps",
-				"longDescription": "Ecosphere is a Vue 3 design system published on npm as vue-ecosphere: blue-on-slate components, design tokens and a framework-agnostic stylesheet. This plugin teaches the agent to build with it: every component's props, events, slots and v-model, the docs examples, the tokens, and the rules that keep screens consistent (Ecosphere components only, tokens instead of raw values, RemixIcon, one primary button per region). A second skill is a step-by-step playbook for moving an app from Ant Design Vue or hand-rolled components onto Ecosphere. The references are regenerated from each vue-ecosphere release.",
+				"shortDescription": "Ecosphere UI for Vue and React",
+				"longDescription": "Ecosphere is a design system published on npm for Vue 3 (vue-ecosphere) and React (react-ecosphere): the same blue-on-slate components, design tokens and a framework-agnostic stylesheet. This plugin teaches the agent to build with it in either framework: every component's props, events, slots and models, the docs examples, the tokens, and the rules that keep screens consistent (Ecosphere components only, tokens instead of raw values, RemixIcon, one primary button per region). A second skill is a step-by-step playbook for moving an app from Ant Design, MUI or hand-rolled components onto Ecosphere. The references are regenerated from each vue-ecosphere and react-ecosphere release.",
 				"developerName": "bacon-delight",
 				"category": "Developer Tools",
 				"capabilities": [
@@ -34,7 +36,7 @@
 				"websiteURL": "https://ecosphere.dev",
 				"defaultPrompt": [
 					"Build a settings page for this app with Ecosphere components.",
-					"Migrate this view from Ant Design Vue to Ecosphere.",
+					"Migrate this view from Ant Design to Ecosphere.",
 					"Which Ecosphere component fits a filterable list with bulk actions?"
 				],
 				"brandColor": "#1d57a6",

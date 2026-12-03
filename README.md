@@ -1,18 +1,18 @@
 # Ecosphere Skill
 
-Agent skills for the [Ecosphere design system](https://ecosphere.dev) ([`vue-ecosphere`](https://www.npmjs.com/package/vue-ecosphere) on npm), packaged as one plugin for **Claude Code**, **Codex / ChatGPT** and **claude.ai**.
+Agent skills for the [Ecosphere design system](https://ecosphere.dev) ([`vue-ecosphere`](https://www.npmjs.com/package/vue-ecosphere) and [`react-ecosphere`](https://www.npmjs.com/package/react-ecosphere) on npm), packaged as one plugin for **Claude Code**, **Codex / ChatGPT** and **claude.ai**.
 
-With the plugin installed, an agent building UI in a Vue project:
+With the plugin installed, an agent building UI in a Vue or React project:
 
 - uses Ecosphere components instead of hand-rolling them or adding another UI kit;
-- writes correct props, slots and `v-model`s from the real API of the release it targets;
+- detects the framework and writes correct props, slots, models and React props from the real API of the release it targets;
 - uses design tokens and RemixIcon, and follows the system's rules;
-- fixes Ecosphere bugs and accessibility gaps at the source, with a pull request to [vue-ecosphere](https://github.com/bacon-delight/vue-ecosphere) instead of a private workaround.
+- fixes Ecosphere bugs and accessibility gaps at the source, with a pull request to [vue-ecosphere](https://github.com/bacon-delight/vue-ecosphere) or [react-ecosphere](https://github.com/bacon-delight/react-ecosphere) instead of a private workaround.
 
 | Skill | What it does |
 | --- | --- |
-| `ecosphere` | Rules, setup, a component-for-each-need table and recipes, plus generated references for every component: docs examples, props, events, slots, v-model, markup notes, types, tokens and the design guide. |
-| `ecosphere-migrate` | A playbook for moving an app from Ant Design Vue or hand-rolled components onto Ecosphere: inventory, component and icon mapping, theme removal, CSS clean-up and a verification checklist. |
+| `ecosphere` | Rules, setup, a component-for-each-need table and recipes, plus generated references for every component: docs examples in Vue and React, the Vue API (props, events, slots, v-model) and the React props, markup notes, types, tokens and the design guide. |
+| `ecosphere-migrate` | A playbook for moving a Vue or React app from Ant Design, MUI, another kit or hand-rolled components onto Ecosphere: inventory, component and icon mapping, theme removal, CSS clean-up and a verification checklist. |
 
 ## Install
 
@@ -39,13 +39,13 @@ Download `ecosphere-skill.zip` (and `ecosphere-migrate-skill.zip`) from the [lat
 
 ## How it stays current
 
-The references are generated from the vue-ecosphere source at each release tag. The generator reads the component metadata (via `vue-component-meta`), the docs pages, the design-source notes and `tokens.json`. Nothing is written by hand.
+The references are generated from both libraries at their release tags. From vue-ecosphere, the generator reads the component metadata (via `vue-component-meta`), the docs pages with their Vue and React samples, the design-source notes and `tokens.json`. From react-ecosphere, it reads the React props, refs and hooks from the built type declarations. Nothing is written by hand.
 
 1. A library release is published to npm.
-2. [`sync.yml`](.github/workflows/sync.yml) runs when vue-ecosphere's release workflow sends it a `vue-ecosphere-released` dispatch (or by hand, from **Run workflow**). Nothing runs on a schedule. If the version is newer than the references, it checks out `v<version>`, regenerates the references, and bumps the plugin by the same kind of step (major, minor or patch). It then adds a CHANGELOG entry, commits, tags and publishes a release with the zips.
+2. [`sync.yml`](.github/workflows/sync.yml) runs when a library's release workflow sends it a `vue-ecosphere-released` or `react-ecosphere-released` dispatch (or by hand, from **Run workflow**). Nothing runs on a schedule. If either version is newer than the references, it checks out both libraries at their tags, regenerates the references, and bumps the plugin by the larger step either library took (major, minor or patch). It then adds a CHANGELOG entry, commits, tags and publishes a release with the zips. react-ecosphere follows vue-ecosphere's major and minor version, so while a new vue-ecosphere minor has no matching react-ecosphere release, the sync waits for it.
 3. Installed plugins pick up the new version on their next update.
 
-The plugin's version is its own. [`references/library.json`](plugins/ecosphere/skills/ecosphere/references/library.json) records which library release the references match.
+The plugin's version is its own. [`references/library.json`](plugins/ecosphere/skills/ecosphere/references/library.json) records which library releases the references match.
 
 ## Layout
 
@@ -67,10 +67,12 @@ Node 20.19 or later.
 
 ```bash
 npm ci
-git clone --depth 1 --branch v1.0.1 https://github.com/bacon-delight/vue-ecosphere.git ../vue-ecosphere-src
+git clone --depth 1 --branch v1.1.0 https://github.com/bacon-delight/vue-ecosphere.git ../vue-ecosphere-src
 (cd ../vue-ecosphere-src && npm ci --ignore-scripts)
-npm run generate -- --library ../vue-ecosphere-src    # regenerate references/
-npm run check -- --library ../vue-ecosphere-src       # fail if references/ is out of date
+git clone --depth 1 --branch v1.1.0 https://github.com/bacon-delight/react-ecosphere.git ../react-ecosphere-src
+(cd ../react-ecosphere-src && npm ci --ignore-scripts && npm run build:lib)
+npm run generate -- --library ../vue-ecosphere-src --react ../react-ecosphere-src   # regenerate references/
+npm run check -- --library ../vue-ecosphere-src --react ../react-ecosphere-src      # fail if out of date
 npm run verify                                        # manifests, versions, limits, links
 claude plugin validate . && claude plugin validate plugins/ecosphere
 npm run package                                       # dist/*.zip + release notes
@@ -82,4 +84,4 @@ To release by hand: bump the version in every manifest (`npm run verify` checks 
 
 ## License
 
-MIT. Ecosphere itself is MIT too: https://github.com/bacon-delight/vue-ecosphere.
+MIT. Ecosphere itself is MIT too: https://github.com/bacon-delight/vue-ecosphere and https://github.com/bacon-delight/react-ecosphere.

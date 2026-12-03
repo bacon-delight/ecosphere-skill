@@ -2,7 +2,7 @@
 	"name": "ecosphere-skill",
 	"version": "1.1.0",
 	"private": true,
-	"description": "Agent skills for the Ecosphere Design System (vue-ecosphere), packaged as a Claude Code and OpenAI (ChatGPT / Codex) plugin.",
+	"description": "Agent skills for the Ecosphere Design System (vue-ecosphere and react-ecosphere), packaged as a Claude Code and OpenAI (ChatGPT / Codex) plugin.",
 	"license": "MIT",
 	"type": "module",
 	"engines": {
