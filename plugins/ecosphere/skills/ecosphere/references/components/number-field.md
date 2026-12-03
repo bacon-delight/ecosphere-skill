@@ -207,7 +207,7 @@ NumberField — a figure you can edit (`input--num`, tabular figures), with opti
 
 ## Markup and usage notes
 
-From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A figure you can edit: the `input--num` field, with optional steppers and a unit inside the box.
 

@@ -166,13 +166,12 @@ TreeView — a hierarchy: the path of ancestors down to the current node, then t
 | `onSelect` | `(node: EcoTreeNode) => void` | — | A node was selected (or, with `multiple`, toggled). |
 | `onRetry` | `(node: EcoTreeNode) => void` | — | Retry was pressed in a branch that failed to load. |
 | `onMore` | `(node: EcoTreeNode) => void` | — | A branch's "show more" button was pressed. |
-| `renderMore` | `(node: EcoTreeNode) => ReactNode` | — | Replaces the "show more" button of every branch that has `more` (the `#more` slot), e.g. a link to the next page. |
 
 `className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
 
 ## Markup and usage notes
 
-From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A hierarchy of links: the path of ancestors down to the current node, then that node's children in branches that open with a disclosure button and load the first time they open, each tied to its parent by connector lines.
 

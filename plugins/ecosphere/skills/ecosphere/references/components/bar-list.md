@@ -186,7 +186,7 @@ BarList — a ranked list of named values: a two-line label, the value, its shar
 
 ## Markup and usage notes
 
-From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A ranked list of named values, each row with a two-line label, its value, its share of the total and a bar scaled to the largest item.
 

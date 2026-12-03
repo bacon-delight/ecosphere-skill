@@ -219,7 +219,7 @@ PhoneField — a dial code and a number in one box: one border, one focus ring. 
 
 ## Markup and usage notes
 
-From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A dial code and a number in one box: a `phonefield__cc` menu trigger, a hairline, and a `--font-num` input.
 

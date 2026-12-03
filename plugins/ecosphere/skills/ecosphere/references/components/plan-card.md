@@ -127,7 +127,7 @@ PlanCard — a price card: eyebrow (what it is filed under), a promise as the ti
 
 ## Markup and usage notes
 
-From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The guardian-facing price card: eyebrow, promise, price, what is included, and one action.
 

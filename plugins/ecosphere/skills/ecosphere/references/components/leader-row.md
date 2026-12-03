@@ -116,13 +116,13 @@ LeaderRow — the compact row a rail is made of: position, avatar, a name with o
 | `badge` | `ReactNode` | — | Replaces the status badge (`#badge`). |
 | `selectable` | `boolean` | `false` | Render as a `<button class="lbrl lbr">`. |
 | `selected` | `boolean` | `false` | Render as a button (lbrl) in a rail that selects what the body shows; selected takes the violet tint. |
-| `onClick` | `(event: MouseEvent<HTMLElement>) => void` | — | The row was clicked (plain or selectable). |
+| `onClick` | `(event: MouseEvent<HTMLButtonElement>) => void` | — | The selectable row was clicked. |
 
 `className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
 
 ## Markup and usage notes
 
-From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The compact row a rail is made of: position, avatar, a name with one line of why it is here, and its state.
 

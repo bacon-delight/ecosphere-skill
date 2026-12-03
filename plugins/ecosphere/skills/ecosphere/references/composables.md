@@ -184,7 +184,7 @@ export function useToast() {
 }
 ````
 
-## React hooks (react-ecosphere 1.2.1)
+## React hooks (react-ecosphere 1.2.0)
 
 The same helpers as React hooks, with the same options. Import them with `import { … } from "react-ecosphere";`. `useToast` needs `<EcoToaster />` and `useConfirm` needs `<EcoConfirmHost />` mounted once near the root.
 

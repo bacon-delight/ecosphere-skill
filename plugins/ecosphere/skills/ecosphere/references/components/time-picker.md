@@ -127,7 +127,7 @@ TimePicker — a time field with a clock glyph, and the `timelist` of times that
 
 ## Markup and usage notes
 
-From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A time field with a clock glyph, and the `timelist` column of times that opens from it in the popover layer.
 

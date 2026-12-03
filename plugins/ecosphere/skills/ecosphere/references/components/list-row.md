@@ -152,7 +152,7 @@ ListRow — the workhorse list row: leading star toggle, avatar, a title/subtitl
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `title` | `ReactNode` | — | The title. A string also names the star and overflow buttons ("Star Deploy request"); any other node renders as given (vue-ecosphere's `#title` slot), and the buttons are then named by their own word plus the title element (`aria-labelledby`). |
+| `title` | `ReactNode` | — | The title. A string also names the star and overflow buttons ("Star Deploy request"); any other node renders as given (vue-ecosphere's `#title` slot) and leaves those names bare. |
 | `subtitle` | `ReactNode` | — | Second line part; a node renders as given (`#subtitle`). |
 | `preview` | `ReactNode` | — | The part that truncates; a node renders as given (`#preview`). |
 | `initials` | `string` | — | Avatar initials; `avatar` overrides it. |

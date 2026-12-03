@@ -115,7 +115,7 @@ Meter — one proportion, as a 6px bar (one column of many: a table cell, beside
 
 ## Markup and usage notes
 
-From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 One proportion, in the two shapes a dashboard needs: a 6px bar and a 92px ring.
 

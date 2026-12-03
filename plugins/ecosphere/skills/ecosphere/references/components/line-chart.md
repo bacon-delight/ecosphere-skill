@@ -153,7 +153,7 @@ LineChart — change over time: a 2px line per series in its slot, a dot on the 
 
 ## Markup and usage notes
 
-From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Change over time: a 2px line per series, a dot on the last point, and the value beside it.
 

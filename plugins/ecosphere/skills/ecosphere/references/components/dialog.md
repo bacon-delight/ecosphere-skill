@@ -216,6 +216,7 @@ Dialog — the centred modal: a title with one line of what it is for, a scrolli
 | `note` | `string` | — | Left-hand footer note (`dlg__n`), e.g. "* Required". Without it the footer uses `dlg__f--end`. |
 | `dismissible` | `boolean` | `true` | Close on a scrim click (default true). |
 | `closable` | `boolean` | `true` | Offer the implicit ways out: the × button, Escape and the scrim (default true). Set false for a dialog that must be answered; only the footer's buttons (Cancel, `close` from `#footer`) close it. |
+| `alert` | `boolean` | `false` | The dialog interrupts to ask for a decision, like a confirmation (`role="alertdialog"`). Screen readers then read the subtitle with the title as soon as it opens. |
 | `closeLabel` | `string` | `"Close"` |  |
 | `open` | `boolean` | `false` |  |
 
@@ -267,7 +268,7 @@ Dialog — the centred modal: a title with one line of what it is for, a scrolli
 
 ## Markup and usage notes
 
-From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The centred modal: a title with one line of what it is for, a scrolling body, and a footer whose last button commits.
 

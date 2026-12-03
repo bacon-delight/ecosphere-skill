@@ -90,7 +90,7 @@ const ok = await confirm({
 
 ## EcoConfirmHost
 
-ConfirmHost — shows what `useConfirm()` asks, one question at a time, as an `EcoDialog` with no body: the title asks, the subtitle says what happens (for a deletion, what is lost), and the commit button names the consequence. Mount it once near the root of the app, beside `EcoToaster`. Use it for yes-or-no decisions only; a decision that needs input is an `EcoDialog` of its own.
+ConfirmHost — shows what `useConfirm()` asks, one question at a time, as an `EcoDialog` with no body: the title asks, the subtitle says what happens (for a deletion, what is lost), and the commit button names the consequence. Mount it once near the root of the app, beside `EcoToaster`. Use it for yes-or-no decisions only; a decision that needs input is an `EcoDialog` of its own. It is an `alertdialog`, described by its text, so the consequence is read out as it opens.
 
 **Vue** · `import { EcoConfirmHost } from "vue-ecosphere";`
 

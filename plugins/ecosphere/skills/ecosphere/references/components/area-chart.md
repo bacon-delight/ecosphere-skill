@@ -212,7 +212,7 @@ AreaChart — one series over time, drawn the way the system's cards draw it: a 
 
 ## Markup and usage notes
 
-From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 One series over time, drawn the way the system's own cards draw it: a smoothed curve, a gradient that fades from 22% to nothing at the baseline, a dot on every point, and a tooltip per point on hover.
 

@@ -8,7 +8,7 @@ A row of views of one thing, the active one underlined in accent: page tabs acro
 
 ### Page tabs
 
-The screen's main views. Arrow keys, Home and End move between tabs; only the tab where acting is possible takes the filled notification count.
+The screen's main views. Arrow keys, Home and End move between tabs; only the tab where acting is possible takes the filled notification count. A row wider than its container scrolls sideways instead of wrapping or widening the page.
 
 Vue:
 
@@ -229,7 +229,7 @@ Tabs — a row of views of one thing, the active one underlined in `--accent`: p
 
 ## Markup and usage notes
 
-From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A row of views of one thing, with the active one underlined in `--accent`: page tabs across the top of a screen, or section tabs inside a card or a drawer.
 

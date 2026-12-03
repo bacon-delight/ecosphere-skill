@@ -229,7 +229,7 @@ ValueChange — one value moving from before to after: the old value struck thro
 
 ## Markup and usage notes
 
-From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The figures a dashboard leads with: an eyebrow, a value with its delta, a segmented bar and its legend.
 

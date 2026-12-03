@@ -163,7 +163,7 @@ DatePicker — a date field with a calendar glyph, and the `cal` month grid that
 
 ## Markup and usage notes
 
-From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A date field with a calendar glyph, and the `cal` month grid that opens from it in the popover layer.
 

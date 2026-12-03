@@ -156,7 +156,7 @@ ChartTooltip — the `ctip` card that opens beside the column or point under the
 
 ## Markup and usage notes
 
-From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.2. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A card that opens beside the column or point under the pointer or keyboard focus and lists everything at that position: the period as a title, a total, and one row per series with its key and value.
 
