@@ -7,7 +7,7 @@ With the plugin installed, an agent building UI in a Vue or React project:
 - uses Ecosphere components instead of hand-rolling them or adding another UI kit;
 - detects the framework and writes correct props, slots, models and React props from the real API of the release it targets;
 - uses design tokens and RemixIcon, and follows the system's rules;
-- fixes Ecosphere bugs and accessibility gaps at the source, with a pull request to [vue-ecosphere](https://github.com/bacon-delight/vue-ecosphere) or [react-ecosphere](https://github.com/bacon-delight/react-ecosphere) instead of a private workaround.
+- fixes Ecosphere bugs and accessibility gaps at the source, with your agreement, through a pull request to [vue-ecosphere](https://github.com/bacon-delight/vue-ecosphere) or [react-ecosphere](https://github.com/bacon-delight/react-ecosphere) instead of a private workaround.
 
 | Skill | What it does |
 | --- | --- |
@@ -81,6 +81,10 @@ npm run package                                       # dist/*.zip + release not
 Edit `SKILL.md` files and `skills/ecosphere-migrate/references/` by hand. Never edit `skills/ecosphere/references/`: change the library or `scripts/generate.mjs` instead.
 
 To release by hand: bump the version in every manifest (`npm run verify` checks they agree), add a CHANGELOG entry, then push a `v<version>` tag. [`release.yml`](.github/workflows/release.yml) packages and publishes it.
+
+## Support, privacy and terms
+
+Questions and problems: [issues](https://github.com/bacon-delight/ecosphere-skill/issues). The plugin collects no data: see [PRIVACY.md](PRIVACY.md) and [TERMS.md](TERMS.md).
 
 ## License
 

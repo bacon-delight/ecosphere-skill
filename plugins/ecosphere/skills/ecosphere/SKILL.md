@@ -313,6 +313,8 @@ Use `-line` icons by default and `-fill` only for a pressed or selected state. A
 
 When Ecosphere itself is wrong, fix it in the library and raise a pull request **directly to the library's repository** (base `main`). Don't patch around it silently in the app, and don't restyle the component in app CSS.
 
+**Ask the user first.** Forking, opening a pull request and opening an issue all act on GitHub under the user's account and are public. Explain what you found and what you would post, and go ahead only once the user agrees. Never put the user's private code, file paths, product or company names, URLs, credentials or data in a public issue or pull request: reproduce the problem with the smallest generic Eco markup instead.
+
 - **https://github.com/bacon-delight/vue-ecosphere** for the Vue components, and for anything both packages share: the stylesheet, tokens, fonts and icons, and the markup. react-ecosphere copies its stylesheet from vue-ecosphere, so a visual or contrast fix lands there.
 - **https://github.com/bacon-delight/react-ecosphere** for the React components: a React-only bug, a missing React prop, a ref that isn't forwarded, a hydration or server-rendering problem, or a component that behaves differently from its Vue twin.
 
@@ -336,11 +338,11 @@ The steps below use `<repo>` for the one that applies. Wrong includes:
    - what is wrong, citing the WCAG success criterion for an accessibility issue;
    - how to reproduce it;
    - what the fix does and which tests cover it;
-   - which app hit it;
+   - the kind of usage that hit it, in general terms (no private names or code unless the user says so);
    - whether the other package needs the same fix (then open that PR too, or say so).
 6. **Keep the app moving.** Use the closest correct Eco composition, or the smallest local workaround with a comment that links the PR, and remove the workaround once a release contains the fix.
 
-Give the user the PR link. If a PR can't be opened (no GitHub CLI or access, or the user declines), open an issue with the same content (`gh issue create -R bacon-delight/<repo>`). Failing that, hand the user the patch and the PR text.
+Give the user the PR link. If a PR can't be opened (no GitHub CLI or access), offer to open an issue with the same content (`gh issue create -R bacon-delight/<repo>`). If the user declines either, hand them the patch and the PR text to use as they choose.
 
 ## Review checklist
 

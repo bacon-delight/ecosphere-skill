@@ -87,11 +87,22 @@ else {
 		}
 	}
 	for (const k of ["websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"]) {
-		if (ui[k] && !/^https:\/\//.test(ui[k])) fail(`interface.${k} must be https`);
+		if (!ui[k]) fail(`interface.${k} is required (the directories ask for it)`);
+		else if (!/^https:\/\//.test(ui[k])) fail(`interface.${k} must be https`);
 	}
 }
 if ((portable.keywords ?? []).length > 25) fail("At most 25 keywords");
 if ((portable.description ?? "").length > 4000) fail("description is over 4000 characters");
+
+/* ---------- directory listing (Claude plugin directory) ---------- */
+
+for (const f of ["README.md", "LICENSE"]) if (!fs.existsSync(path.join(PLUGIN, f))) fail(`plugins/ecosphere/${f} is required for the plugin directories`);
+if (fs.existsSync(path.join(PLUGIN, "README.md"))) {
+	const prose = fs.readFileSync(path.join(PLUGIN, "README.md"), "utf8").replace(/```[\s\S]*?```/g, "");
+	const words = prose.split(/\s+/).filter(Boolean).length;
+	if (words < 40) fail(`plugins/ecosphere/README.md has ${words} words outside code blocks (the Claude directory needs 40)`);
+}
+for (const f of ["PRIVACY.md", "TERMS.md"]) if (!exists(f)) fail(`${f} is required (linked from the OpenAI listing)`);
 
 /* ---------- skills ---------- */
 

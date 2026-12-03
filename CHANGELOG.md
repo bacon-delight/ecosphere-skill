@@ -2,6 +2,17 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## 1.3.5
+
+Prepared for the Claude and OpenAI plugin directories. References unchanged (vue-ecosphere 1.2.2, react-ecosphere 1.2.2).
+
+Skill changes:
+
+- The `ecosphere` and `ecosphere-migrate` skills now ask the user before forking a library or opening a public pull request or issue, and keep the user's private code, names and data out of anything posted.
+- The plugin folder has its own README (what the plugin runs, sends and fetches) and LICENSE.
+- Added PRIVACY.md and TERMS.md, linked from the OpenAI listing with a support URL.
+- `npm run verify` checks the directory requirements: plugin README and LICENSE, and the four listing URLs.
+
 ## 1.3.4
 
 References regenerated from [vue-ecosphere 1.2.2](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.2.2) and [react-ecosphere 1.2.2](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.2.2) (was 1.2.0).

@@ -95,7 +95,7 @@ Work view by view, using the mapping in [references/ant-design-vue.md](reference
 
 Keep app-specific composites (a timetable grid, a metric card) as app components built from Eco parts and tokens. Replace only the generic ones.
 
-If an Eco component misbehaves, lacks something every app would need, or fails an accessibility check during the migration, don't paper over it in the app. Fix it upstream with a pull request to bacon-delight/vue-ecosphere or bacon-delight/react-ecosphere, following the `ecosphere` skill's section "Found a bug, issue or accessibility gap? Fix it upstream". Meanwhile, keep a minimal workaround that links the PR.
+If an Eco component misbehaves, lacks something every app would need, or fails an accessibility check during the migration, don't paper over it in the app. With the user's agreement, fix it upstream with a pull request to bacon-delight/vue-ecosphere or bacon-delight/react-ecosphere, following the `ecosphere` skill's section "Found a bug, issue or accessibility gap? Fix it upstream". Meanwhile, keep a minimal workaround that links the PR.
 
 ## 5. Clean the CSS
 
@@ -119,4 +119,4 @@ If an Eco component misbehaves, lacks something every app would need, or fails a
 - [ ] Every route is opened in a browser: the console is clean (in React, no hydration or key warnings); forms submit, show errors and disable while saving; tables load, sort, paginate and show empty and error states; dialogs open, confirm and close; toasts appear; the sidebar collapses; and the layout holds at about 1280px and 390px wide.
 - [ ] Keyboard check: Tab reaches every control, Esc closes overlays, and focus rings are visible.
 - [ ] The README and any agent instructions (`CLAUDE.md`, `AGENTS.md`) say Ecosphere is the UI system, not the old kit.
-- [ ] Every Ecosphere bug or accessibility gap found has a pull request (or an issue) on bacon-delight/vue-ecosphere or bacon-delight/react-ecosphere, and each local workaround links it.
+- [ ] Every Ecosphere bug or accessibility gap found is reported upstream (a pull request or issue the user agreed to, or a patch handed to the user), and each local workaround links it.
