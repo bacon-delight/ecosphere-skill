@@ -23,6 +23,7 @@ export const VERSIONED = [
 	},
 	{ file: "plugins/ecosphere/.claude-plugin/plugin.json", get: (j) => j.version, set: (j, v) => (j.version = v) },
 	{ file: "plugins/ecosphere/plugin.json", get: (j) => j.version, set: (j, v) => (j.version = v) },
+	{ file: "gemini-extension.json", get: (j) => j.version, set: (j, v) => (j.version = v) },
 	{
 		file: ".claude-plugin/marketplace.json",
 		get: (j) => j.plugins.find((p) => p.name === "ecosphere")?.version,

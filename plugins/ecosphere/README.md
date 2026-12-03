@@ -16,6 +16,10 @@ On older Claude Code versions, run `/plugin marketplace add bacon-delight/ecosph
 
 Codex and the ChatGPT desktop app: `codex plugin marketplace add bacon-delight/ecosphere-skill`, then install **Ecosphere** from the Plugins directory.
 
+Gemini CLI: `gemini extensions install https://github.com/bacon-delight/ecosphere-skill --auto-update`.
+
+Other agents: `npx skills add bacon-delight/ecosphere-skill`.
+
 Cursor, VS Code and other MCP agents: load it from [Agensi](https://www.agensi.io/skills/ecosphere-build-vue-react-ui-with-a-design-system).
 
 ## Skills

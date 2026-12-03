@@ -104,6 +104,36 @@ if (fs.existsSync(path.join(PLUGIN, "README.md"))) {
 }
 for (const f of ["PRIVACY.md", "TERMS.md"]) if (!exists(f)) fail(`${f} is required (linked from the OpenAI listing)`);
 
+/* ---------- directory size limits ---------- */
+// The Claude plugin directory refuses a plugin over 500 KiB of text and holds for review any file
+// over 256 KiB or more than 512 files. Fail here so a sync never auto-publishes a version it rejects.
+
+const pluginFiles = [];
+(function walk(dir) {
+	for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+		const p = path.join(dir, e.name);
+		if (e.isSymbolicLink()) fail(`${path.relative(ROOT, p)} is a symlink (the directories need regular files)`);
+		else if (e.isDirectory()) walk(p);
+		else pluginFiles.push(p);
+	}
+})(PLUGIN);
+const TEXT_LIMIT = 500 * 1024;
+const textBytes = pluginFiles.filter((f) => !/\.(png|jpe?g|webp|gif)$/i.test(f)).reduce((n, f) => n + fs.statSync(f).size, 0);
+if (textBytes > TEXT_LIMIT) fail(`plugins/ecosphere has ${(textBytes / 1024).toFixed(0)} KiB of text (the Claude directory allows 500 KiB)`);
+else if (textBytes > TEXT_LIMIT * 0.95) console.warn(`warning: plugins/ecosphere text is ${(textBytes / 1024).toFixed(0)} KiB, close to the 500 KiB limit`);
+if (pluginFiles.length >= 512) fail(`plugins/ecosphere has ${pluginFiles.length} files (keep it under 512)`);
+for (const f of pluginFiles) {
+	if (fs.statSync(f).size > 256 * 1024) fail(`${path.relative(ROOT, f)} is over 256 KiB`);
+	if (/(^|\/)(\.DS_Store|Thumbs\.db|desktop\.ini)$/.test(f)) fail(`${path.relative(ROOT, f)} must not be committed`);
+}
+
+/* ---------- Gemini CLI extension and skills.sh ---------- */
+
+const gemini = readJson("gemini-extension.json");
+if (gemini.name !== claudePlugin.name) fail(`gemini-extension.json name "${gemini.name}" must be "${claudePlugin.name}"`);
+const skillsSh = readJson("skills.sh.json");
+for (const p of skillsSh.paths ?? []) if (!p.startsWith("./") || !exists(p)) fail(`skills.sh.json path ${p} must be a ./ path that exists`);
+
 /* ---------- skills ---------- */
 
 function frontmatter(text) {

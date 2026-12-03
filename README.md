@@ -33,6 +33,20 @@ codex plugin marketplace add bacon-delight/ecosphere-skill
 
 Then open the Plugins directory, choose the **Ecosphere** marketplace and install **Ecosphere**. Workspace admins can also import the plugin from GitHub in the ChatGPT admin settings.
 
+**Gemini CLI**
+
+```bash
+gemini extensions install https://github.com/bacon-delight/ecosphere-skill --auto-update
+```
+
+It installs from the latest GitHub release and, with `--auto-update`, follows new ones. The extension is also listed in the [Gemini CLI extensions gallery](https://geminicli.com/extensions/browse/).
+
+**Other agents, with the skills CLI**
+
+```bash
+npx skills add bacon-delight/ecosphere-skill
+```
+
 **Cursor, VS Code and other MCP agents**
 
 The skill is listed on [Agensi](https://www.agensi.io/skills/ecosphere-build-vue-react-ui-with-a-design-system), a marketplace of agent skills. Add Agensi's MCP server to your agent, sign in and ask for the Ecosphere skill; it loads on demand. See [Agensi's setup guide](https://www.agensi.io/docs/mcp-setup).
@@ -47,7 +61,8 @@ The references are generated from both libraries at their release tags. From vue
 
 1. A library release is published to npm.
 2. [`sync.yml`](.github/workflows/sync.yml) runs when a library's release workflow sends it a `vue-ecosphere-released` or `react-ecosphere-released` dispatch (or by hand, from **Run workflow**). Nothing runs on a schedule. If either version is newer than the references, it checks out both libraries at their tags, regenerates the references, and bumps the plugin by the larger step either library took (major, minor or patch). It then adds a CHANGELOG entry, commits, tags and publishes a release with the zips. react-ecosphere follows vue-ecosphere's major and minor version, so while a new vue-ecosphere minor has no matching react-ecosphere release, the sync waits for it.
-3. Installed plugins pick up the new version on their next update.
+3. Everything that reads this repository picks up the release without a manual step: Claude Code and Codex marketplaces on their next update, the Claude plugin directory (it follows `main`, re-scans each commit and publishes versions that pass), Gemini CLI from the release's `darwin.`, `linux.` and `win32.ecosphere.zip` assets, and the skills CLI from `skills.sh.json`.
+4. `npm run verify` fails a release that would break a directory's limits (500 KiB of text, 256 KiB per file, fewer than 512 files), so the sync never publishes a version the Claude directory would refuse.
 
 The plugin's version is its own. [`references/library.json`](plugins/ecosphere/skills/ecosphere/references/library.json) records which library releases the references match.
 
@@ -62,6 +77,8 @@ plugins/ecosphere/
   assets/logo.png
   skills/ecosphere/                  SKILL.md + generated references/
   skills/ecosphere-migrate/          SKILL.md + references/
+gemini-extension.json                Gemini CLI extension manifest (the release zips carry it with skills/)
+skills.sh.json                       where the skills CLI finds the skills
 scripts/                             generate, verify, package, sync
 ```
 

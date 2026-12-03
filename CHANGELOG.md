@@ -8,6 +8,9 @@ Slimmed down to fit the Claude plugin directory's 500 KiB text limit (about 810 
 
 - Component references keep the full API (Vue props, events, slots and `v-model`s, and the React props) but no longer carry the docs examples or the plain-HTML markup notes. Each file links to its docs page on ecosphere.dev, which has both.
 - The generator no longer writes those sections, so later syncs stay under the limit.
+- `npm run verify` enforces the Claude directory's limits (500 KiB of text, 256 KiB per file, fewer than 512 files, no symlinks), so a library sync fails instead of publishing a version the directory would refuse.
+- Gemini CLI extension: `gemini-extension.json`, and each release carries `darwin.`, `linux.` and `win32.ecosphere.zip` with the skills at the root. Install with `gemini extensions install https://github.com/bacon-delight/ecosphere-skill --auto-update`.
+- `skills.sh.json` points the skills CLI (`npx skills add bacon-delight/ecosphere-skill`) at the skills.
 
 ## 1.3.5
 
