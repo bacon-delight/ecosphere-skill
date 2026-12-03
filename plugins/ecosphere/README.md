@@ -16,6 +16,8 @@ On older Claude Code versions, run `/plugin marketplace add bacon-delight/ecosph
 
 Codex and the ChatGPT desktop app: `codex plugin marketplace add bacon-delight/ecosphere-skill`, then install **Ecosphere** from the Plugins directory.
 
+Cursor, VS Code and other MCP agents: load it from [Agensi](https://www.agensi.io/skills/ecosphere-build-vue-react-ui-with-a-design-system).
+
 ## Skills
 
 - **`ecosphere`**: rules, setup, a component-for-each-need table and recipes, plus generated references for every component: docs examples in Vue and React, the Vue API (props, events, slots, `v-model`) and the React props, markup notes, types, design tokens and the design guide.

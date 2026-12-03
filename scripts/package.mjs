@@ -40,6 +40,8 @@ References match **vue-ecosphere ${library.version}** (${library.components} com
 
 **Codex / ChatGPT desktop:** \`codex plugin marketplace add bacon-delight/ecosphere-skill\`, then install **Ecosphere** from the Plugins directory.
 
+**Cursor, VS Code and other MCP agents:** [Ecosphere on Agensi](https://www.agensi.io/skills/ecosphere-build-vue-react-ui-with-a-design-system).
+
 **claude.ai or ChatGPT skill upload:** download \`ecosphere-skill.zip\` (and \`ecosphere-migrate-skill.zip\`) below and upload it as a skill.
 `,
 );

@@ -33,6 +33,10 @@ codex plugin marketplace add bacon-delight/ecosphere-skill
 
 Then open the Plugins directory, choose the **Ecosphere** marketplace and install **Ecosphere**. Workspace admins can also import the plugin from GitHub in the ChatGPT admin settings.
 
+**Cursor, VS Code and other MCP agents**
+
+The skill is listed on [Agensi](https://www.agensi.io/skills/ecosphere-build-vue-react-ui-with-a-design-system), a marketplace of agent skills. Add Agensi's MCP server to your agent, sign in and ask for the Ecosphere skill; it loads on demand. See [Agensi's setup guide](https://www.agensi.io/docs/mcp-setup).
+
 **claude.ai and ChatGPT skill upload**
 
 Download `ecosphere-skill.zip` (and `ecosphere-migrate-skill.zip`) from the [latest release](https://github.com/bacon-delight/ecosphere-skill/releases/latest) and upload each one as a skill. `ecosphere-plugin.zip` is the whole plugin, for plugin upload.
