@@ -234,7 +234,7 @@ NavSection — a section label between groups of nav items, set as an eyebrow. A
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The frame every screen sits in: a fixed sidebar, a topbar, and the work area between them.
 

@@ -102,7 +102,7 @@ Segmented — one choice over a few exclusive options (up to about six), all vis
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A filter over one dimension where the options are few, exclusive, and worth seeing all at once.
 

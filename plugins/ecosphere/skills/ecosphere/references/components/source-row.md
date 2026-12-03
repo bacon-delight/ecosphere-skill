@@ -65,7 +65,7 @@ SourceRow — a document the system has ingested: a spine, the title, its extent
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A document the system has ingested: a spine, the title, its extent, and whether it is indexed yet.
 

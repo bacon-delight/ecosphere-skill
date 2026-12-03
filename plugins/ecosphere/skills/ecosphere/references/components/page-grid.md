@@ -200,7 +200,7 @@ Section — the section below the fold: a display-face heading with one link or 
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The four column shapes an ERP screen needs, and the section header that separates them.
 

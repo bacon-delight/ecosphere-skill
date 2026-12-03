@@ -139,7 +139,7 @@ FilterChips — one chip per filterable column, each opening its own menu: a che
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 One chip per filterable column, each opening its own menu: a checklist of options, a minimum and maximum, or one exact value.
 

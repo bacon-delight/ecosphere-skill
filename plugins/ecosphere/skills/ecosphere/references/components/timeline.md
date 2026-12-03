@@ -98,7 +98,7 @@ Say why in the stage body, and that nearby values were not checked.
 
 ## EcoTimeline
 
-Timeline — a dated group with a tile, a heading pair, and nested entries under a running rule: versions of a release, stages of a case, roles at an employer. `variant="trail"` turns it into an evidence trail: the stages a value passed through, source first, each with a heading, a status badge, its evidence and a link to that stage's source.
+Timeline — a dated group with a tile, a heading pair, and nested entries under a running rule: versions of a release, stages of a case, roles at an employer. `variant="trail"` turns it into an evidence trail: the stages a value passed through, source first, each with a heading, a status badge, its evidence and a link to that stage's source. Attributes (`class`, `style`, `aria-*`) land on the trail's `ol`, or on the plain `div` around the groups.
 
 **Vue** · `import { EcoTimeline } from "vue-ecosphere";`
 
@@ -126,7 +126,7 @@ Timeline — a dated group with a tile, a heading pair, and nested entries under
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The Timeline showcase page from the standalone version (`components/Data/Timeline/Timeline.html`): plain HTML with the system’s classes — copy the markup.
 

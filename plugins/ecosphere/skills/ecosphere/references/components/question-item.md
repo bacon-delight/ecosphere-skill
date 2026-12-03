@@ -105,7 +105,7 @@ QuestionItem — a question as it appears in a paper or a marked script: number,
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A question as it appears in a paper or in a marked script: number, question, marks, and what hangs off it.
 

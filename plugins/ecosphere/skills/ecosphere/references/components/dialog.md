@@ -267,7 +267,7 @@ Dialog — the centred modal: a title with one line of what it is for, a scrolli
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The centred modal: a title with one line of what it is for, a scrolling body, and a footer whose last button commits.
 

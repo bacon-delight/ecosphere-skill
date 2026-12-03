@@ -229,7 +229,7 @@ Tabs — a row of views of one thing, the active one underlined in `--accent`: p
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A row of views of one thing, with the active one underlined in `--accent`: page tabs across the top of a screen, or section tabs inside a card or a drawer.
 

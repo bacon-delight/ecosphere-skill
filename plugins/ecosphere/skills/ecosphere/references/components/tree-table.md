@@ -302,7 +302,7 @@ DataTable — the table with its working parts in one frame: a title and count w
 
 ## Markup and usage notes: TreeTable
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Nested rows inside a table: a row with children gets a toggle in its name cell, and opening it loads that level's rows directly beneath it, indented one step per level, with their own loading, failed, empty and paging rows.
 
@@ -341,7 +341,7 @@ Use it when parent and child rows share columns worth comparing (counts, vehicle
 
 ## Markup and usage notes: DataTable
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The table with its working parts in one frame: a title and count, tools, search and filter chips, sortable headers, row selection with a bulk bar, frozen columns, row actions, loading, empty and error states, and a pager with rows-per-page.
 

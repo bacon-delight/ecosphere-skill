@@ -158,7 +158,7 @@ Pagination — paging for a table or a list: the range and total ("51–75 of 18
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Paging for a table or a list: the count, an optional rows-per-page or go-to-page control, and the page row — in a full bar, a plain row, or prev / position / next.
 

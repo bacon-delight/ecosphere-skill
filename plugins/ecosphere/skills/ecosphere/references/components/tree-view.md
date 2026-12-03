@@ -138,6 +138,12 @@ TreeView — a hierarchy: the path of ancestors down to the current node, then t
 | `more` | `node: EcoTreeNode` |  |
 | `select` | `node: EcoTreeNode` |  |
 
+**Slots**
+
+| Slot | Slot props | Description |
+| --- | --- | --- |
+| `more` | `{ node: EcoTreeNode; }` |  |
+
 **React** · `import { EcoTreeView } from "react-ecosphere";`
 
 | Prop | Type | Default | Description |
@@ -165,7 +171,7 @@ TreeView — a hierarchy: the path of ancestors down to the current node, then t
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A hierarchy of links: the path of ancestors down to the current node, then that node's children in branches that open with a disclosure button and load the first time they open, each tied to its parent by connector lines.
 

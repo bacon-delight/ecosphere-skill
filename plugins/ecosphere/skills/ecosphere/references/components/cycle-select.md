@@ -120,7 +120,7 @@ CycleSelect — the header control that says which cycle, year or term the whole
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The control that says which cycle, year or term the whole screen is showing.
 

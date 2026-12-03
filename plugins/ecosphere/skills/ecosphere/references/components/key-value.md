@@ -158,7 +158,7 @@ KeyValue — a real `<dl>` for the facts of one record: term muted, value primar
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A real `<dl>` for the facts of a record: term in `--text-muted`, value in `--text-primary`.
 

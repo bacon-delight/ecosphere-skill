@@ -163,6 +163,6 @@ HeroPanelRow — one follow-up in the hero's glass panel (`prow`): initials, a n
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The Hero showcase page from the standalone version (`components/Layout/Hero/Hero.html`): plain HTML with the system’s classes — copy the markup.

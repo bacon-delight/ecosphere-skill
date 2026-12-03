@@ -95,12 +95,6 @@ LeaderRow — the compact row a rail is made of: position, avatar, a name with o
 | `selectable` | `boolean` | — | Render as a `<button class="lbrl lbr">`. |
 | `selected` | `boolean` | — |  |
 
-**Events**
-
-| Event | Payload | Description |
-| --- | --- | --- |
-| `click` | `event: MouseEvent` |  |
-
 **Slots**
 
 | Slot | Slot props | Description |
@@ -128,7 +122,7 @@ LeaderRow — the compact row a rail is made of: position, avatar, a name with o
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 The compact row a rail is made of: position, avatar, a name with one line of why it is here, and its state.
 

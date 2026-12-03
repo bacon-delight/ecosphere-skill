@@ -120,7 +120,7 @@ RadarChart — a profile across five to seven measures on one shared scale: a we
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A profile across a handful of measures on one scale: a web of rings and spokes, with each series a 2px outline over a 14% wash.
 

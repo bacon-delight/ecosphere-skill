@@ -257,7 +257,7 @@ CheckboxGroup — related checkboxes under one legend (`fieldset.checkgroup`). `
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 A labelled on/off choice: the `cbox` box inside a `checkbox` label, with an optional hint, plus `checkgroup` for a set of related choices under one legend.
 

@@ -123,7 +123,7 @@ PageHeader — eyebrow, title, one sentence of what the screen governs, and the 
 
 ## Markup and usage notes
 
-From the design source at v1.2.0. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
+From the design source at v1.2.1. The class names are what the component renders, in Vue and React alike; write them by hand only in plain HTML.
 
 Eyebrow, title, one sentence of what the screen governs, and the actions on the same baseline.
 
