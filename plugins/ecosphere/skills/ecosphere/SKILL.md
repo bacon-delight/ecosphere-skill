@@ -1,21 +1,43 @@
 ---
 name: ecosphere
-description: Build, extend and review UI with the Ecosphere design system (the vue-ecosphere npm package). Use for any UI work in a project that depends on vue-ecosphere (new screens, forms, tables, dialogs, drawers, navigation, charts, empty and loading states, toasts, theming), for Ecosphere-styled plain HTML/CSS pages, and when choosing which Eco component fits a need. Gives the full component API, examples, design tokens and the rules (Ecosphere components only, tokens instead of raw values, RemixIcon, one primary button per region). Also use when an Ecosphere component has a bug, misbehaves or has an accessibility gap: fix it upstream with a pull request to bacon-delight/vue-ecosphere.
+description: Build, extend and review UI with the Ecosphere design system, for Vue (the vue-ecosphere npm package) or React (react-ecosphere). Use for any UI work in a project that depends on vue-ecosphere or react-ecosphere (new screens, forms, tables, dialogs, drawers, navigation, charts, empty and loading states, toasts, theming), for Ecosphere-styled plain HTML/CSS pages, and when choosing which Eco component fits a need. Gives the full component API in both frameworks, examples, design tokens and the rules (Ecosphere components only, tokens instead of raw values, RemixIcon, one primary button per region). Also use when an Ecosphere component has a bug, misbehaves or has an accessibility gap: fix it upstream with a pull request to bacon-delight/vue-ecosphere or bacon-delight/react-ecosphere.
 ---
 
 # Ecosphere
 
-Ecosphere is a Vue 3 design system shipped on npm as **`vue-ecosphere`**: `Eco*` components that render a BEM class vocabulary on design tokens, one stylesheet that also works without Vue, and the fonts (Google Sans, Fraunces) and RemixIcon bundled in. Its look is blue on cool slate: one accent family, quiet surfaces, and figures that never shift. Docs: https://ecosphere.dev.
+Ecosphere is a design system shipped on npm for two frameworks: **`vue-ecosphere`** (Vue 3.5+) and **`react-ecosphere`** (React 18.2+ and 19). Both have the same `Eco*` components with the same props, rendering the same BEM class vocabulary on design tokens, plus one stylesheet that also works without a framework, with the fonts (Google Sans, Fraunces) and RemixIcon bundled in. Its look is blue on cool slate: one accent family, quiet surfaces, and figures that never shift. Docs: https://ecosphere.dev (switch Vue / React at the top of any page).
 
 <!-- library:start -->
 References generated from **vue-ecosphere 1.1.0** (97 components, tag [v1.1.0](https://github.com/bacon-delight/vue-ecosphere/tree/v1.1.0)). Check the app's installed version with `npm ls vue-ecosphere`. If it is older, a component or prop listed here may be missing: confirm in `node_modules/vue-ecosphere/dist/index.d.ts` before using it.
 <!-- library:end -->
 
+## Vue or React
+
+Work out the framework before writing anything: look in `package.json` for `react-ecosphere` or `vue-ecosphere`, then for `react` or `vue`. Write for that package only, and never install both in one app. Without either (a plain HTML page), use the stylesheet alone (see Setup).
+
+The references, recipes and examples below are written in Vue first. Each component file adds a **React** table with the exact React props (`import { EcoX } from "react-ecosphere"`), and React samples next to the Vue ones where the docs have them. Where a file has no React table, translate mechanically:
+
+| vue-ecosphere | react-ecosphere |
+| --- | --- |
+| `v-model="x"` | `value={x} onChange={setX}` (the callback receives the value, not an event) |
+| `v-model:open="open"` | `open={open} onOpenChange={setOpen}` |
+| leaving a model unbound | `defaultValue` / `defaultOpen` (uncontrolled) |
+| `@row-click="fn"` | `onRowClick={fn}`, same arguments |
+| `:prop="x"` / `kebab-prop` | `prop={x}` / `camelProp` |
+| default slot | `children` |
+| `#footer` | `footer={<…/>}` |
+| `#actions="{ item }"` | `renderActions={({ item }) => <…/>}` |
+| `#cell-name="{ row }"` | `renderCell={{ name: ({ row }) => <…/> }}` |
+| `class` / `style` / attributes | `className` / `style` / attributes, on the same root element |
+| `useToast()`, `useConfirm()` | the same hooks with the same options |
+
+Components that wrap a native control (buttons, links, text fields) forward `ref` to it in React.
+
 ## How to use this skill
 
 1. Open [references/components.md](references/components.md), the index of every export, and pick the component.
-2. Open its file under `references/components/`. Each file has the docs examples, the full API (props, events, slots, `v-model`) and the markup notes. Read the API before you write a prop: never guess a prop name.
-3. For colours, spacing, radius, type and motion, use [references/tokens.md](references/tokens.md). For tone, copy and layout rules, use [references/design-guide.md](references/design-guide.md). For types (`EcoTableColumn`, `EcoOption`…), use [references/types.md](references/types.md). For `useToast` and `useEcoId`, use [references/composables.md](references/composables.md).
+2. Open its file under `references/components/`. Each file has the docs examples, the full API (Vue props, events, slots and `v-model`s, then the React props) and the markup notes. Read the API for your framework before you write a prop: never guess a prop name.
+3. For colours, spacing, radius, type and motion, use [references/tokens.md](references/tokens.md). For tone, copy and layout rules, use [references/design-guide.md](references/design-guide.md). For types (`EcoTableColumn`, `EcoOption`…), use [references/types.md](references/types.md). For `useToast`, `useConfirm` and `useEcoId` (Vue composables and React hooks), use [references/composables.md](references/composables.md).
 
 If the project is moving to Ecosphere from another UI kit, use the `ecosphere-migrate` skill.
 
@@ -32,6 +54,8 @@ If the project is moving to Ecosphere from another UI kit, use the `ecosphere-mi
 - **Accessibility:** icon-only buttons need `label`, decorative icons stay `aria-hidden`, and keep the components' own focus rings (never write an outline).
 
 ## Setup
+
+### Vue
 
 ```bash
 npm install vue-ecosphere
@@ -53,6 +77,34 @@ createApp(App).use(Ecosphere).mount("#app");
 
 Import the stylesheet once, before your own CSS. Mount `<EcoToaster />` once near the app root. Add no font or icon CDN links: they ship in the package.
 
+### React
+
+```bash
+npm install react-ecosphere
+```
+
+React 18.2 or 19 is a peer dependency. Import the stylesheet once and import components where you use them; there is no plugin to register.
+
+```tsx
+// main.tsx (Vite) — in Next.js, put the stylesheet import and the hosts in app/layout.tsx
+import { createRoot } from "react-dom/client";
+import "react-ecosphere/styles.css";
+import { EcoConfirmHost, EcoToaster } from "react-ecosphere";
+import App from "./App";
+
+createRoot(document.getElementById("root")!).render(
+	<>
+		<App />
+		<EcoToaster />
+		<EcoConfirmHost />
+	</>,
+);
+```
+
+Every component renders on the server, and the bundle is marked `"use client"`, so Next.js Server Components can import components directly. Keep event handlers and state in client components, as usual. Add no font or icon CDN links.
+
+### Both
+
 **Theming:** override custom properties after the stylesheet, in one place:
 
 ```css
@@ -63,7 +115,7 @@ Import the stylesheet once, before your own CSS. Mount `<EcoToaster />` once nea
 
 Keep the look as shipped unless the product owner asks for a theme. Ecosphere has no dark theme.
 
-**Plain HTML (no Vue):** load the stylesheet and write the classes the components render (see each reference's markup notes):
+**Plain HTML (no framework):** load the stylesheet and write the classes the components render (see each reference's markup notes):
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vue-ecosphere@1/dist/ecosphere.css">
@@ -101,6 +153,18 @@ Pin the exact version (`vue-ecosphere@1.0.1`) in production pages.
 Every name above is in [references/components.md](references/components.md) with its file.
 
 ## Recipes
+
+The recipes are in Vue. In React, write the same components and props through the table in "Vue or React"; for example, the form below becomes:
+
+```tsx
+<form onSubmit={(e) => { e.preventDefault(); save(); }}>
+	<EcoFieldGrid>
+		<EcoTextField value={form.name} onChange={(name) => setForm({ ...form, name })} label="Full name" required error={errors.name} />
+		<EcoEmailField value={form.email} onChange={(email) => setForm({ ...form, email })} label="Email" required />
+	</EcoFieldGrid>
+	<EcoButton variant="primary" type="submit" disabled={saving}>Save student</EcoButton>
+</form>
+```
 
 ### Shell and navigation
 
@@ -200,7 +264,7 @@ toast.success("Student added");
 toast.danger("Upload failed", { description: "The file is over 10 MB. Choose a smaller file and try again." });
 ```
 
-Mount `<EcoToaster />` once in `App.vue`. The tones are `success`, `warning`, `danger`, `info` and `accent`.
+Mount `<EcoToaster />` once in `App.vue` (in React, next to the root, as in Setup). The tones are `success`, `warning`, `danger`, `info` and `accent`.
 
 ### Empty, loading and error states
 
@@ -234,7 +298,7 @@ Charts colour themselves from the chart tokens; never pass colours. Give a chart
 Check that an icon exists before using it:
 
 ```bash
-grep -o "\.ri-calendar-check-line:before" node_modules/vue-ecosphere/dist/ecosphere.css
+grep -o "\.ri-calendar-check-line:before" node_modules/*-ecosphere/dist/ecosphere.css
 ```
 
 Use `-line` icons by default and `-fill` only for a pressed or selected state. All 3,000+ RemixIcon glyphs ship in the stylesheet.
@@ -247,31 +311,36 @@ Use `-line` icons by default and `-fill` only for a pressed or selected state. A
 
 ## Found a bug, issue or accessibility gap? Fix it upstream
 
-When Ecosphere itself is wrong, fix it in the library and raise a pull request **directly to https://github.com/bacon-delight/vue-ecosphere** (base `main`). Don't patch around it silently in the app, and don't restyle the component in app CSS. Wrong includes:
+When Ecosphere itself is wrong, fix it in the library and raise a pull request **directly to the library's repository** (base `main`). Don't patch around it silently in the app, and don't restyle the component in app CSS.
+
+- **https://github.com/bacon-delight/vue-ecosphere** for the Vue components, and for anything both packages share: the stylesheet, tokens, fonts and icons, and the markup. react-ecosphere copies its stylesheet from vue-ecosphere, so a visual or contrast fix lands there.
+- **https://github.com/bacon-delight/react-ecosphere** for the React components: a React-only bug, a missing React prop, a ref that isn't forwarded, a hydration or server-rendering problem, or a component that behaves differently from its Vue twin.
+
+The steps below use `<repo>` for the one that applies. Wrong includes:
 - a bug, or a prop, event or slot that doesn't do what its docs say;
 - a server-rendering crash;
 - an accessibility limitation: a missing or wrong ARIA attribute or role, a keyboard trap or dead end, a lost or invisible focus ring, text or icon contrast below WCAG AA, a control without an accessible name, motion that ignores `prefers-reduced-motion`;
 - a generic component or prop that apps need and the library lacks.
 
 1. **Confirm it is the library.**
-   - Reproduce it with the smallest Eco markup on the latest release (`npm view vue-ecosphere version`).
-   - Check it isn't already reported: `gh pr list -R bacon-delight/vue-ecosphere --search "<Component>"` and `gh issue list -R bacon-delight/vue-ecosphere --search "<Component>"`.
-2. **Get the source** outside the app's repo: `gh repo fork bacon-delight/vue-ecosphere --clone` (or a branch on a clone you can push to), then `npm ci`.
-3. **Fix it the library's way.** Its `CONTRIBUTING.md` has the conventions.
-   - The component lives in `src/lib/components/<group>/Eco<Name>.vue`: TS `<script setup>`, tabs, double quotes.
-   - Styles go in `src/lib/styles/ecosphere.css`, with tokens only.
-   - Add a test to the matching `tests/*.spec.ts` (or a new one) that fails before the fix. Accessibility fixes assert the ARIA and keyboard behaviour.
-   - If the behaviour is visible, update or add the demo on the docs page in `src/docs/pages/<group>/`.
+   - Reproduce it with the smallest Eco markup on the latest release (`npm view vue-ecosphere version` or `npm view react-ecosphere version`).
+   - Check it isn't already reported: `gh pr list -R bacon-delight/<repo> --search "<Component>"` and `gh issue list -R bacon-delight/<repo> --search "<Component>"`.
+2. **Get the source** outside the app's repo: `gh repo fork bacon-delight/<repo> --clone` (or a branch on a clone you can push to), then `npm ci`.
+3. **Fix it the library's way.** Its `CONTRIBUTING.md` has the conventions (tabs, double quotes, TypeScript).
+   - vue-ecosphere: the component is `src/lib/components/<group>/Eco<Name>.vue` (`<script setup>`); styles go in `src/lib/styles/ecosphere.css`, with tokens only; tests are `tests/<group>.spec.ts`; the docs page is `src/docs/pages/<group>/` (keep its Vue and React samples in step).
+   - react-ecosphere: the component is `src/lib/components/<group>/Eco<Name>.tsx`; tests are `tests/<group>.spec.tsx`, and `tests/parity/<group>.tsx` must still render the same HTML as vue-ecosphere. Never add styles there.
+   - Add a test that fails before the fix. Accessibility fixes assert the ARIA and keyboard behaviour.
    - Add a line under `## Unreleased` in `CHANGELOG.md`, creating the heading if needed. Don't bump the version.
 4. **Check:** `npm run type-check && npm test && npm run build`.
-5. **Open the pull request:** `gh pr create -R bacon-delight/vue-ecosphere --base main --title "fix(<Component>): <what changes>"`. In the body, say:
+5. **Open the pull request:** `gh pr create -R bacon-delight/<repo> --base main --title "fix(<Component>): <what changes>"`. In the body, say:
    - what is wrong, citing the WCAG success criterion for an accessibility issue;
    - how to reproduce it;
    - what the fix does and which tests cover it;
-   - which app hit it.
+   - which app hit it;
+   - whether the other package needs the same fix (then open that PR too, or say so).
 6. **Keep the app moving.** Use the closest correct Eco composition, or the smallest local workaround with a comment that links the PR, and remove the workaround once a release contains the fix.
 
-Give the user the PR link. If a PR can't be opened (no GitHub CLI or access, or the user declines), open an issue with the same content (`gh issue create -R bacon-delight/vue-ecosphere`). Failing that, hand the user the patch and the PR text.
+Give the user the PR link. If a PR can't be opened (no GitHub CLI or access, or the user declines), open an issue with the same content (`gh issue create -R bacon-delight/<repo>`). Failing that, hand the user the patch and the PR text.
 
 ## Review checklist
 
@@ -281,4 +350,5 @@ Give the user the PR link. If a PR can't be opened (no GitHub CLI or access, or 
 - Every icon-only button has a `label`, and every chart has a title or `aria-label`.
 - Loading, error and empty states are all handled for each fetched region.
 - `<EcoToaster />` (and `<EcoConfirmHost />` if used) is mounted exactly once.
-- Every Ecosphere bug or accessibility gap found along the way has a pull request (or an issue) on bacon-delight/vue-ecosphere.
+- The app uses one Ecosphere package, the one for its framework, and imports from no other.
+- Every Ecosphere bug or accessibility gap found along the way has a pull request (or an issue) on bacon-delight/vue-ecosphere or bacon-delight/react-ecosphere.

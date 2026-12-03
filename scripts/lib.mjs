@@ -8,6 +8,7 @@ export const PLUGIN = path.join(ROOT, "plugins/ecosphere");
 export const SKILLS = path.join(PLUGIN, "skills");
 export const LIBRARY_JSON = path.join(SKILLS, "ecosphere/references/library.json");
 export const LIBRARY_REPO = "https://github.com/bacon-delight/vue-ecosphere";
+export const REACT_REPO = "https://github.com/bacon-delight/react-ecosphere";
 
 /** Every file that carries the plugin version, and how to read/write it. */
 export const VERSIONED = [
@@ -68,6 +69,9 @@ export function bumpKind(from, to) {
 	if (y[1] !== x[1]) return "minor";
 	return "patch";
 }
+const KINDS = ["patch", "minor", "major"];
+/** The larger of two bump kinds ("" counts as none). */
+export const maxKind = (a, b) => (KINDS.indexOf(a) >= KINDS.indexOf(b) ? a : b);
 export function bump(version, kind) {
 	const [ma, mi, pa] = parseSemver(version);
 	if (kind === "major") return `${ma + 1}.0.0`;

@@ -1,8 +1,9 @@
-name: Sync with vue-ecosphere
+name: Sync with vue-ecosphere and react-ecosphere
 
-# Regenerates the references for a new vue-ecosphere release, bumps the plugin, and releases
-# it. There is no schedule: vue-ecosphere's release workflow sends the `vue-ecosphere-released`
-# dispatch once the package is on npm, and "Run workflow" covers anything else.
+# Regenerates the references for a new vue-ecosphere or react-ecosphere release, bumps the
+# plugin, and releases it. There is no schedule: each library's release workflow sends a
+# dispatch (`vue-ecosphere-released`, `react-ecosphere-released`) once the package is on npm,
+# and "Run workflow" covers anything else.
 # Commit, tag and release happen in this one job: pushes made with GITHUB_TOKEN do not
 # trigger other workflows, so release.yml would not run for them.
 on:
@@ -11,8 +12,11 @@ on:
       version:
         description: "vue-ecosphere version to sync to (default: latest on npm)"
         required: false
+      react_version:
+        description: "react-ecosphere version to sync to (default: latest on npm)"
+        required: false
   repository_dispatch:
-    types: [vue-ecosphere-released]
+    types: [vue-ecosphere-released, react-ecosphere-released]
 
 permissions:
   contents: write
@@ -38,11 +42,15 @@ jobs:
       - run: npm ci
 
       - id: sync
-        name: Regenerate if the library moved
+        name: Regenerate if a library moved
         env:
           REQUESTED: ${{ inputs.version || github.event.client_payload.version || '' }}
+          REQUESTED_REACT: ${{ inputs.react_version || github.event.client_payload.react || '' }}
         run: |
-          if [ -n "$REQUESTED" ]; then node scripts/sync.mjs --version "$REQUESTED"; else node scripts/sync.mjs; fi
+          args=()
+          if [ -n "$REQUESTED" ]; then args+=(--version "$REQUESTED"); fi
+          if [ -n "$REQUESTED_REACT" ]; then args+=(--react-version "$REQUESTED_REACT"); fi
+          node scripts/sync.mjs "${args[@]}"
 
       - name: Verify and package
         if: steps.sync.outputs.changed == 'true'
@@ -57,11 +65,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.sync.outputs.version }}
           LIBRARY: ${{ steps.sync.outputs.library }}
+          REACT: ${{ steps.sync.outputs.react }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "chore(sync): vue-ecosphere $LIBRARY, plugin $VERSION"
+          git commit -m "chore(sync): vue-ecosphere $LIBRARY${REACT:+, react-ecosphere $REACT}, plugin $VERSION"
           git tag "v$VERSION"
           git push origin HEAD:main "v$VERSION"
           gh release create "v$VERSION" dist/*.zip --title "v$VERSION" --notes-file dist/RELEASE_NOTES.md

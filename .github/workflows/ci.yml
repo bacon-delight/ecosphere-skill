@@ -35,8 +35,20 @@ jobs:
           git clone --quiet --depth 1 --branch "v$version" https://github.com/bacon-delight/vue-ecosphere.git "$RUNNER_TEMP/vue-ecosphere"
           npm ci --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/vue-ecosphere"
 
-      - name: References match the library
-        run: npm run check -- --library "$RUNNER_TEMP/vue-ecosphere"
+      - name: Check out and build react-ecosphere at the recorded version
+        id: react
+        run: |
+          version=$(node -p "require('./plugins/ecosphere/skills/ecosphere/references/library.json').react?.version ?? ''")
+          if [ -z "$version" ]; then echo "No react-ecosphere in references/library.json."; exit 0; fi
+          git clone --quiet --depth 1 --branch "v$version" https://github.com/bacon-delight/react-ecosphere.git "$RUNNER_TEMP/react-ecosphere"
+          npm ci --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/react-ecosphere"
+          npm run build:lib --prefix "$RUNNER_TEMP/react-ecosphere"
+          echo "dir=$RUNNER_TEMP/react-ecosphere" >> "$GITHUB_OUTPUT"
+
+      - name: References match the libraries
+        env:
+          REACT_DIR: ${{ steps.react.outputs.dir }}
+        run: npm run check -- --library "$RUNNER_TEMP/vue-ecosphere" ${REACT_DIR:+--react "$REACT_DIR"}
 
       - name: Package
         run: npm run package
