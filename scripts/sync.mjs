@@ -63,16 +63,28 @@ function main() {
 	const next = bump(before, kind);
 	setPluginVersion(next);
 
+	// Hand-written skill changes waiting under "## Unreleased" ship with this release.
+	const changelog = path.join(ROOT, "CHANGELOG.md");
+	let text = fs.readFileSync(changelog, "utf8");
+	let skillChanges = "";
+	const un = text.search(/^## Unreleased[ \t]*$/m);
+	if (un !== -1) {
+		const bodyStart = text.indexOf("\n", un) + 1;
+		const nextHead = text.slice(bodyStart).search(/^## /m);
+		const bodyEnd = nextHead === -1 ? text.length : bodyStart + nextHead;
+		skillChanges = text.slice(bodyStart, bodyEnd).trim();
+		text = text.slice(0, un) + text.slice(bodyEnd);
+	}
+
 	const libChanges = fs.existsSync(path.join(library, "CHANGELOG.md")) ? changelogSection(fs.readFileSync(path.join(library, "CHANGELOG.md"), "utf8"), target) : "";
 	const entry = [
 		`## ${next}`,
 		"",
 		`References regenerated from [vue-ecosphere ${target}](${LIBRARY_REPO}/releases/tag/v${target}) (was ${current}).`,
+		...(skillChanges ? ["", "Skill changes:", "", skillChanges] : []),
 		...(libChanges ? ["", "Library changes:", "", libChanges.replace(/^(#+)\s/gm, "#$1 ")] : []),
 		"",
 	].join("\n");
-	const changelog = path.join(ROOT, "CHANGELOG.md");
-	const text = fs.readFileSync(changelog, "utf8");
 	const at = text.search(/^## /m);
 	fs.writeFileSync(changelog, at === -1 ? `${text.trimEnd()}\n\n${entry}\n` : `${text.slice(0, at)}${entry}\n${text.slice(at)}`);
 

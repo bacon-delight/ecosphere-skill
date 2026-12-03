@@ -1,6 +1,6 @@
 ---
 name: ecosphere
-description: Build, extend and review UI with the Ecosphere design system (the vue-ecosphere npm package). Use for any UI work in a project that depends on vue-ecosphere (new screens, forms, tables, dialogs, drawers, navigation, charts, empty and loading states, toasts, theming), for Ecosphere-styled plain HTML/CSS pages, and when choosing which Eco component fits a need. Gives the full component API, examples, design tokens and the rules (Ecosphere components only, tokens instead of raw values, RemixIcon, one primary button per region).
+description: Build, extend and review UI with the Ecosphere design system (the vue-ecosphere npm package). Use for any UI work in a project that depends on vue-ecosphere (new screens, forms, tables, dialogs, drawers, navigation, charts, empty and loading states, toasts, theming), for Ecosphere-styled plain HTML/CSS pages, and when choosing which Eco component fits a need. Gives the full component API, examples, design tokens and the rules (Ecosphere components only, tokens instead of raw values, RemixIcon, one primary button per region). Also use when an Ecosphere component has a bug, misbehaves or has an accessibility gap: fix it upstream with a pull request to bacon-delight/vue-ecosphere.
 ---
 
 # Ecosphere
@@ -242,8 +242,36 @@ Use `-line` icons by default and `-fill` only for a pressed or selected state. A
 ## When Ecosphere lacks something
 
 1. Compose it from Eco primitives and the class vocabulary. Write only layout glue (flex/grid with token gaps) in the app.
-2. If it is a generic need (a control any app would want), don't build a private copy. Note it as a gap and propose it upstream at https://github.com/bacon-delight/vue-ecosphere: component, props, and where it is needed.
+2. If it is a generic need (a control any app would want), don't build a private copy. Add it to the library with a pull request, as in the next section.
 3. Never add another UI library to fill the gap.
+
+## Found a bug, issue or accessibility gap? Fix it upstream
+
+When Ecosphere itself is wrong, fix it in the library and raise a pull request **directly to https://github.com/bacon-delight/vue-ecosphere** (base `main`). Don't patch around it silently in the app, and don't restyle the component in app CSS. Wrong includes:
+- a bug, or a prop, event or slot that doesn't do what its docs say;
+- a server-rendering crash;
+- an accessibility limitation: a missing or wrong ARIA attribute or role, a keyboard trap or dead end, a lost or invisible focus ring, text or icon contrast below WCAG AA, a control without an accessible name, motion that ignores `prefers-reduced-motion`;
+- a generic component or prop that apps need and the library lacks.
+
+1. **Confirm it is the library.**
+   - Reproduce it with the smallest Eco markup on the latest release (`npm view vue-ecosphere version`).
+   - Check it isn't already reported: `gh pr list -R bacon-delight/vue-ecosphere --search "<Component>"` and `gh issue list -R bacon-delight/vue-ecosphere --search "<Component>"`.
+2. **Get the source** outside the app's repo: `gh repo fork bacon-delight/vue-ecosphere --clone` (or a branch on a clone you can push to), then `npm ci`.
+3. **Fix it the library's way.** Its `CONTRIBUTING.md` has the conventions.
+   - The component lives in `src/lib/components/<group>/Eco<Name>.vue`: TS `<script setup>`, tabs, double quotes.
+   - Styles go in `src/lib/styles/ecosphere.css`, with tokens only.
+   - Add a test to the matching `tests/*.spec.ts` (or a new one) that fails before the fix. Accessibility fixes assert the ARIA and keyboard behaviour.
+   - If the behaviour is visible, update or add the demo on the docs page in `src/docs/pages/<group>/`.
+   - Add a line under `## Unreleased` in `CHANGELOG.md`, creating the heading if needed. Don't bump the version.
+4. **Check:** `npm run type-check && npm test && npm run build`.
+5. **Open the pull request:** `gh pr create -R bacon-delight/vue-ecosphere --base main --title "fix(<Component>): <what changes>"`. In the body, say:
+   - what is wrong, citing the WCAG success criterion for an accessibility issue;
+   - how to reproduce it;
+   - what the fix does and which tests cover it;
+   - which app hit it.
+6. **Keep the app moving.** Use the closest correct Eco composition, or the smallest local workaround with a comment that links the PR, and remove the workaround once a release contains the fix.
+
+Give the user the PR link. If a PR can't be opened (no GitHub CLI or access, or the user declines), open an issue with the same content (`gh issue create -R bacon-delight/vue-ecosphere`). Failing that, hand the user the patch and the PR text.
 
 ## Review checklist
 
@@ -253,3 +281,4 @@ Use `-line` icons by default and `-fill` only for a pressed or selected state. A
 - Every icon-only button has a `label`, and every chart has a title or `aria-label`.
 - Loading, error and empty states are all handled for each fetched region.
 - `<EcoToaster />` (and `<EcoConfirmHost />` if used) is mounted exactly once.
+- Every Ecosphere bug or accessibility gap found along the way has a pull request (or an issue) on bacon-delight/vue-ecosphere.

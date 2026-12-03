@@ -6,7 +6,8 @@ With the plugin installed, an agent building UI in a Vue project:
 
 - uses Ecosphere components instead of hand-rolling them or adding another UI kit;
 - writes correct props, slots and `v-model`s from the real API of the release it targets;
-- uses design tokens and RemixIcon, and follows the system's rules.
+- uses design tokens and RemixIcon, and follows the system's rules;
+- fixes Ecosphere bugs and accessibility gaps at the source, with a pull request to [vue-ecosphere](https://github.com/bacon-delight/vue-ecosphere) instead of a private workaround.
 
 | Skill | What it does |
 | --- | --- |

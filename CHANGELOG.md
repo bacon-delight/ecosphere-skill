@@ -2,6 +2,12 @@
 
 The plugin version follows vue-ecosphere: each library release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## Unreleased
+
+- Both skills now tell the agent to fix an Ecosphere bug, broken behaviour or accessibility gap upstream: fork `bacon-delight/vue-ecosphere`, fix it with a test (and a docs demo when the change is visible), run the library's checks and open a pull request. If a PR can't be opened, the agent opens an issue or hands over the patch. Meanwhile the app keeps a minimal workaround that links the PR. Generic gaps go upstream the same way.
+- Shell commands (`npm`, `npx`, `git`, `claude`, `codex` …) in generated examples are fenced as `bash`, and agent slash commands as `text`.
+- The sync folds this `Unreleased` section into the next release's entry.
+
 ## 1.0.0
 
 First release, matching vue-ecosphere 1.0.1.
