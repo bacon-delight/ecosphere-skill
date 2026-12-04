@@ -2,6 +2,53 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## 1.5.0
+
+References regenerated from [vue-ecosphere 1.4.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.4.0) (was 1.3.0) and [react-ecosphere 1.4.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.4.0) (was 1.3.0).
+
+vue-ecosphere changes:
+
+#### Added
+
+- **Floating glass topbar.** `EcoAppShell` takes `topbarStyle`: `static` (the default, unchanged),
+  `inset` or `island`. Inset and island stick to the top, transparent at rest, and lift into frosted
+  glass once the page scrolls: a bar inset from the edges, or a centred capsule. A lit hairline
+  replaces the shadow, and the bar's own box never changes size, so nothing below it moves.
+- `topbarAutoHide`: a floating topbar slides away while you scroll down and comes back on any scroll
+  up. It stays while focus is inside it, and `prefers-reduced-motion` turns off the transitions.
+- `scroller`: the element (or selector) the floating topbar follows when the page scrolls inside a
+  container instead of the document.
+- **App shell without a topbar.** `topbarStyle="none"` drops the topbar on desktop and puts the new
+  `#user` slot in the sidebar foot, beside the collapse button (stacked above it in the rail).
+  Below 1024px a slim bar keeps the burger.
+- `#user` slot: the signed-in user (avatar, account menu). It renders after `#topbar-end`, or in
+  the sidebar with `topbarStyle="none"`.
+
+#### Fixed
+
+- Free-form screens no longer sit against the topbar. A work area whose content has no
+  `.work__top`, `.split`, `.listpane`, `.page` or `.mast` of its own now gets the page's top, right
+  and bottom spacing itself. Before, a screen dropped straight into the shell started flush under
+  the topbar with no right gutter.
+
+react-ecosphere changes:
+
+The stylesheet and app shell of [vue-ecosphere 1.4.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.4.0).
+
+#### Added
+
+- `EcoAppShell` `topbarStyle`: `static` (default), `inset` or `island` (a floating glass topbar that
+  lifts as the page scrolls, with no shadow), or `none` (no topbar on desktop; `user` sits in the
+  sidebar foot beside the collapse button).
+- `topbarAutoHide` hides a floating topbar while scrolling down and shows it on any scroll up;
+  `scroller` points it at a scrolling container instead of the document.
+- `user` prop: the signed-in user, after `topbarEnd` or in the sidebar with `topbarStyle="none"`.
+
+#### Fixed
+
+- A free-form screen in the work area gets the page's top, right and bottom spacing, so it no
+  longer starts flush under the topbar.
+
 ## 1.4.0
 
 References regenerated from [vue-ecosphere 1.3.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.3.0) (was 1.2.2) and [react-ecosphere 1.3.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.3.0) (was 1.2.2).

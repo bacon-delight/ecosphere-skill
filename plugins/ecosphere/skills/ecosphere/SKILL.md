@@ -8,7 +8,7 @@ description: "Build, extend and review UI with the Ecosphere design system, for 
 Ecosphere is a design system shipped on npm for two frameworks: **`vue-ecosphere`** (Vue 3.5+) and **`react-ecosphere`** (React 18.2+ and 19). Both have the same `Eco*` components with the same props, rendering the same BEM class vocabulary on design tokens, plus one stylesheet that also works without a framework, with the fonts (Google Sans, Fraunces) and RemixIcon bundled in. Its look is blue on cool slate: one accent family, quiet surfaces, and figures that never shift. Docs: https://ecosphere.dev (switch Vue / React at the top of any page).
 
 <!-- library:start -->
-References generated from **vue-ecosphere 1.3.0** (97 components, tag [v1.3.0](https://github.com/bacon-delight/vue-ecosphere/tree/v1.3.0)) and **react-ecosphere 1.3.0** (tag [v1.3.0](https://github.com/bacon-delight/react-ecosphere/tree/v1.3.0)). Check the app's installed version with `npm ls vue-ecosphere` or `npm ls react-ecosphere`. If it is older, a component or prop listed here may be missing: confirm in the package's `dist/index.d.ts` before using it.
+References generated from **vue-ecosphere 1.4.0** (97 components, tag [v1.4.0](https://github.com/bacon-delight/vue-ecosphere/tree/v1.4.0)) and **react-ecosphere 1.4.0** (tag [v1.4.0](https://github.com/bacon-delight/react-ecosphere/tree/v1.4.0)). Check the app's installed version with `npm ls vue-ecosphere` or `npm ls react-ecosphere`. If it is older, a component or prop listed here may be missing: confirm in the package's `dist/index.d.ts` before using it.
 <!-- library:end -->
 
 ## Vue or React

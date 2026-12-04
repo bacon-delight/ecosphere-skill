@@ -1,6 +1,6 @@
 # Tokens
 
-Every design token in vue-ecosphere 1.3.0, from the package's own `tokens.json` (importable as `vue-ecosphere/tokens.json`). Load `vue-ecosphere/styles.css` once and every token is a CSS custom property: `color: var(--text-primary)`, `gap: var(--gap-inline)`, `border-radius: var(--r-md)`.
+Every design token in vue-ecosphere 1.4.0, from the package's own `tokens.json` (importable as `vue-ecosphere/tokens.json`). Load `vue-ecosphere/styles.css` once and every token is a CSS custom property: `color: var(--text-primary)`, `gap: var(--gap-inline)`, `border-radius: var(--r-md)`.
 
 Never write a raw hex, px size, shadow or font-family where a token exists. To theme, override the custom properties after the stylesheet (`:root { --accent: …; }`), in one place.
 
