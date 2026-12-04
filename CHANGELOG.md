@@ -2,6 +2,31 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## 1.6.0
+
+References regenerated from [vue-ecosphere 1.5.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.5.0) (was 1.4.0) and [react-ecosphere 1.5.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.5.0) (was 1.4.0).
+
+vue-ecosphere changes:
+
+#### Changed
+
+- **The floating glass topbar is the default.** `EcoAppShell`'s `topbarStyle` now defaults to
+  `inset`: the topbar sticks to the top, stays transparent at rest and lifts into frosted glass once
+  the page scrolls. It keeps the 64px height, so offsets written against `--topbar-h` still line up.
+  Pass `topbar-style="static"` for the previous in-flow bar.
+- Docs: `inset` is the recommended topbar. Turn on `topbarAutoHide` only for the pages that need the
+  room, such as long reading or long forms, for example from the route's meta.
+
+react-ecosphere changes:
+
+The app shell of [vue-ecosphere 1.5.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.5.0).
+
+#### Changed
+
+- `EcoAppShell`'s `topbarStyle` defaults to `inset`, the floating glass topbar, and is the
+  recommended one. Pass `topbarStyle="static"` for the previous in-flow bar. Turn on
+  `topbarAutoHide` only on the pages that need the room.
+
 ## 1.5.0
 
 References regenerated from [vue-ecosphere 1.4.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.4.0) (was 1.3.0) and [react-ecosphere 1.4.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.4.0) (was 1.3.0).

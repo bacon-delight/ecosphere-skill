@@ -2,14 +2,14 @@
 
 Group: Layout · Docs: https://ecosphere.dev/docs/layout/app-shell · Components: `EcoAppShell`, `EcoNavItem`, `EcoNavSection`
 
-Fixed sidebar, topbar and work area: the frame every Ecosphere screen sits in.
+Fixed sidebar, floating glass topbar and work area: the frame every Ecosphere screen sits in.
 
 Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/docs/layout/app-shell
 
 ## EcoAppShell
 
 AppShell — the frame every screen sits in: a fixed sidebar, a topbar, and the work area between them. The brand lockup is type, not an asset: an accent tile with one letter, then the product name with its qualifier muted. Collapsing to the rail is a layout state (`data-rail` on `body`), not a theme. Below 1024px the sidebar becomes an off-canvas drawer opened from the topbar burger.
- The topbar has four styles. `static` is the in-flow bar with a frosted veil. `inset` and `island` stick to the top: transparent at rest, they lift into a floating glass bar (or a centred glass capsule) once the page scrolls, with a lit hairline instead of a shadow. `topbarAutoHide` slides a floating bar away while you scroll down and brings it back the moment you scroll up. `none` drops the topbar on desktop: the `#user` slot moves to the sidebar foot, beside the rail button (below 1024px a slim bar keeps the burger).
+ The topbar has four styles. `inset`, the default and the recommended one, sticks to the top: transparent at rest, it lifts into a floating glass bar once the page scrolls, with a lit hairline instead of a shadow. `island` does the same as a centred glass capsule, and `static` is the older in-flow bar with a frosted veil. `topbarAutoHide` slides a floating bar away while you scroll down and brings it back the moment you scroll up: turn it on for the pages that need the room (long reading, long forms), not app-wide. `none` drops the topbar on desktop: the `#user` slot moves to the sidebar foot, beside the rail button (below 1024px a slim bar keeps the burger).
 
 **Vue** · `import { EcoAppShell } from "vue-ecosphere";`
 
@@ -26,8 +26,8 @@ AppShell — the frame every screen sits in: a fixed sidebar, a topbar, and the 
 | `sidebarLabel` | `string` | `"Main"` | Accessible name of the sidebar landmark. |
 | `navLabel` | `string` | `"Primary"` | Accessible name of the primary navigation. |
 | `contentTag` | `"main" \| "div"` | `"main"` | Element of the work area. `main` gives the screen its main landmark; pass `div` only when the default slot renders its own `<main>`, so there is never more than one. |
-| `topbarStyle` | `"static" \| "inset" \| "island" \| "none"` | `"static"` | Topbar style: `static` (in flow, frosted), `inset` (lifts into a floating glass bar on scroll), `island` (lifts into a centred glass capsule) or `none` (no topbar on desktop; the `#user` slot sits in the sidebar foot). |
-| `topbarAutoHide` | `boolean` | `false` | With `inset` or `island`: hide the bar while scrolling down, show it on any scroll up. |
+| `topbarStyle` | `"inset" \| "static" \| "island" \| "none"` | `"inset"` | Topbar style: `inset` (default, recommended: lifts into a floating glass bar on scroll), `island` (lifts into a centred glass capsule), `static` (in flow, frosted) or `none` (no topbar on desktop; the `#user` slot sits in the sidebar foot). |
+| `topbarAutoHide` | `boolean` | `false` | With `inset` or `island`: hide the bar while scrolling down, show it on any scroll up. Turn it on per page (long reading, long forms), for example from the route's meta. |
 | `scroller` | `string \| HTMLElement \| null` | `null` | The element that scrolls, or a CSS selector for it, for the floating topbar to follow. Omit for the document. |
 | `rail` | `boolean` | `false` | Collapsed to the rail. Mirrored onto `document.body` as `data-rail`. |
 | `open` | `boolean` | `false` | The off-canvas drawer below 1024px. |
@@ -62,8 +62,8 @@ AppShell — the frame every screen sits in: a fixed sidebar, a topbar, and the 
 | `sidebarLabel` | `string` | `"Main"` | Accessible name of the sidebar landmark. |
 | `navLabel` | `string` | `"Primary"` | Accessible name of the primary navigation. |
 | `contentTag` | `"main" \| "div"` | `"main"` | Element of the work area. `main` gives the screen its main landmark; pass `div` only when `children` render their own `<main>`, so there is never more than one. |
-| `topbarStyle` | `"static" \| "inset" \| "island" \| "none"` | `"static"` | Topbar style: `static` (in flow, frosted), `inset` (lifts into a floating glass bar on scroll), `island` (lifts into a centred glass capsule) or `none` (no topbar on desktop; `user` sits in the sidebar foot). |
-| `topbarAutoHide` | `boolean` | `false` | With `inset` or `island`: hide the bar while scrolling down, show it on any scroll up. |
+| `topbarStyle` | `"static" \| "inset" \| "island" \| "none"` | `"inset"` | Topbar style: `inset` (default, recommended: lifts into a floating glass bar on scroll), `island` (lifts into a centred glass capsule), `static` (in flow, frosted) or `none` (no topbar on desktop; `user` sits in the sidebar foot). |
+| `topbarAutoHide` | `boolean` | `false` | With `inset` or `island`: hide the bar while scrolling down, show it on any scroll up. Turn it on per page (long reading, long forms), for example from the route's data. |
 | `scroller` | `HTMLElement \| string \| null` | `null` | The element that scrolls, or a CSS selector for it, for the floating topbar to follow. Omit for the document. |
 | `rail` | `boolean` | `false` | Collapsed to the rail (controlled; v-model:rail). Mirrored onto `document.body` as `data-rail`. |
 | `defaultRail` | `boolean` | — | Initial value when uncontrolled. Collapsed to the rail. Mirrored onto `document.body` as `data-rail`. |

@@ -1,6 +1,6 @@
 # LoadingState (markup pattern)
 
-No component of its own: a class pattern from the design source at v1.4.0, built from the classes in the Ecosphere stylesheet. In Vue or React, compose it from Eco components; in plain HTML, write the markup with these classes.
+No component of its own: a class pattern from the design source at v1.5.0, built from the classes in the Ecosphere stylesheet. In Vue or React, compose it from Eco components; in plain HTML, write the markup with these classes.
 
 The three stand-ins a region shows while its data is fetched: a skeleton with `role="status"` while loading, a `notice` with Retry if the fetch fails, and an `empty` state or a one-line note if it returns nothing; once data arrives, the content replaces them.
 

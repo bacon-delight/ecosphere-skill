@@ -1,5 +1,5 @@
 {
 	"name": "ecosphere",
-	"version": "1.5.0",
+	"version": "1.6.0",
 	"description": "Build and migrate Vue and React UIs with the Ecosphere design system (vue-ecosphere, react-ecosphere): the component API, design tokens and rules, plus a migration playbook from Ant Design and other kits."
 }
