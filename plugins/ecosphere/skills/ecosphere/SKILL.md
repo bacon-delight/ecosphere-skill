@@ -113,7 +113,7 @@ A principle is what Ecosphere believes; its rules are how that shows on screen. 
 - 8.1 No horizontal page scroll at 320px. Only content that is two-dimensional by nature (a wide table, a timetable, a chart) scrolls, inside its own container.
 - 8.2 Lay out with flex or grid, wrapping and token gaps. No fixed widths. Columns collapse to one.
 - 8.3 Below 1024px the app shell's sidebar is an off-canvas drawer, and the topbar keeps the page title and the primary action.
-- 8.4 Touch targets are at least 44×44px on touch screens and 24×24px anywhere.
+- 8.4 Every target is at least 24×24px, with only the exceptions WCAG 2.5.8 allows. On touch screens, a control you build yourself also gets a hit area at least 44px high. A system component keeps the size the system gave it, touch hit area included: never resize one, and report its size as a defect only when it fails 2.5.8.
 - 8.5 Text reflows at 200% zoom with nothing clipped or overlapping.
 - 8.6 Never wait to be asked, and never ship "desktop now, mobile later".
 
