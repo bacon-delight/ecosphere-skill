@@ -52,7 +52,7 @@ One row per Ant component, with the prop translation. "If installed" means: use 
 | email / phone / OTP inputs | `EcoEmailField`, `EcoPhoneField`, `EcoOtpField` | |
 | `a-select` | `EcoSelect` | `v-model:value` → `v-model`. `:options` keep `{ label, value }`. `show-search` / `allow-clear` → `searchable` / `clearable` if installed, else plain. `mode="multiple"` → `EcoCheckboxGroup` (a short list), `EcoChoicePills` (many small values) or `EcoMenu` checkbox items in a filter. |
 | `a-auto-complete` | `EcoSelect searchable` if installed | Fallback: `EcoSearchField` plus a result list. |
-| `a-cascader`, `a-tree-select`, `a-transfer`, `a-mentions` | — | Gap: two `EcoSelect`s in sequence, or `EcoTreeView`. Report the gap upstream. |
+| `a-cascader`, `a-tree-select`, `a-transfer`, `a-mentions` | — | Gap: two `EcoSelect`s in sequence, or `EcoTreeView`. Tell the user about the gap. |
 | `a-checkbox` | `EcoCheckbox` | `v-model:checked` → `v-model`. The default slot or `label` is the text. |
 | `a-checkbox-group` | `EcoCheckboxGroup` | `v-model` is an array. |
 | `a-switch` | `EcoSwitch` if installed | Fallback: `EcoCheckbox` for a saved setting, or a button for an instant action. |

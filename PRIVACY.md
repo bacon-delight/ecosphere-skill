@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated: 4 December 2026
+Last updated: 8 December 2026
 
 This policy covers the Ecosphere plugin and its skills (`ecosphere`, `ecosphere-migrate`), published from https://github.com/bacon-delight/ecosphere-skill.
 
@@ -14,9 +14,11 @@ The skills tell the agent how to use the open-source `vue-ecosphere` and `react-
 
 - install or query those packages from the npm registry (`npm install`, `npm ls`, `npm view`);
 - run your project's own build and test scripts;
-- if it finds a bug or accessibility gap in Ecosphere, and only after asking you, fork the library on GitHub and open a pull request or issue with the GitHub CLI under your account. The skill tells the agent not to include your private code, names or data in anything it posts.
+- look up components, tokens and setup through the Ecosphere MCP server, but only if you have connected that server to your agent yourself. The plugin does not add or configure it. The server is a separate project with [its own privacy policy](https://github.com/bacon-delight/ecosphere-mcp/blob/main/PRIVACY.md).
 
-Those actions are carried out by your host and the services involved (npm, GitHub), under their own privacy policies. The data your host processes is governed by its provider's policy (for example Anthropic's or OpenAI's).
+If the agent finds a bug or accessibility gap in Ecosphere, the skills tell it to tell you and to suggest that you raise an issue. They do not tell it to open issues or pull requests for you.
+
+Those actions are carried out by your host and the services involved (npm, and the MCP server if you connected it), under their own privacy policies. The data your host processes is governed by its provider's policy (for example Anthropic's or OpenAI's).
 
 ## Children
 
