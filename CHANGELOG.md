@@ -2,6 +2,16 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## Unreleased
+
+- **The `ecosphere` skill is rewritten around the design principles.** It opens with nine principles and their numbered rules, and a sequence to work through before any code: purpose, content, parts, layout, states and keys. It applies to design work (ideas, UX flows, prototypes, reviews) as well as building, and `SKILL.md` is about a third smaller.
+- **The skill now applies to any UI or UX work, in any project.** Its description no longer limits it to projects that already depend on Ecosphere, so an agent opens it for a plain design request or a new project too. In a project built on another UI kit it keeps that kit and applies the principles and rules through its components and tokens; it does not add Ecosphere unless the user asks.
+- **Accessibility and responsiveness are mandates.** A screen that is not keyboard-operable, does not meet WCAG 2.2 AA contrast, or does not work from 320px up is unfinished, and no one has to ask for either.
+- **New rules:** a page is understood in five seconds; every element answers "what breaks without it?"; larger parts are built from smaller Ecosphere parts.
+- The framework is worked out only when code is written. For a new project the skill recommends Vue.
+- Setup, the component-for-each-need table and the recipes moved out of `SKILL.md` into `guides/` (`setup.md`, `which-component.md`, `recipes.md`). The skill looks details up through the Ecosphere MCP server when it is connected, and in the bundled files when it is not.
+- The skill no longer walks the agent through forking the library and opening a pull request for an Ecosphere bug or gap. It tells the user what it found and asks them to consider raising an issue. `ecosphere-migrate` does the same.
+
 ## 1.6.0
 
 References regenerated from [vue-ecosphere 1.5.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.5.0) (was 1.4.0) and [react-ecosphere 1.5.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.5.0) (was 1.4.0).
