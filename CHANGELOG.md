@@ -2,8 +2,9 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
-## Unreleased
+## 1.7.0
 
+- **The plugin declares the Ecosphere MCP server.** `plugins/ecosphere/.mcp.json` adds the hosted, read-only server at `https://mcp.ecosphere.dev/mcp`, and the plugin README lists its tools. The skill no longer tells the agent or the user to add the server themselves or to run it locally with `npx`; the "Build with AI agents" docs page, which carries those install steps, is no longer copied into the references.
 - **The `ecosphere` skill is rewritten around the design principles.** It opens with nine principles and their numbered rules, and a sequence to work through before any code: purpose, content, parts, layout, states and keys. It applies to design work (ideas, UX flows, prototypes, reviews) as well as building, and `SKILL.md` is about a third smaller.
 - **The skill now applies to any UI or UX work, in any project.** Its description no longer limits it to projects that already depend on Ecosphere, so an agent opens it for a plain design request or a new project too. In a project built on another UI kit it keeps that kit and applies the principles and rules through its components and tokens; it does not add Ecosphere unless the user asks.
 - **Accessibility and responsiveness are mandates.** A screen that is not keyboard-operable, does not meet WCAG 2.2 AA contrast, or does not work from 320px up is unfinished, and no one has to ask for either.

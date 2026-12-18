@@ -136,7 +136,6 @@ react-ecosphere 1.5.0 has every component below under the same name (`import { E
 
 ## Guides and foundations
 
-- Build with AI agents — The Ecosphere skill teaches coding agents the system: which component fits each need, the real props of the release you run, the tokens and the rules, in Vue or in React. → [components/ai-agents.md](components/ai-agents.md)
 - Getting started — Ecosphere is blue on cool slate: one accent family, quiet surfaces, and figures that never shift. → [components/getting-started.md](components/getting-started.md)
 - Migrating from 0.x — Version 1.0 is a clean break. → [components/migration.md](components/migration.md)
 - Using React — react-ecosphere is the same design system for React 18.2 and 19: the same 97 components, the same props and the same markup, styled by the same stylesheet. → [components/react.md](components/react.md)

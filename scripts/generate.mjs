@@ -511,6 +511,12 @@ function parsePage(group, file) {
 	return page;
 }
 
+/**
+ * Docs pages that are about setting up an agent, not about building with Ecosphere. They carry
+ * install steps (plugins, MCP servers) the skill must not repeat, so they stay on the docs site.
+ */
+const SKIP_PAGES = new Set(["guide/AiAgents.vue"]);
+
 function listPages(lib) {
 	const dir = path.join(lib, "src/docs/pages");
 	const pages = [];
@@ -519,7 +525,7 @@ function listPages(lib) {
 		const gdir = path.join(dir, group);
 		if (!fs.statSync(gdir).isDirectory()) continue;
 		for (const f of fs.readdirSync(gdir).sort()) {
-			if (f.endsWith(".vue")) pages.push(parsePage(group, path.join(gdir, f)));
+			if (f.endsWith(".vue") && !SKIP_PAGES.has(`${group}/${f}`)) pages.push(parsePage(group, path.join(gdir, f)));
 		}
 	}
 	return sortBy(pages, (p) => `${String(groupRank(p.group)).padStart(2, "0")}/${p.title.toLowerCase()}`);

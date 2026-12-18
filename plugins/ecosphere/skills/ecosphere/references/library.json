@@ -4,7 +4,7 @@
 	"tag": "v1.5.0",
 	"source": "https://github.com/bacon-delight/vue-ecosphere/tree/v1.5.0",
 	"components": 97,
-	"docsPages": 90,
+	"docsPages": 89,
 	"componentNames": [
 		"EcoAppShell",
 		"EcoAreaChart",

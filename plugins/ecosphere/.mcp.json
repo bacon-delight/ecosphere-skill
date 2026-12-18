@@ -1,0 +1,8 @@
+{
+	"mcpServers": {
+		"ecosphere": {
+			"type": "http",
+			"url": "https://mcp.ecosphere.dev/mcp"
+		}
+	}
+}

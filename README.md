@@ -8,7 +8,7 @@ With the plugin installed, an agent doing any UI or UX work (an idea, a UX flow,
 - builds with Ecosphere components, design tokens and RemixIcon where the project uses Ecosphere or has no UI yet, instead of hand-rolling them or adding another UI kit;
 - keeps a project that is built on another UI kit on that kit, and applies the same principles and rules through its components and tokens;
 - works out the framework only when it writes code, suggests Vue for a new project, and writes correct props, slots, models and React props from the real API of the release it targets;
-- looks details up through the [Ecosphere MCP server](https://github.com/bacon-delight/ecosphere-mcp) when your agent has it connected, and in the bundled references when it does not;
+- looks details up through the Ecosphere MCP server, which the plugin declares (hosted at `https://mcp.ecosphere.dev/mcp`, read-only), and in the bundled references when it is not connected;
 - tells you when it finds a bug or accessibility gap in Ecosphere, so you can raise an issue on [vue-ecosphere](https://github.com/bacon-delight/vue-ecosphere) or [react-ecosphere](https://github.com/bacon-delight/react-ecosphere).
 
 | Skill | What it does |
