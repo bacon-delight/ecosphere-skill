@@ -21,6 +21,7 @@ Card — the resting surface: `--el-rest` and nothing more, and it does not lift
 | `as` | `"h2" \| "h3" \| "h4"` | `"h2"` | Heading level of the title. |
 | `tag` | `string` | `"div"` | Element to render. |
 | `flush` | `boolean` | `false` | Drop the body padding (tables, timetables and charts that run to the edge). |
+| `fill` | `boolean` | `false` | Grow to the bottom of the window when the page is short, for a screen that only shows this card (a log, a list); longer content grows past it as usual. |
 | `bodyStyle` | `StyleValue` | `—` | Inline style on `card__body`, as the artifact uses for a chart under a stat head (`padding-top: 6px`). |
 
 **Slots**
@@ -43,6 +44,7 @@ Card — the resting surface: `--el-rest` and nothing more, and it does not lift
 | `as` | `"h2" \| "h3" \| "h4"` | `"h2"` | Heading level of the title. |
 | `tag` | `ElementType` | `"div"` | Element to render. |
 | `flush` | `boolean` | `false` | Drop the body padding (tables, timetables and charts that run to the edge). |
+| `fill` | `boolean` | `false` | Grow to the bottom of the window when the page is short, for a screen that only shows this card (a log, a list); longer content grows past it as usual. |
 | `bodyStyle` | `CSSProperties` | `—` | Inline style on `card__body`, as the artifact uses for a chart under a stat head (`paddingTop: 6`). |
 | `head` | `ReactNode` | — | More content under the eyebrow on the left of the head (a stat value). |
 | `actions` | `ReactNode` | — | Controls on the right of the head: a link, a range picker, icon buttons. |

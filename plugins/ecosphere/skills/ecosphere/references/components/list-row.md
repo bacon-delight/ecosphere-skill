@@ -9,6 +9,7 @@ Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/d
 ## EcoListRow
 
 ListRow — the workhorse list row: leading star toggle, avatar, a title/subtitle/preview block that truncates, a status badge, meta and an overflow button. Unread by default; `read` settles it back. Order inside the body is fixed: title, unread dot, subtitle, em-dash, preview — only the preview truncates.
+ The title is the row's button: it takes Tab, Enter and Space, is described by the unread state, subtitle, status and time, and its hit area is stretched over the whole row in CSS. The row itself has no role and no handler, so its star and overflow buttons stay real buttons to a screen reader.
 
 **Vue** · `import { EcoListRow } from "vue-ecosphere";`
 
@@ -74,7 +75,7 @@ ListRow — the workhorse list row: leading star toggle, avatar, a title/subtitl
 | `starred` | `boolean` | `false` | The star toggle (controlled; v-model:starred). |
 | `defaultStarred` | `boolean` | — | Initial value when uncontrolled. The leading star toggle (aria-pressed). |
 | `onStarredChange` | `(starred: boolean) => void` | — | The leading star toggle (aria-pressed). |
-| `onOpen` | `(event: MouseEvent<HTMLDivElement> \| KeyboardEvent<HTMLDivElement>) => void` | — | The row was clicked, or Enter / Space pressed while it has focus. |
+| `onOpen` | `(event: MouseEvent<HTMLButtonElement>) => void` | — | The row was opened: a click anywhere on it, or Enter / Space on its title button. The title button's hit area covers the row, so the event comes from that button. |
 | `onMore` | `(event: MouseEvent<HTMLButtonElement>) => void` | — | The overflow button was clicked. Open a Menu from it. |
 
 `className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

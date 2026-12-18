@@ -54,7 +54,7 @@ RowGroup — a titled band with its rows underneath: the unit you repeat when a 
 
 ## EcoRowItem
 
-RowItem — one row of a RowGroup: avatar, a name with its `score` pill, a qualifier line, then a status badge and the row's actions. The row itself opens (role=button).
+RowItem — one row of a RowGroup: avatar, a name with its `score` pill, a qualifier line, then a status badge and the row's actions. The name is the row's button: it takes Tab, Enter and Space, is described by the score, qualifier and status, and its hit area is stretched over the whole row in CSS. The row itself has no role and no handler, so its action buttons stay real buttons to a screen reader.
 
 **Vue** · `import { EcoRowItem } from "vue-ecosphere";`
 
@@ -106,8 +106,8 @@ RowItem — one row of a RowGroup: avatar, a name with its `score` pill, a quali
 | `actionLabel` | `string` | `"Open"` | Primary action label (default "Open"); empty string hides it. |
 | `selected` | `boolean` | — |  |
 | `actions` | `ReactNode` | — | Replaces the status badge, save button and primary (`#actions`). |
-| `onOpen` | `(event: MouseEvent<HTMLDivElement> \| KeyboardEvent<HTMLDivElement>) => void` | — | The row was clicked, or Enter / Space pressed while it has focus. |
-| `onSave` | `() => void` | — | Row opened (click, Enter), bookmark toggled, primary clicked. |
-| `onAction` | `() => void` | — | Row opened (click, Enter), bookmark toggled, primary clicked. |
+| `onOpen` | `(event: MouseEvent<HTMLButtonElement>) => void` | — | The row was opened: a click anywhere on it outside its actions, or Enter / Space on its name button. The name button's hit area covers the row, so the event comes from that button. |
+| `onSave` | `() => void` | — | Row opened (a click anywhere on it, or Enter / Space on its name, a button that covers the row), bookmark toggled, primary clicked. |
+| `onAction` | `() => void` | — | Row opened (a click anywhere on it, or Enter / Space on its name, a button that covers the row), bookmark toggled, primary clicked. |
 
 `className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

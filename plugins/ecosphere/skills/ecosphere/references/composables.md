@@ -184,7 +184,7 @@ export function useToast() {
 }
 ````
 
-## React hooks (react-ecosphere 1.5.1)
+## React hooks (react-ecosphere 1.6.0)
 
 The same helpers as React hooks, with the same options. Import them with `import { … } from "react-ecosphere";`. `useToast` needs `<EcoToaster />` and `useConfirm` needs `<EcoConfirmHost />` mounted once near the root.
 
@@ -202,6 +202,14 @@ Stable, SSR-safe id for label/for, aria-controls and SVG gradient ids. React's o
 
 ```ts
 function useEcoId(prefix?: string | undefined): string
+```
+
+### useFillHeight
+
+Stretch `target` down to the bottom of the window, so a page that only shows a table (or a card) has no empty band under it. Whatever follows it on the page (the page's own bottom spacing, a footer) keeps its room. Re-fits when the window resizes and when the content above it changes. The hook behind the `fill` prop of EcoDataTable (`"height"`), EcoTable and EcoCard (`"min"`). Returns `fit`, to re-fit by hand after a change it cannot see.
+
+```ts
+function useFillHeight(target: EcoFillTarget, mode: EcoFillMode): { fit: () => void }
 ```
 
 ### useToast

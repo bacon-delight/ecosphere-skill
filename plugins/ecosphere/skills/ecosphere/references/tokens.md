@@ -1,10 +1,10 @@
 # Tokens
 
-Every design token in vue-ecosphere 1.5.1, from the package's own `tokens.json` (importable as `vue-ecosphere/tokens.json`). Load `vue-ecosphere/styles.css` once and every token is a CSS custom property: `color: var(--text-primary)`, `gap: var(--gap-inline)`, `border-radius: var(--r-md)`.
+Every design token in vue-ecosphere 1.6.0, from the package's own `tokens.json` (importable as `vue-ecosphere/tokens.json`). Load `vue-ecosphere/styles.css` once and every token is a CSS custom property: `color: var(--text-primary)`, `gap: var(--gap-inline)`, `border-radius: var(--r-md)`.
 
 Never write a raw hex, px size, shadow or font-family where a token exists. To theme, override the custom properties after the stylesheet (`:root { --accent: …; }`), in one place.
 
-## Colour (67)
+## Colour (69)
 
 | Token | Value | Usage |
 | --- | --- | --- |
@@ -17,10 +17,10 @@ Never write a raw hex, px size, shadow or font-family where a token exists. To t
 | `--border-focus` | `#2c6fc8` | Colour of the 2px `:focus-visible` outline (4.7:1 on `surface`); its only use. |
 | `--text-primary` | `#12202f` | Default ink on `surface` and `app-canvas` (17.9:1): body copy, `.listrow__t`, `.tab.is-active`, tooltips. |
 | `--text-secondary` | `#5a6069` | Second-rank text on `surface` and `surface-sunken` (6.7:1): `.subhead`, `.menu__opt`, `.btn--tertiary`, `.notice__b`. |
-| `--text-muted` | `#727578` | Meta text and resting icons on `surface` and `surface-sunken`: `.eyebrow`, `.iconbtn`, `.tab`, `.listrow__meta`, placeholders. 3.7:1 / 3.4:1 — under 4.5:1; kept exactly as the source set it. |
+| `--text-muted` | `#676a6d` | Meta text and resting icons: `.eyebrow`, `.iconbtn`, `.tab`, `.listrow__meta`, placeholders. 5.3:1 on `surface`, 5.1:1 on `app-canvas`, 5.0:1 on `surface-sunken` and at least 4.7:1 on the tints, so it passes WCAG AA (4.5:1) on every ground it sits on. |
 | `--text-disabled` | `#a2a5a8` | Disabled ink on `surface` and `surface-sunken` (`.btn:disabled`, `.pg:disabled`) and inactive tab dots. 2.1:1 — disabled text, which WCAG exempts. |
-| `--accent` | `#1d57a6` | The primary purple: fills `.btn--primary` (white ink, 11.5:1) and is accent ink on `surface` (11.5:1). |
-| `--accent-hover` | `#16468a` | Hover fill of `.btn--primary`, `.split-btn__c`, `.chatbox__send`; hover ink of `.link` on `surface`. |
+| `--accent` | `#1d57a6` | The primary blue as a fill and a line: `.btn--primary` (white ink, 7.2:1), selected days, send buttons, borders of selected states. For accent-coloured text use `text-accent`, which is lighter in the dark theme. |
+| `--accent-hover` | `#16468a` | Hover fill of `.btn--primary`, `.split-btn__c`, `.chatbox__send`. Darker than `accent` in both themes, so white ink keeps 4.5:1 or more on hover. Hover ink of a link is `text-accent-hover`. |
 | `--accent-press` | `#193967` | Pressed (`:active`) background of `.btn--primary`; its only use. |
 | `--accent-quiet` | `#2c6fc8` | Focus border on `.input` and `.finder`, and quiet accent glyph ink on `surface` (5.8:1). |
 | `--accent-tint` | `#edf2f9` | Pale accent fill for quiet, non-selected states: `.avatar`, `.badge--accent`, `.tag`, `.cite`, `::selection`, own-message bubbles and the hover fill on an empty `.tpick` or `.slot`. Selection uses `brand-violet-tint`. |
@@ -30,7 +30,7 @@ Never write a raw hex, px size, shadow or font-family where a token exists. To t
 | `--success-tint` | `#e9f1ec` | Fill behind `.badge--success`. |
 | `--warning` | `#a8451b` | Status ink for something that needs attention, on `warning-tint` (5.3:1) and on `surface` (6.0:1): `.badge--warning`, `.notice__i`, the `.notice` bar, `.toast--warning`. Rust, not amber — the palette carries no yellow. |
 | `--warning-tint` | `#edf1f7` | Cool fill behind `.badge--warning` and the `.notice` limit block. Red stays reserved for real faults. |
-| `--danger` | `#9b2c4e` | Destructive red: fills `.btn--danger` and is ink on `danger-tint` (6.4:1) for `.badge--danger`, `.req`, `.menu__opt--danger`. |
+| `--danger` | `#9b2c4e` | Destructive red as a fill and a line: `.btn--danger` and `.badge--notification` (white ink, 7.1:1 light, 4.6:1 dark), invalid borders, status bars. For danger-coloured text use `text-danger`, which is lighter in the dark theme. |
 | `--danger-tint` | `#fbebf0` | Fill behind `.badge--danger` and `.menu__opt--danger:hover`. |
 | `--info` | `#1d57a6` | Informational status — the accent value, because there is no blue in this palette. Used by `.toast--info`. |
 | `--info-tint` | `#e8f0fc` | Informational tint beside the other status tints. No rule uses it yet. |
@@ -54,20 +54,22 @@ Never write a raw hex, px size, shadow or font-family where a token exists. To t
 | `--sc-2` | `#193967` | Score step 2 ink on `sc-2-t` inside `.sc2` (5.5:1); also fills the `.dot2` legend swatch. |
 | `--sc-2-t` | `#e3e9f2` | Tint fill behind the `.sc2` score tag. |
 | `--sc-2-b` | `#b9c6d9` | Border of the `.sc2` score tag. |
-| `--sc-3` | `#2765b8` | Score step 3 ink on `sc-3-t` inside `.sc3`; also fills the `.dot3` legend swatch. 3.3:1 at 11.5px — under 4.5:1, kept as the source set it. |
+| `--sc-3` | `#2765b8` | Score step 3 ink on `sc-3-t` inside `.sc3`; also fills the `.dot3` legend swatch. 5.2:1 on its tint. |
 | `--sc-3-t` | `#edf4fd` | Tint fill behind the `.sc3` score tag. |
 | `--sc-3-b` | `#c9ddf8` | Border of the `.sc3` score tag. |
-| `--sc-4` | `#4b6584` | Score step 4 ink on `sc-4-t` inside `.sc4`; also fills the `.dot4` legend swatch. 3.1:1 at 11.5px — under 4.5:1, kept as the source set it. |
+| `--sc-4` | `#4b6584` | Score step 4 ink on `sc-4-t` inside `.sc4`; also fills the `.dot4` legend swatch. 5.2:1 on its tint. |
 | `--sc-4-t` | `#eaeff5` | Tint fill behind the `.sc4` score tag. |
 | `--sc-4-b` | `#c5d0dd` | Border of the `.sc4` score tag. |
 | `--sc-5` | `#5a6069` | Score step 5 ink on `sc-5-t` (5.1:1); also fills the `.dot5` legend swatch. Orange, the step between green and red. |
 | `--sc-5-t` | `#eef0f2` | Tint fill behind the `.sc5` score tag. |
 | `--sc-5-b` | `#d3d6da` | Border of the `.sc5` score tag. |
-| `--sc-6` | `#3d4a5c` | Score step 6 (worst) ink on `sc-6-t` inside `.sc6`; also fills the `.dot6` legend swatch. 3.8:1 at 11.5px — under 4.5:1, kept as the source set it. |
+| `--sc-6` | `#3d4a5c` | Score step 6 (worst) ink on `sc-6-t` inside `.sc6`; also fills the `.dot6` legend swatch. 7.7:1 on its tint. |
 | `--sc-6-t` | `#ebedf0` | Tint fill behind the `.sc6` score tag. |
 | `--sc-6-b` | `#c3c8d0` | Border of the `.sc6` score tag. |
 | `--text-on-accent` | `#ffffff` | White ink for text on an accent fill (11.5:1 on `accent`). `.btn--primary` still hardcodes `#fff`; use this token in new work. |
-| `--text-accent` | `#1d57a6` | Accent-coloured text on `surface` (11.5:1), same value as `accent`. No rule uses it yet; prefer it for accent ink. |
+| `--text-accent` | `#1d57a6` | Accent-coloured text and icons on `surface`, `surface-sunken` and the tints: `.link`, `.badge--accent`, `.avatar`, `.tag`, selected labels. Same value as `accent` in the light theme (6.9:1 on `surface`); lighter in the dark one (8.1:1), where `accent` is a fill. |
+| `--text-accent-hover` | `#16468a` | Hover ink of accent-coloured text: `.link:hover`, `a.barlist__n:hover`. Darker than `text-accent` in the light theme and lighter in the dark one, so hover gains contrast in both. |
+| `--text-danger` | `#9b2c4e` | Danger-coloured text and icons on `surface`, `surface-sunken` and `danger-tint`: `.field__err`, `.badge--danger`, `.menu__opt--danger`, `.req`. Same value as `danger` in the light theme (7.1:1 on `surface`); lighter in the dark one (6.3:1), where `danger` is a fill. |
 | `--veil` | `rgba(246,247,249,.88)` | `app-canvas` at 88% — the frosted ground of the sticky `.mast`, which blurs the page scrolling under it. A literal rgba because a colour cannot be made translucent by reference; it tracks `app-canvas` by hand. |
 | `--scrim` | `rgba(14,37,71,.5)` | The dim behind a modal: `.dlgscrim` and `.dscrim`. Darker and more saturated than `surface-inverse` so the dialog reads as lit from in front. |
 | `--ink-plate` | `rgba(18,32,47,.78)` | `text-primary` at 78% — the caption plate laid over imagery, as in `.scan__cap`. White ink on it clears 4.5:1 against any image beneath. |

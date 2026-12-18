@@ -30,7 +30,7 @@ NumberField — a figure you can edit (`input--num`, tabular figures), with opti
 | `min` | `number` | — |  |
 | `max` | `number` | — |  |
 | `step` | `number` | `1` | Stepper increment. A fractional step brings up the decimal keypad (inputmode=decimal). |
-| `stepper` | `boolean` | `false` | Show the up/down `stepper__b` buttons. |
+| `stepper` | `boolean` | `false` | Show the decrease and increase `stepper__b` buttons, side by side. |
 | `unit` | `string` | — | Unit inside the box (`input__unit`), e.g. "sec". |
 | `increaseLabel` | `string` | `"Increase"` |  |
 | `decreaseLabel` | `string` | `"Decrease"` |  |
@@ -56,7 +56,7 @@ NumberField — a figure you can edit (`input--num`, tabular figures), with opti
 | `min` | `number` | — | Bounds. A stepper disables at the end of its range, and a typed figure outside them is pulled back to the nearest bound when the field is left. |
 | `max` | `number` | — | Bounds. A stepper disables at the end of its range, and a typed figure outside them is pulled back to the nearest bound when the field is left. |
 | `step` | `number` | `1` | Stepper increment. A fractional step brings up the decimal keypad (inputmode=decimal). |
-| `stepper` | `boolean` | `false` | Show the up/down `stepper__b` buttons. |
+| `stepper` | `boolean` | `false` | Show the decrease and increase `stepper__b` buttons, side by side. |
 | `unit` | `string` | — | Unit inside the box (`input__unit`), e.g. "sec". |
 | `increaseLabel` | `string` | `"Increase"` | Stepper button names. |
 | `decreaseLabel` | `string` | `"Decrease"` | Stepper button names. |

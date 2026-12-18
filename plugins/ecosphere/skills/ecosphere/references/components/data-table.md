@@ -35,6 +35,7 @@ DataTable — the table with its working parts in one frame: a title and count w
 | `manualSort` | `boolean` | — |  |
 | `loading` | `boolean` | `false` | Header stays, skeleton rows in the body, aria-busy. |
 | `maxHeight` | `string` | — | Scroll area height, e.g. "330px" (the stylesheet default is 420px). |
+| `fill` | `boolean` | `false` | Fill the page down to the bottom of the window, for a screen that only shows this table: the rows scroll inside the frame and the footer stays in view. Never shorter than 320px. |
 | `rowLabel` | `((row: EcoTableRow) => string)` | — |  |
 | `error` | `string` | — | Message for a failed load; shows a notice with Retry instead of the table. |
 | `errorTitle` | `string` | `"Rows did not load."` |  |
@@ -91,6 +92,7 @@ DataTable — the table with its working parts in one frame: a title and count w
 | `manualSort` | `boolean` | — | Sorting, internal unless manualSort (server-side). |
 | `loading` | `boolean` | `false` | Header stays, skeleton rows in the body, aria-busy. |
 | `maxHeight` | `string` | — | Scroll area height, e.g. "330px" (the stylesheet default is 420px). |
+| `fill` | `boolean` | `false` | Fill the page down to the bottom of the window, for a screen that only shows this table: the rows scroll inside the frame and the footer stays in view. Never shorter than 320px. |
 | `rowLabel` | `(row: EcoTableRow) => string` | — |  |
 | `error` | `string` | `— / "Rows did not load."` | Message for a failed load; shows a notice with Retry instead of the table. |
 | `errorTitle` | `string` | `"Rows did not load."` | A notice with Retry (@retry) instead of the table. #error-actions overrides the buttons. |

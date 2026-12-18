@@ -36,6 +36,8 @@ Table — the base table: a header, hairline-separated rows, figure columns and 
 | `wrapClass` | `string` | `"tablewrap"` | Class of the scroll wrapper (default `tablewrap`; `EcoDataTable` passes `dtable__scroll`). |
 | `rowLabel` | `((row: EcoTableRow) => string)` | — | Accessible name of a row's checkbox target; defaults to the first column's text. |
 | `selectAllLabel` | `string` | `"Select all rows on this page"` |  |
+| `scrollLabel` | `string` | `"Table"` | Accessible name of the scroll wrapper while it scrolls, when there is no `caption`. |
+| `fill` | `boolean` | `false` | Grow to the bottom of the window when the page is short, for a screen that only shows this table. |
 | `expandable` | `EcoRowExpandable` | — | Rows that open a detail row (`#expanded`) under them: `true` for every row, or a function picking them. Adds a toggle column after the selection column; bind `v-model:expanded`. |
 | `expandLabel` | `EcoRowToggleLabel` | `"Show details for"` | Name of a closed row's toggle: a prefix before `rowLabel(row)`, or a function of the row. |
 | `collapseLabel` | `EcoRowToggleLabel` | `"Hide details for"` | Name of an open row's toggle: a prefix before `rowLabel(row)`, or a function of the row. |
@@ -83,6 +85,8 @@ Table — the base table: a header, hairline-separated rows, figure columns and 
 | `wrapClass` | `string` | `"tablewrap"` | Class of the scroll wrapper (default `tablewrap`; `EcoDataTable` passes `dtable__scroll`). |
 | `rowLabel` | `(row: EcoTableRow) => string` | — | Accessible name of a row's checkbox target; defaults to the first column's text. |
 | `selectAllLabel` | `string` | `"Select all rows on this page"` |  |
+| `scrollLabel` | `string` | `"Table"` | Accessible name of the scroll wrapper while it scrolls, when there is no `caption`. |
+| `fill` | `boolean` | `false` | Grow to the bottom of the window when the page is short, for a screen that only shows this table. |
 | `expandable` | `EcoRowExpandable` | — | Rows that open a detail row (`renderExpanded`) under them: `true` for every row, or a function picking them. Adds a toggle column after the selection column. |
 | `expandLabel` | `EcoRowToggleLabel` | `"Show details for"` | Name of a closed row's toggle: a prefix before `rowLabel(row)`, or a function of the row. |
 | `collapseLabel` | `EcoRowToggleLabel` | `"Hide details for"` | Name of an open row's toggle: a prefix before `rowLabel(row)`, or a function of the row. |
