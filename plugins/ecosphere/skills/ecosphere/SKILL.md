@@ -143,7 +143,7 @@ Component names, props, slots, events, tokens and icon names come from the sourc
 Each component's page on https://ecosphere.dev has live examples and the markup. The Ecosphere plugin connects the MCP server for you (it is declared in the plugin); without it, the bundled files have the same content. On another system, look its parts up the same way: its documentation, its types, its source.
 
 <!-- library:start -->
-References generated from **vue-ecosphere 1.5.1** (97 components, tag [v1.5.1](https://github.com/bacon-delight/vue-ecosphere/tree/v1.5.1)) and **react-ecosphere 1.5.0** (tag [v1.5.0](https://github.com/bacon-delight/react-ecosphere/tree/v1.5.0)). Check the app's installed version with `npm ls vue-ecosphere` or `npm ls react-ecosphere`. If it is older, a component or prop listed here may be missing: confirm in the package's `dist/index.d.ts` before using it.
+References generated from **vue-ecosphere 1.5.1** (97 components, tag [v1.5.1](https://github.com/bacon-delight/vue-ecosphere/tree/v1.5.1)) and **react-ecosphere 1.5.1** (tag [v1.5.1](https://github.com/bacon-delight/react-ecosphere/tree/v1.5.1)). Check the app's installed version with `npm ls vue-ecosphere` or `npm ls react-ecosphere`. If it is older, a component or prop listed here may be missing: confirm in the package's `dist/index.d.ts` before using it.
 <!-- library:end -->
 
 ## Building

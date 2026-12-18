@@ -2,6 +2,20 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## 1.7.2
+
+References regenerated from [vue-ecosphere 1.5.1](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.5.1) and [react-ecosphere 1.5.1](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.5.1) (was 1.5.0).
+
+react-ecosphere changes:
+
+The stylesheet of [vue-ecosphere 1.5.1](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.5.1).
+
+#### Fixed
+
+- **An account menu fits the no-topbar shell.** With `topbarStyle="none"`, `user` sits in the
+  sidebar foot, which used to clip anything wider than its box, so a menu there was cut off. It no
+  longer clips, and a menu in the sidebar foot opens upward instead of off the bottom of the screen.
+
 ## 1.7.1
 
 References regenerated from [vue-ecosphere 1.5.1](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.5.1) (was 1.5.0) and [react-ecosphere 1.5.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.5.0).
