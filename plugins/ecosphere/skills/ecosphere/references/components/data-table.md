@@ -83,11 +83,11 @@ DataTable — the table with its working parts in one frame: a title and count w
 | `rowKey` | `string \| ((row: EcoTableRow) => EcoRowKey)` | `"id"` | Passed to EcoTable; #cell-<key> and #head-<key> slots are forwarded. |
 | `caption` | `string` | — | Visually hidden caption (defaults to `title`). |
 | `compact` | `boolean` | `false` | Freeze the name (and selection) column and the action column; compact rows. |
-| `sticky` | `boolean` | `true` | The frame’s defaults: sticky header, one line per row, first column as row header. |
-| `nowrap` | `boolean` | `true` | The frame’s defaults: sticky header, one line per row, first column as row header. |
+| `sticky` | `boolean` | `true` | The frame’s defaults: sticky header, one line per row, first column as row header. A cell’s secondary line (table__s) still wraps inside its column. |
+| `nowrap` | `boolean` | `true` | The frame’s defaults: sticky header, one line per row, first column as row header. A cell’s secondary line (table__s) still wraps inside its column. |
 | `pinFirst` | `boolean` | `false` | Freeze the name (and selection) column and the action column; compact rows. |
 | `pinLast` | `boolean` | `false` | Freeze the name (and selection) column and the action column; compact rows. |
-| `rowHeader` | `boolean` | `true` | The frame’s defaults: sticky header, one line per row, first column as row header. |
+| `rowHeader` | `boolean` | `true` | The frame’s defaults: sticky header, one line per row, first column as row header. A cell’s secondary line (table__s) still wraps inside its column. |
 | `selectable` | `boolean` | — |  |
 | `manualSort` | `boolean` | — | Sorting, internal unless manualSort (server-side). |
 | `loading` | `boolean` | `false` | Header stays, skeleton rows in the body, aria-busy. |
