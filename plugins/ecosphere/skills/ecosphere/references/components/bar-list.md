@@ -8,7 +8,7 @@ Live examples (Vue and React) and the plain-HTML markup: https://ecosphere.dev/d
 
 ## EcoBarList
 
-BarList — a ranked list of named values: a two-line label, the value, its share of the total and Meter's bar scaled to the largest item. A real `ol`, because the order is the ranking. `limit` shows the top N with a "Show all" disclosure; `scaleMax` scales two related groups (increases and decreases) to one largest absolute change. Bars are `aria-hidden`: the value and the share are always in the row as text.
+BarList — a ranked list of named values: a two-line label, the value, its share of the total and Meter's bar scaled to the largest item. A real `ol`, because the order is the ranking. `limit` shows the top N with a "Show all" disclosure; `scaleMax` scales two related groups (increases and decreases) to one largest absolute change. Bars are `aria-hidden`: the value and the share are always in the row as text. An item's `href` makes its name a link; its `to` routes through vue-router's RouterLink when the app has it installed.
 
 **Vue** · `import { EcoBarList } from "vue-ecosphere";`
 
@@ -51,5 +51,6 @@ BarList — a ranked list of named values: a two-line label, the value, its shar
 | `expanded` | `boolean` | `false` | Whether every row is shown (controlled; v-model:expanded). |
 | `defaultExpanded` | `boolean` | — | Initial value when uncontrolled. Whether every row is shown (`v-model:expanded`). |
 | `onExpandedChange` | `(expanded: boolean) => void` | — | Whether every row is shown. |
+| `as` | `ElementType` | — | The link component for items with a `to` (react-router's `Link`); such an item's name renders it with its `to`. Without `as`, a string `to` becomes the anchor's `href`. |
 
 `className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.
