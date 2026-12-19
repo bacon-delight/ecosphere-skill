@@ -1,6 +1,6 @@
 # Tokens
 
-Every design token in vue-ecosphere 1.6.0, from the package's own `tokens.json` (importable as `vue-ecosphere/tokens.json`). Load `vue-ecosphere/styles.css` once and every token is a CSS custom property: `color: var(--text-primary)`, `gap: var(--gap-inline)`, `border-radius: var(--r-md)`.
+Every design token in vue-ecosphere 1.7.0, from the package's own `tokens.json` (importable as `vue-ecosphere/tokens.json`). Load `vue-ecosphere/styles.css` once and every token is a CSS custom property: `color: var(--text-primary)`, `gap: var(--gap-inline)`, `border-radius: var(--r-md)`.
 
 Never write a raw hex, px size, shadow or font-family where a token exists. To theme, override the custom properties after the stylesheet (`:root { --accent: …; }`), in one place.
 
@@ -34,12 +34,12 @@ Never write a raw hex, px size, shadow or font-family where a token exists. To t
 | `--danger-tint` | `#fbebf0` | Fill behind `.badge--danger` and `.menu__opt--danger:hover`. |
 | `--info` | `#1d57a6` | Informational status — the accent value, because there is no blue in this palette. Used by `.toast--info`. |
 | `--info-tint` | `#e8f0fc` | Informational tint beside the other status tints. No rule uses it yet. |
-| `--p0` | `#e8f0fc` | Lightest of the six-step chart ramp; bound inline on `.segbar` segments and `.legend__dot`s (see Stat), not by any rule. |
+| `--p0` | `#e8f0fc` | Lightest of the six-step chart ramp; bound inline on `.segbar` segments and `.legend__dot`s (see Stat), and the empty step (zero) of a heatmap cell, `.heatmap__cell`. |
 | `--p1` | `#bad4fd` | Chart ramp step 2 of 6; bind it inline on `.segbar` segments and `.legend__dot`s, as the Stat card does. |
-| `--p2` | `#82b4fb` | Chart ramp step 3 of 6; bind it inline on `.segbar` segments and `.legend__dot`s, as the Stat card does. |
-| `--p3` | `#5c97ea` | Chart ramp step 4 of 6; bind it inline on `.segbar` segments and `.legend__dot`s, as the Stat card does. |
-| `--p4` | `#2c6fc8` | Chart ramp step 5 of 6; bind it inline on `.segbar` segments and `.legend__dot`s, as the Stat card does. |
-| `--p5` | `#1d57a6` | Darkest chart-ramp step (11.5:1 on `surface`): strokes `.plot .line`, fills `.plot .dot`, and leads the `.segbar`. |
+| `--p2` | `#82b4fb` | Chart ramp step 3 of 6; bind it inline on `.segbar` segments and `.legend__dot`s, as the Stat card does. Heatmap step 1, `.heatmap__cell--1`. |
+| `--p3` | `#5c97ea` | Chart ramp step 4 of 6; bind it inline on `.segbar` segments and `.legend__dot`s, as the Stat card does. Heatmap step 2, `.heatmap__cell--2`. |
+| `--p4` | `#2c6fc8` | Chart ramp step 5 of 6; bind it inline on `.segbar` segments and `.legend__dot`s, as the Stat card does. Heatmap step 3, `.heatmap__cell--3`. |
+| `--p5` | `#1d57a6` | Darkest chart-ramp step (11.5:1 on `surface`): strokes `.plot .line`, fills `.plot .dot`, leads the `.segbar`, and is the top heatmap step, `.heatmap__cell--4`. |
 | `--cat-1` | `#1d57a6` | Series slot 1 — violet. Assign the slots in order and never cycle them: colour follows the entity, not its rank. The six are the score-scale hues resequenced so neighbouring slots stay apart under deuteranopia and protanopia (worst adjacent pair ΔE 8.2, OKLab ×100, validated); they mean series identity here, not score. |
 | `--cat-2` | `#4a86dc` | Series slot 2 — teal. |
 | `--cat-3` | `#193967` | Series slot 3 — rose. |

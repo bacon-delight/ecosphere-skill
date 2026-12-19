@@ -2,6 +2,59 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## 1.9.0
+
+References regenerated from [vue-ecosphere 1.7.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.7.0) (was 1.6.0) and [react-ecosphere 1.7.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.7.0) (was 1.6.0).
+
+vue-ecosphere changes:
+
+#### Added
+
+- **`EcoHeatmap`**: one amount across two categories, such as requests by weekday and hour. Props
+  `rows` and `columns` (the header labels), `values` (`rows.length` × `columns.length` numbers),
+  `ariaLabel` (the grid's accessible name, default `"Heatmap"`, as on the other charts) and `format`
+  (the figure in the tooltip and in each cell's name). It is a CSS grid of cells with the row and
+  column headers shown, shaded on the chart ramp in five steps: zero takes the empty step (`--p0`),
+  and the distinct values above zero (each counted once, however many cells hold it) are split by
+  quartile into steps 1–4 (`--p2`…`--p5`), so neither a few busy cells nor a run of equal low counts
+  washes out the rest. The largest value always takes step 4.
+  The grid is `role="grid"` and one tab stop: the arrow keys move between cells, Home and End to the
+  ends of a row, Ctrl+Home and Ctrl+End to the first and last cell. Each cell is a `gridcell`
+  named "<row> <column>: <value>", and the cell under the pointer or focus opens a chart tooltip.
+  A row of values shorter or longer than `columns` (or a missing row) warns in the console
+  (`[vue-ecosphere] EcoHeatmap: …`) and never throws: its missing cells render blank, outlined
+  rather than shaded, so missing data never reads as zero. Below 18px a cell the grid scrolls
+  sideways inside its own box, not the page.
+- Stylesheet: the `heatmap` classes (`heatmap__scroll`, `heatmap__grid`, `heatmap__row`,
+  `heatmap__corner`, `heatmap__col`, `heatmap__head`, and `heatmap__cell` with `--0`…`--4` and
+  `--blank`). The chart ramp tokens' notes in
+  `tokens.json` name the heatmap steps they colour.
+
+react-ecosphere changes:
+
+The components and stylesheet of [vue-ecosphere 1.7.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.7.0):
+a heatmap.
+
+#### Added
+
+- **`EcoHeatmap`**: one amount across two categories, such as requests by weekday and hour. Props
+  `rows` and `columns` (the header labels), `values` (`rows.length` × `columns.length` numbers),
+  `ariaLabel` (the grid's accessible name, default `"Heatmap"`, as on the other charts) and `format`
+  (the figure in the tooltip and in each cell's name). A CSS grid of cells with the row and column
+  headers shown, shaded on the chart ramp in five steps: zero takes the empty step (`--p0`), and the
+  distinct values above zero (each counted once, however many cells hold it) are split by quartile
+  into steps 1–4 (`--p2`…`--p5`); the largest value always takes step 4. The grid is `role="grid"`
+  and one tab stop (arrow keys, Home and End, Ctrl+Home and Ctrl+End); each cell is a `gridcell`
+  named "<row> <column>: <value>", and the cell under the pointer or focus opens a chart tooltip. A
+  row of values that does not match `columns` (or a missing row) warns in the console
+  (`[react-ecosphere] EcoHeatmap: …`) and never throws: its missing cells render blank, never as
+  zero. `className`, `style` and other attributes land on the root (`heatmap`).
+- From the stylesheet: the `heatmap` classes, and a grid that scrolls sideways inside its own box
+  once its cells reach 18px, never the page.
+- Tests: the heatmap behaviour tests ported from vue-ecosphere's charts spec, and parity cases for
+  a full week by hour, every step, tied low counts, an all-zero grid, ragged and missing rows, no
+  rows and a mounted grid.
+
 ## 1.8.0
 
 References regenerated from [vue-ecosphere 1.6.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.6.0) (was 1.5.1) and [react-ecosphere 1.6.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.6.0) (was 1.5.1).

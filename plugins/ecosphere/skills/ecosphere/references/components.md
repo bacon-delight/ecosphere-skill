@@ -1,8 +1,8 @@
 # Component index
 
-Every public export of vue-ecosphere 1.6.0, by group. Each line links to the reference file with its full API (props, events, slots, v-model) and the link to its docs page, which has live examples and the plain-HTML markup. Register all components with `app.use(Ecosphere)` or import each by name.
+Every public export of vue-ecosphere 1.7.0, by group. Each line links to the reference file with its full API (props, events, slots, v-model) and the link to its docs page, which has live examples and the plain-HTML markup. Register all components with `app.use(Ecosphere)` or import each by name.
 
-react-ecosphere 1.6.0 has every component below under the same name (`import { EcoButton } from "react-ecosphere";`). Each reference file adds its React props after the Vue API, and React samples next to the Vue ones.
+react-ecosphere 1.7.0 has every component below under the same name (`import { EcoButton } from "react-ecosphere";`). Each reference file adds its React props after the Vue API, and React samples next to the Vue ones.
 
 ## Actions
 
@@ -85,6 +85,7 @@ react-ecosphere 1.6.0 has every component below under the same name (`import { E
 - `EcoChartTooltip` — The `ctip` card that opens beside the column or point under the pointer or keyboard focus: the period as a title, a total, one keyed row per series (top segment first) and a note. → [components/chart-tooltip.md](components/chart-tooltip.md)
 - `EcoDivergingBarChart` — Two opposed amounts per period, growing up and down from one strong zero line: over above it in `s1`, under below it in `s6`. → [components/diverging-bar-chart.md](components/diverging-bar-chart.md)
 - `EcoDonutChart` — A pie with its middle given back: the same part-to-whole reading plus the total the slices add up to (or the one ratio the ring is about) in `donut__n`, with its label in `donut__l`. → [components/donut-chart.md](components/donut-chart.md)
+- `EcoHeatmap` — One amount across two categories, such as requests by weekday and hour: a CSS grid of cells with the row and column headers, each cell shaded on the chart ramp in five steps. → [components/heatmap.md](components/heatmap.md)
 - `EcoLineChart` — Change over time: a 2px line per series in its slot, a dot on the last point and the value beside it. → [components/line-chart.md](components/line-chart.md)
 - `EcoPieChart` — Part-to-whole at a glance: up to six slices, each a categorical slot, separated by a 2px gap in the surface. → [components/pie-chart.md](components/pie-chart.md)
 - `EcoRadarChart` — A profile across five to seven measures on one shared scale: a web of four rings and a spoke per axis, each series a 2px outline over a 14% wash in its slot. → [components/radar-chart.md](components/radar-chart.md)
@@ -138,7 +139,7 @@ react-ecosphere 1.6.0 has every component below under the same name (`import { E
 
 - Getting started — Ecosphere is blue on cool slate: one accent family, quiet surfaces, and figures that never shift. → [components/getting-started.md](components/getting-started.md)
 - Migrating from 0.x — Version 1.0 is a clean break. → [components/migration.md](components/migration.md)
-- Using React — react-ecosphere is the same design system for React 18.2 and 19: the same 97 components, the same props and the same markup, styled by the same stylesheet. → [components/react.md](components/react.md)
+- Using React — react-ecosphere is the same design system for React 18.2 and 19: the same 98 components, the same props and the same markup, styled by the same stylesheet. → [components/react.md](components/react.md)
 - Colors — Blue on cool slate. → [components/colors.md](components/colors.md)
 - Spacing — Space, shape, elevation and motion tokens. → [components/spacing.md](components/spacing.md)
 - Typography — Two faces and a third slot for figures. → [components/typography.md](components/typography.md)
