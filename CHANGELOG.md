@@ -2,6 +2,21 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## 1.11.1
+
+References regenerated from [vue-ecosphere 1.9.1](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.9.1) (was 1.9.0) and [react-ecosphere 1.9.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.9.0).
+
+vue-ecosphere changes:
+
+#### Fixed
+
+- **A table cell's name wraps.** 1.9.0 let only the secondary line (`table__s`) wrap in a
+  `table--nowrap` table, so one long name (`table__t`), such as "Bright Futures Montessori &
+  Kindergarten Trust" in a nine-column table, forced its column wide and pushed the table into
+  sideways scroll at 1440px. `table__t` is now `white-space:normal` too. An auto-layout table only
+  shrinks a column toward its longest word when the row would otherwise overflow, so a table that
+  fits is unchanged. Figures (`col-num`), headers and other cells stay on one line.
+
 ## 1.11.0
 
 References regenerated from [vue-ecosphere 1.9.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.9.0) (was 1.8.0) and [react-ecosphere 1.9.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.9.0) (was 1.8.0).
