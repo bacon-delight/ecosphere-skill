@@ -2,6 +2,52 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## 1.13.0
+
+References regenerated from [vue-ecosphere 1.11.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.11.0) (was 1.10.1) and [react-ecosphere 1.11.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.11.0) (was 1.10.1).
+
+vue-ecosphere changes:
+
+#### Added
+
+- **`EcoAccountMenu`**, the signed-in user's control for the `EcoAppShell` `#user` slot. One compact
+  row, 44px tall, as the sidebar foot's trigger: `EcoAvatar` (small), the name over a muted detail
+  (both one line, ellipsis) and a trailing `ri-expand-up-down-line`. It opens an `EcoMenu` of `items`
+  (upward in the sidebar foot, downward elsewhere), headed by the name and detail or the `#head`
+  slot, and emits `select(value)`. Props: `name`, `detail`, `src`, `initials` (the first letters of
+  the first two words of `name` by default), `items`, `label` (`Account, <name>` by default). In the
+  rail only the avatar shows. Hover and radius match `EcoNavItem`; tokens only.
+
+#### Fixed
+
+- **The app shell's sidebar scrolls.** When the navigation was taller than the window the bottom was
+  cut off and neither the account nor the rail button could be reached. Now only the nav scrolls
+  (`overflow-y:auto`, `overscroll-behavior:contain`); the brand and the foot stay pinned
+  (`flex-shrink:0`), and the spacer still pushes the foot down when there is room. The nav has 3px
+  of padding (undone by a margin) so focus rings are not clipped. In the rail the nav's scroll box
+  reaches past the rail, without a scrollbar or pointer events of its own, so the hover labels are
+  not clipped either. The drawer below 1024px uses the same sidebar.
+
+react-ecosphere changes:
+
+The components and stylesheet of [vue-ecosphere 1.11.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.11.0):
+an account menu for the app shell, and a sidebar whose nav scrolls.
+
+#### Added
+
+- **`EcoAccountMenu`**, the signed-in user's control for `EcoAppShell`'s `user` prop: one compact
+  row (small avatar, name over a muted detail, a trailing chevron) that opens an `EcoMenu` of
+  `items`, headed by the name and detail or the `head` prop. Props: `name`, `detail`, `src`,
+  `initials` (the first letters of the first two words of `name` by default), `items`, `label`
+  (`Account, <name>` by default), `onSelect(value)`. Same markup and classes as vue-ecosphere; in the
+  rail only the avatar shows.
+- Tests: the component and parity cases for it.
+
+#### Fixed
+
+- From the stylesheet: only the app shell's sidebar nav scrolls, so the brand and the foot (the
+  account and the rail button) stay reachable when the navigation is taller than the window.
+
 ## 1.12.2
 
 References regenerated from [vue-ecosphere 1.10.1](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.10.1) and [react-ecosphere 1.10.1](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.10.1) (was 1.10.0).

@@ -32,10 +32,10 @@ Menu — a popup list anchored to the control that opened it: actions, a checkli
 
 | Event | Payload | Description |
 | --- | --- | --- |
+| `select` | `item: EcoMenuItem` |  |
 | `update:open` | `value: boolean` |  |
 | `update:selected` | `value: string \| number \| undefined` |  |
 | `update:checked` | `value: (string \| number)[]` |  |
-| `select` | `item: EcoMenuItem` |  |
 
 **Slots**
 

@@ -1,8 +1,8 @@
 # Component index
 
-Every public export of vue-ecosphere 1.10.1, by group. Each line links to the reference file with its full API (props, events, slots, v-model) and the link to its docs page, which has live examples and the plain-HTML markup. Register all components with `app.use(Ecosphere)` or import each by name.
+Every public export of vue-ecosphere 1.11.0, by group. Each line links to the reference file with its full API (props, events, slots, v-model) and the link to its docs page, which has live examples and the plain-HTML markup. Register all components with `app.use(Ecosphere)` or import each by name.
 
-react-ecosphere 1.10.1 has every component below under the same name (`import { EcoButton } from "react-ecosphere";`). Each reference file adds its React props after the Vue API, and React samples next to the Vue ones.
+react-ecosphere 1.11.0 has every component below under the same name (`import { EcoButton } from "react-ecosphere";`). Each reference file adds its React props after the Vue API, and React samples next to the Vue ones.
 
 ## Actions
 
@@ -27,6 +27,7 @@ react-ecosphere 1.10.1 has every component below under the same name (`import { 
 
 ## Layout
 
+- `EcoAccountMenu` — The signed-in user's control for the `EcoAppShell` `#user` slot: one compact row (avatar, name over a muted detail, a chevron) that opens a menu of account actions. → [components/account-menu.md](components/account-menu.md)
 - `EcoAppShell` — The frame every screen sits in: a fixed sidebar, a topbar, and the work area between them. → [components/app-shell.md](components/app-shell.md)
 - `EcoCard` — The resting surface: `--el-rest` and nothing more, and it does not lift on hover. → [components/card.md](components/card.md)
 - `EcoDivider` — A hairline between two runs of content that belong to the same surface. → [components/divider.md](components/divider.md)

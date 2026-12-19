@@ -31,8 +31,8 @@ Notifications — the popover under the bell: a heading with "Mark all as read",
 
 | Event | Payload | Description |
 | --- | --- | --- |
-| `update:open` | `value: boolean` |  |
 | `select` | `item: EcoNotification` |  |
+| `update:open` | `value: boolean` |  |
 | `update:tab` | `value: string` |  |
 | `mark-all` | — |  |
 | `view-all` | — |  |

@@ -33,12 +33,12 @@ TreeView — a hierarchy: the path of ancestors down to the current node, then t
 
 | Event | Payload | Description |
 | --- | --- | --- |
+| `select` | `node: EcoTreeNode` |  |
 | `update:expanded` | `value: string[]` |  |
 | `update:selected` | `value: string \| string[] \| null` |  |
 | `retry` | `node: EcoTreeNode` |  |
 | `toggle` | `node: EcoTreeNode, open: boolean` |  |
 | `more` | `node: EcoTreeNode` |  |
-| `select` | `node: EcoTreeNode` |  |
 
 **Slots**
 

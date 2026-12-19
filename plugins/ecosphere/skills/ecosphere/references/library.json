@@ -1,11 +1,12 @@
 {
 	"package": "vue-ecosphere",
-	"version": "1.10.1",
-	"tag": "v1.10.1",
-	"source": "https://github.com/bacon-delight/vue-ecosphere/tree/v1.10.1",
-	"components": 98,
-	"docsPages": 90,
+	"version": "1.11.0",
+	"tag": "v1.11.0",
+	"source": "https://github.com/bacon-delight/vue-ecosphere/tree/v1.11.0",
+	"components": 99,
+	"docsPages": 91,
 	"componentNames": [
+		"EcoAccountMenu",
 		"EcoAppShell",
 		"EcoAreaChart",
 		"EcoAuroraBackground",
@@ -107,10 +108,10 @@
 	],
 	"react": {
 		"package": "react-ecosphere",
-		"version": "1.10.1",
-		"tag": "v1.10.1",
-		"source": "https://github.com/bacon-delight/react-ecosphere/tree/v1.10.1",
-		"components": 98,
+		"version": "1.11.0",
+		"tag": "v1.11.0",
+		"source": "https://github.com/bacon-delight/react-ecosphere/tree/v1.11.0",
+		"components": 99,
 		"hooks": [
 			"useConfirm",
 			"useEcoId",
