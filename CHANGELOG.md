@@ -2,6 +2,35 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## 1.14.0
+
+References regenerated from [vue-ecosphere 1.12.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.12.0) (was 1.11.0) and [react-ecosphere 1.12.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.12.0) (was 1.11.0).
+
+vue-ecosphere changes:
+
+#### Added
+
+- **`EcoAppShell` takes `userPlacement`** (`"auto" | "sidebar" | "topbar"`, default `"auto"`). It
+  decides where the `#user` slot goes. `auto` is today's behaviour: the sidebar foot beside the rail
+  button when `topbarStyle` is `none`, the end of the topbar otherwise. `sidebar` always puts it in
+  the foot (`.sidebar__me`, beside the `.railbtn`) and never in the topbar, so an app that keeps a
+  topbar for a logo or actions still gets the one-row account foot. `topbar` always puts it in the
+  topbar. The markup and classes are those of the existing sidebar case; the rail and the drawer
+  behave as before.
+
+react-ecosphere changes:
+
+The components and stylesheet of [vue-ecosphere 1.12.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.12.0):
+`user` can sit in the sidebar foot even with a topbar.
+
+#### Added
+
+- **`EcoAppShell` takes `userPlacement`** (`"auto" | "sidebar" | "topbar"`, default `"auto"`), which
+  decides where the `user` prop goes. `auto` is today's behaviour (the sidebar foot with
+  `topbarStyle="none"`, the topbar otherwise); `sidebar` always renders it in `.sidebar__me` beside
+  the rail button and never in the topbar; `topbar` always renders it in the topbar. Same markup and
+  classes as before. Tests for all three values and two parity cases.
+
 ## 1.13.0
 
 References regenerated from [vue-ecosphere 1.11.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.11.0) (was 1.10.1) and [react-ecosphere 1.11.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.11.0) (was 1.10.1).

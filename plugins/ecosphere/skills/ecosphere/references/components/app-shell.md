@@ -27,6 +27,7 @@ AppShell — the frame every screen sits in: a fixed sidebar, a topbar, and the 
 | `navLabel` | `string` | `"Primary"` | Accessible name of the primary navigation. |
 | `contentTag` | `"main" \| "div"` | `"main"` | Element of the work area. `main` gives the screen its main landmark; pass `div` only when the default slot renders its own `<main>`, so there is never more than one. |
 | `topbarStyle` | `"inset" \| "static" \| "island" \| "none"` | `"inset"` | Topbar style: `inset` (default, recommended: lifts into a floating glass bar on scroll), `island` (lifts into a centred glass capsule), `static` (in flow, frosted) or `none` (no topbar on desktop; the `#user` slot sits in the sidebar foot). |
+| `userPlacement` | `"auto" \| "sidebar" \| "topbar"` | `"auto"` | Where the `#user` slot goes. `auto` (default): the sidebar foot beside the rail button when `topbarStyle` is `none`, the end of the topbar otherwise. `sidebar`: always the foot, even with a topbar. `topbar`: always the topbar. |
 | `topbarAutoHide` | `boolean` | `false` | With `inset` or `island`: hide the bar while scrolling down, show it on any scroll up. Turn it on per page (long reading, long forms), for example from the route's meta. |
 | `scroller` | `string \| HTMLElement \| null` | `null` | The element that scrolls, or a CSS selector for it, for the floating topbar to follow. Omit for the document. |
 | `rail` | `boolean` | `false` | Collapsed to the rail. Mirrored onto `document.body` as `data-rail`. |
@@ -63,6 +64,7 @@ AppShell — the frame every screen sits in: a fixed sidebar, a topbar, and the 
 | `navLabel` | `string` | `"Primary"` | Accessible name of the primary navigation. |
 | `contentTag` | `"main" \| "div"` | `"main"` | Element of the work area. `main` gives the screen its main landmark; pass `div` only when `children` render their own `<main>`, so there is never more than one. |
 | `topbarStyle` | `"static" \| "inset" \| "island" \| "none"` | `"inset"` | Topbar style: `inset` (default, recommended: lifts into a floating glass bar on scroll), `island` (lifts into a centred glass capsule), `static` (in flow, frosted) or `none` (no topbar on desktop; `user` sits in the sidebar foot). |
+| `userPlacement` | `"auto" \| "sidebar" \| "topbar"` | `"auto"` | Where `user` goes. `auto` (default): the sidebar foot beside the rail button when `topbarStyle` is `none`, the end of the topbar otherwise. `sidebar`: always the foot, even with a topbar. `topbar`: always the topbar. |
 | `topbarAutoHide` | `boolean` | `false` | With `inset` or `island`: hide the bar while scrolling down, show it on any scroll up. Turn it on per page (long reading, long forms), for example from the route's data. |
 | `scroller` | `HTMLElement \| string \| null` | `null` | The element that scrolls, or a CSS selector for it, for the floating topbar to follow. Omit for the document. |
 | `rail` | `boolean` | `false` | Collapsed to the rail (controlled; v-model:rail). Mirrored onto `document.body` as `data-rail`. |
@@ -76,7 +78,7 @@ AppShell — the frame every screen sits in: a fixed sidebar, a topbar, and the 
 | `sidebarFoot` | `ReactNode` | — | Content in the sidebar foot, before the rail button. |
 | `topbar` | `ReactNode` | — | Replaces `topbar__where`. |
 | `topbarEnd` | `ReactNode` | — | Controls at the end of the topbar (notifications, account). |
-| `user` | `ReactNode` | — | The signed-in user (avatar, account menu): after `topbarEnd`, or in the sidebar foot with `topbarStyle="none"` (vue-ecosphere's `#user` slot). |
+| `user` | `ReactNode` | — | The signed-in user (avatar, account menu): after `topbarEnd`, or in the sidebar foot with `topbarStyle="none"` or `userPlacement="sidebar"` (vue-ecosphere's `#user` slot). |
 | `children` | `ReactNode` | — | The work area. |
 
 `className`, `style` and other native attributes (`id`, `aria-*`, `data-*`, handlers) pass through to the rendered markup.

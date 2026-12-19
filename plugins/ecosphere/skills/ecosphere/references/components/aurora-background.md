@@ -1,6 +1,6 @@
 # AuroraBackground
 
-Group: General · No docs page; API from the source at v1.11.0.
+Group: General · No docs page; API from the source at v1.12.0.
 
 ## EcoAuroraBackground
 
