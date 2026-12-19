@@ -2,6 +2,20 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## 1.12.1
+
+References regenerated from [vue-ecosphere 1.10.1](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.10.1) (was 1.10.0) and [react-ecosphere 1.10.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.10.0).
+
+vue-ecosphere changes:
+
+#### Fixed
+
+- **A donut with one slice at 100% shows no divider lines.** `donutPath` drew a full ring as two half
+  rings, whose straight radial edges at 12 and 6 o'clock took the slice's `--surface` stroke, so a
+  donut with a single slice (one tenant, one status) showed two lines across the ring. A full ring
+  is now one path of two whole circles (outer clockwise, inner counter-clockwise, so the hole stays
+  empty) with no radial edge. Partial slices are unchanged.
+
 ## 1.12.0
 
 References regenerated from [vue-ecosphere 1.10.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.10.0) (was 1.9.1) and [react-ecosphere 1.10.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.10.0) (was 1.9.1).
