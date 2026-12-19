@@ -1,8 +1,8 @@
 {
 	"package": "vue-ecosphere",
-	"version": "1.9.1",
-	"tag": "v1.9.1",
-	"source": "https://github.com/bacon-delight/vue-ecosphere/tree/v1.9.1",
+	"version": "1.10.0",
+	"tag": "v1.10.0",
+	"source": "https://github.com/bacon-delight/vue-ecosphere/tree/v1.10.0",
 	"components": 98,
 	"docsPages": 90,
 	"componentNames": [
@@ -107,9 +107,9 @@
 	],
 	"react": {
 		"package": "react-ecosphere",
-		"version": "1.9.1",
-		"tag": "v1.9.1",
-		"source": "https://github.com/bacon-delight/react-ecosphere/tree/v1.9.1",
+		"version": "1.10.0",
+		"tag": "v1.10.0",
+		"source": "https://github.com/bacon-delight/react-ecosphere/tree/v1.10.0",
 		"components": 98,
 		"hooks": [
 			"useConfirm",

@@ -2,6 +2,47 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## 1.12.0
+
+References regenerated from [vue-ecosphere 1.10.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.10.0) (was 1.9.1) and [react-ecosphere 1.10.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.10.0) (was 1.9.1).
+
+vue-ecosphere changes:
+
+#### Added
+
+- **`EcoCard` pads its `#footer`.** The slot rendered raw after the body, edge to edge, so a button
+  or link put there sat flush against the card's left, right and bottom edges. It now renders inside
+  `div.card__foot` (only when the slot is used): the body's 20px side inset and 20px bottom inset,
+  no top padding (the body's own bottom padding is the gap, so the two read as one section), and
+  its children in a wrapping row with a 12px gap.
+- **`flushFooter` prop.** Keeps the old edge-to-edge footer for a bar that brings its own padding,
+  such as `EcoPagination form="bar"`. The wrapper takes `card__foot--flush` (no padding, block).
+
+#### Changed
+
+- A card with a `#footer` gains the `card__foot` wrapper in its markup. A footer that is a bar with
+  its own padding needs `flushFooter` to look as before.
+
+react-ecosphere changes:
+
+The components and stylesheet of [vue-ecosphere 1.10.0](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.10.0):
+a padded card footer.
+
+#### Added
+
+- **`EcoCard` pads its `footer`.** It renders inside `div.card__foot` (only when a footer is
+  given): the body's 20px side and bottom inset, no top padding, and its children in a wrapping row
+  with a 12px gap, so a button or link there no longer sits flush against the card's edges.
+- **`flushFooter` prop.** Keeps the old edge-to-edge footer for a bar that brings its own padding,
+  such as `EcoPagination form="bar"`; the wrapper takes `card__foot--flush`.
+- Tests: the wrapper's markup and order, its absence without a footer, the flush variant, and
+  parity cases for a footer action and a flush footer.
+
+#### Changed
+
+- A card with a `footer` gains the `card__foot` wrapper in its markup. A footer that is a bar with
+  its own padding needs `flushFooter` to look as before.
+
 ## 1.11.2
 
 References regenerated from [vue-ecosphere 1.9.1](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.9.1) and [react-ecosphere 1.9.1](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.9.1) (was 1.9.0).
