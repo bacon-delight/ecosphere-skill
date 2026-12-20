@@ -1,8 +1,8 @@
 {
 	"package": "vue-ecosphere",
-	"version": "1.12.1",
-	"tag": "v1.12.1",
-	"source": "https://github.com/bacon-delight/vue-ecosphere/tree/v1.12.1",
+	"version": "1.12.2",
+	"tag": "v1.12.2",
+	"source": "https://github.com/bacon-delight/vue-ecosphere/tree/v1.12.2",
 	"components": 99,
 	"docsPages": 91,
 	"componentNames": [

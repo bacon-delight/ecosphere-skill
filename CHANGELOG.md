@@ -2,6 +2,25 @@
 
 The plugin version follows the libraries: each vue-ecosphere or react-ecosphere release produces a plugin release with the same kind of bump (major, minor or patch).
 
+## 1.14.2
+
+References regenerated from [vue-ecosphere 1.12.2](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.12.2) (was 1.12.1) and [react-ecosphere 1.12.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.12.0).
+
+vue-ecosphere changes:
+
+#### Fixed
+
+- **A card rendered as a component no longer throws.** Since 1.6.0 every `EcoCard` runs
+  `useFillHeight`, which took its template ref for an element. With `tag="RouterLink"` (a card that
+  is a link) the ref is the RouterLink instance, so mounting threw `Cannot read properties of
+  undefined (reading 'removeProperty')`, once per card. `useFillHeight` now takes an element or a
+  component and uses the component's root element, so `fill` works on such a card too; a ref with
+  no element behind it is left alone.
+- **A card, table or data table that does not fill keeps its own height.** `useFillHeight` took
+  `height` and `min-height` off its element on every mount, fill or not, so an inline style on an
+  `EcoCard` (`style="min-height: 240px"`) was wiped. It now only ever removes the height it set
+  itself, and puts back the inline value it replaced when `fill` goes off.
+
 ## 1.14.1
 
 References regenerated from [vue-ecosphere 1.12.1](https://github.com/bacon-delight/vue-ecosphere/releases/tag/v1.12.1) (was 1.12.0) and [react-ecosphere 1.12.0](https://github.com/bacon-delight/react-ecosphere/releases/tag/v1.12.0).
