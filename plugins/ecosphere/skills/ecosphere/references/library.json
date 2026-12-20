@@ -108,9 +108,9 @@
 	],
 	"react": {
 		"package": "react-ecosphere",
-		"version": "1.12.0",
-		"tag": "v1.12.0",
-		"source": "https://github.com/bacon-delight/react-ecosphere/tree/v1.12.0",
+		"version": "1.12.3",
+		"tag": "v1.12.3",
+		"source": "https://github.com/bacon-delight/react-ecosphere/tree/v1.12.3",
 		"components": 99,
 		"hooks": [
 			"useConfirm",
